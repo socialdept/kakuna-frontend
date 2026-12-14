@@ -41,12 +41,42 @@ export function detectLocale(userLocales: readonly string[] = []): Locale {
 }
 
 const loaders: Record<Exclude<Locale, 'en'>, () => Promise<Messages[]>> = {
-	es: () => Promise.all([import('../locales/es/messages.po'), import('../locales/es/kakuna.po')]).then(pick),
-	fr: () => Promise.all([import('../locales/fr/messages.po'), import('../locales/fr/kakuna.po')]).then(pick),
-	ja: () => Promise.all([import('../locales/ja/messages.po'), import('../locales/ja/kakuna.po')]).then(pick),
-	ko: () => Promise.all([import('../locales/ko/messages.po'), import('../locales/ko/kakuna.po')]).then(pick),
-	ro: () => Promise.all([import('../locales/ro/messages.po'), import('../locales/ro/kakuna.po')]).then(pick),
-	sv: () => Promise.all([import('../locales/sv/messages.po'), import('../locales/sv/kakuna.po')]).then(pick),
+	es: () =>
+		Promise.all([
+			import('../locales/es/messages.po'),
+			import('../locales/es/fills.po'),
+			import('../locales/es/kakuna.po'),
+		]).then(pick),
+	fr: () =>
+		Promise.all([
+			import('../locales/fr/messages.po'),
+			import('../locales/fr/fills.po'),
+			import('../locales/fr/kakuna.po'),
+		]).then(pick),
+	ja: () =>
+		Promise.all([
+			import('../locales/ja/messages.po'),
+			import('../locales/ja/fills.po'),
+			import('../locales/ja/kakuna.po'),
+		]).then(pick),
+	ko: () =>
+		Promise.all([
+			import('../locales/ko/messages.po'),
+			import('../locales/ko/fills.po'),
+			import('../locales/ko/kakuna.po'),
+		]).then(pick),
+	ro: () =>
+		Promise.all([
+			import('../locales/ro/messages.po'),
+			import('../locales/ro/fills.po'),
+			import('../locales/ro/kakuna.po'),
+		]).then(pick),
+	sv: () =>
+		Promise.all([
+			import('../locales/sv/messages.po'),
+			import('../locales/sv/fills.po'),
+			import('../locales/sv/kakuna.po'),
+		]).then(pick),
 }
 const pick = (modules: { messages: Messages }[]) => modules.map((m) => m.messages)
 
@@ -68,9 +98,10 @@ export async function setLocale(locale: Locale): Promise<void> {
 	if (!isLocale(locale)) throw new TypeError(`"${locale}" is not an available locale`)
 	if (!loaded.has(locale)) {
 		try {
-			const [reference, kakuna] = await loaders[locale as Exclude<Locale, 'en'>]()
+			const [reference, fills, kakuna] = await loaders[locale as Exclude<Locale, 'en'>]()
 			// The English catalog fills what a language has not translated, as Lingui's fallback locale does.
-			i18n.load(locale, { ...english, ...reference, ...kakuna })
+			// fills.po translates what the reference's catalog for the language leaves empty.
+			i18n.load(locale, { ...english, ...reference, ...fills, ...kakuna })
 			loaded.add(locale)
 		} catch (err) {
 			console.error(`Failed to load locale "${locale}":`, err)

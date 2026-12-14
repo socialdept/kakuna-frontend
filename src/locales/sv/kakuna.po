@@ -131,6 +131,20 @@ msgstr "Det gick inte att skicka koden"
 msgid "Interface language selector"
 msgstr "Val av gränssnittsspråk"
 
+#: src/lib/components/dialogs/update-handle-dialog.svelte
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invalid handle"
+msgstr "Ogiltigt användarnamn"
+
+#: src/lib/components/views/reset-password-view.svelte
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Invalid identifier"
+msgstr "Ogiltig identifierare"
+
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invite code is required"
+msgstr "Inbjudningskod krävs"
+
 #: src/lib/components/feedback/error-details.svelte
 #: src/lib/components/feedback/error-notice.svelte
 #: src/lib/components/manage/two-factor-section.svelte

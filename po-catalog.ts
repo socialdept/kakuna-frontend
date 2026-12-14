@@ -5,7 +5,7 @@ import { compileMessage } from '@lingui/message-utils/compileMessage'
 import { generateMessageId } from '@lingui/message-utils/generateMessageId'
 import type { Plugin } from 'vite'
 
-export type PoEntry = { context?: string; id: string; translation: string; references: string[] }
+export type PoEntry = { context?: string; id: string; translation: string; references: string[]; notes?: string[] }
 
 const unquote = (line: string) =>
 	JSON.parse(line.trim().replace(/\\(?!["\\/bfnrtu])/g, '\\\\')) as string
@@ -16,9 +16,11 @@ export function parsePo(source: string): PoEntry[] {
 	for (const block of source.split(/\r?\n\s*\r?\n/)) {
 		const fields: Record<string, string> = {}
 		const references: string[] = []
+		const notes: string[] = []
 		let field: string | undefined
 		for (const line of block.split(/\r?\n/)) {
 			if (line.startsWith('#:')) references.push(...line.slice(2).trim().split(/\s+/))
+			if (line.startsWith('#.')) notes.push(line.slice(2).trim())
 			if (line.startsWith('#')) continue
 			const m = line.match(/^(msgctxt|msgid|msgstr)\s+(".*")\s*$/)
 			if (m) {
@@ -29,7 +31,7 @@ export function parsePo(source: string): PoEntry[] {
 			}
 		}
 		if (fields.msgid === undefined || fields.msgid === '') continue
-		entries.push({ context: fields.msgctxt, id: fields.msgid, translation: fields.msgstr ?? '', references })
+		entries.push({ context: fields.msgctxt, id: fields.msgid, translation: fields.msgstr ?? '', references, notes })
 	}
 	return entries
 }

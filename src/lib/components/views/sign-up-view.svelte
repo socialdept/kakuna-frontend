@@ -61,7 +61,7 @@
 					onValues={(next) => (values.handle = composeHandle(next))}
 					handler={async (formValues) => {
 						const handle = composeHandle(formValues)
-						if (!handle) throw new Error('Invalid handle')
+						if (!handle) throw new Error(t('Invalid handle'))
 						values.handle = handle
 						await onValidateNewHandle({ handle })
 						handleDone = handle
@@ -88,7 +88,7 @@
 					}}
 					handler={async (formValues) => {
 						const { email, password, inviteCode } = formValues as unknown as CredentialValues
-						if (inviteCodeRequired && !inviteCode) throw new Error('Invite code is required')
+						if (inviteCodeRequired && !inviteCode) throw new Error(t('Invite code is required'))
 						if (!handleDone) {
 							step = 1
 							return

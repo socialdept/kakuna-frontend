@@ -1,0 +1,272 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: ro\n"
+
+#: src/components/feedback/retry-after-notice.tsx
+msgid "{remaining, plural, one {Please try again in # second.} other {Please try again in # seconds.}}"
+msgstr "{remaining, plural, one {Vă rugăm să încercați din nou peste # secundă.} few {Vă rugăm să încercați din nou peste # secunde.} other {Vă rugăm să încercați din nou peste # de secunde.}}"
+
+#: src/components/utils/scope-description.tsx
+msgid "+{more} more"
+msgstr "+încă {more}"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces"
+msgstr "Spații <0/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces on <1/>"
+msgstr "Spații <0/> pe <1/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces you own"
+msgstr "Spații <0/> pe care le dețineți"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Create</0> spaces."
+msgstr "<0>Creează</0> spații."
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Delete</0> spaces."
+msgstr "<0>Șterge</0> spații."
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Update</0> spaces: change their settings and members."
+msgstr "<0>Actualizează</0> spații: le modifică setările și membrii."
+
+#. placeholder {0}: domains?.[0] ?? '.example.com'
+#: src/components/forms/fields/handle-field.tsx
+msgid "alice{0}"
+msgstr "alice{0}"
+
+#: src/components/forms/fields/email-field.tsx
+#: src/components/forms/fields/identifier-field.tsx
+msgid "alice@example.com"
+msgstr "alice@example.com"
+
+#: src/components/utils/scope-description.tsx
+msgid "All <0/> spaces"
+msgstr "Toate spațiile <0/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces"
+msgstr "Toate spațiile"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces on <0/>"
+msgstr "Toate spațiile pe <0/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces on the network"
+msgstr "Toate spațiile din rețea"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces you own"
+msgstr "Toate spațiile pe care le dețineți"
+
+#: src/lib/api.ts
+msgid "An email address is required."
+msgstr "Adresa de e-mail este obligatorie."
+
+#: src/components/forms/fields/handle-field.tsx
+msgid "Atmosphere handle"
+msgstr "Nume de utilizator pe Atmosferă"
+
+#: src/components/utils/scope-description.tsx
+msgid "DID: <0>{authority}</0>"
+msgstr "DID: <0>{authority}</0>"
+
+#: src/components/disable-email-auth-factor-dialog.tsx
+msgid "Disable 2FA"
+msgstr "Dezactivare A2F"
+
+#: src/components/disable-email-auth-factor-dialog.tsx
+msgid "Disable two-factor authentication"
+msgstr "Dezactivați autentificarea cu doi factori"
+
+#: src/routes/account/u/$accountId/manage.tsx
+msgctxt "2FA"
+msgid "Disabled"
+msgstr "Dezactivată"
+
+#: src/components/disable-email-auth-factor-dialog.tsx
+msgid "Disabling two-factor authentication makes your account less secure."
+msgstr "Dezactivarea autentificării cu doi factori face contul dvs. mai puțin sigur."
+
+#: src/data/email.ts
+msgid "Email login verification disabled"
+msgstr "Verificarea conectării prin e-mail a fost dezactivată"
+
+#: src/data/email.ts
+msgid "Email login verification enabled"
+msgstr "Verificarea conectării prin e-mail a fost activată"
+
+#: src/components/enable-email-auth-factor-dialog.tsx
+msgid "Enable"
+msgstr "Activare"
+
+#: src/components/enable-email-auth-factor-dialog.tsx
+msgid "Enable two-factor authentication"
+msgstr "Activați autentificarea cu doi factori"
+
+#: src/routes/account/u/$accountId/manage.tsx
+msgctxt "2FA"
+msgid "Enabled"
+msgstr "Activată"
+
+#: src/components/disable-email-auth-factor-dialog.tsx
+msgid "Enter the security code we sent to <0>{email}</0> to disable email two-factor authentication."
+msgstr "Introduceți codul de securitate trimis la <0>{email}</0> pentru a dezactiva autentificarea cu doi factori prin e-mail."
+
+#: src/components/reset-password-view.tsx
+msgid "Enter your account's identifier and we'll send you a reset code."
+msgstr "Introduceți identificatorul contului dvs. și vă vom trimite un cod de resetare."
+
+#: src/data/email.ts
+msgid "Failed to disable email login verification"
+msgstr "Dezactivarea verificării conectării prin e-mail a eșuat"
+
+#: src/data/email.ts
+msgid "Failed to enable email login verification"
+msgstr "Activarea verificării conectării prin e-mail a eșuat"
+
+#: src/routes/account/u/$accountId/devices.tsx
+msgid "Failed to load your devices"
+msgstr "Încărcarea dispozitivelor dvs. a eșuat"
+
+#: src/data/email.ts
+msgid "Failed to send security code"
+msgstr "Trimiterea codului de securitate a eșuat"
+
+#: src/components/utils/scope-description.tsx
+msgid "I understand this app can access all of my private space data"
+msgstr "Înțeleg că această aplicație poate accesa toate datele mele din spațiile private"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Manage"
+msgstr "Gestionare"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "No access"
+msgstr "Fără acces"
+
+#: src/components/utils/scope-description.tsx
+msgid "No access."
+msgstr "Fără acces."
+
+#: src/routes/__root.tsx
+msgid "Page not found"
+msgstr "Pagina nu a fost găsită"
+
+#: src/components/utils/scope-description.tsx
+msgid "Permissioned spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:"
+msgstr "Spațiile cu permisiuni (precum conversațiile de grup, forumurile sau albumele partajate) conțin date vizibile doar membrilor lor. Aplicația solicită următorul acces:"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Read"
+msgstr "Citire"
+
+#: src/components/utils/scope-description.tsx
+msgid "Read only your own data."
+msgstr "Citește doar datele dvs."
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Read own data"
+msgstr "Citire date proprii"
+
+#: src/components/utils/scope-description.tsx
+msgid "Read-only access."
+msgstr "Acces doar pentru citire."
+
+#: src/components/enable-email-auth-factor-dialog.tsx
+msgid "Require an email code to sign in to your account."
+msgstr "Solicitați un cod trimis prin e-mail pentru a vă conecta la cont."
+
+#: src/components/disable-email-auth-factor-dialog.tsx
+msgid "Send email to verify"
+msgstr "Trimitere e-mail de verificare"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces"
+msgstr "Spații"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces can hold private data"
+msgstr "Spațiile pot conține date private"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces on <0/>"
+msgstr "Spații pe <0/>"
+
+#. placeholder {0}: this.payload.identifier
+#: src/lib/api.ts
+msgid "The account \"{0}\" is hosted elsewhere."
+msgstr "Contul „{0}” este găzduit în altă parte."
+
+#: src/components/utils/scope-description.tsx
+msgid "This app wants every private space you're in"
+msgstr "Această aplicație solicită acces la toate spațiile private din care faceți parte"
+
+#: src/components/disable-email-auth-factor-dialog.tsx
+msgid "To disable your email two-factor authentication, please verify your access to <0>{email}</0>"
+msgstr "Pentru a dezactiva autentificarea cu doi factori prin e-mail, vă rugăm să confirmați că aveți acces la <0>{email}</0>"
+
+#: src/lib/api.ts
+msgid "Too many attempts."
+msgstr "Prea multe încercări."
+
+#: src/routes/account/u/$accountId/manage.tsx
+msgid "Two-factor authentication (2FA)"
+msgstr "Autentificare cu doi factori (A2F)"
+
+#: src/lib/api.ts
+msgid "Unable to verify that you are human. Please try again later."
+msgstr "Nu am putut verifica faptul că sunteți om. Vă rugăm să încercați din nou mai târziu."
+
+#: src/components/utils/scope-description.tsx
+msgid "Use caution when granting apps access."
+msgstr "Acordați cu prudență acces aplicațiilor."
+
+#: src/components/forms/fields/identifier-field.tsx
+msgid "Username or Email"
+msgstr "Nume de utilizator sau e-mail"
+
+#: src/routes/account/u/$accountId/manage.tsx
+msgid "Verify email to enable"
+msgstr "Verificați e-mailul pentru a activa"
+
+#: src/components/utils/scope-description.tsx
+msgid "Very few apps need this. If you don't know why this one does, deny access."
+msgstr "Foarte puține aplicații au nevoie de acest acces. Dacă nu știți de ce îl solicită aceasta, refuzați accesul."
+
+#. placeholder {0}: error.issuer
+#: src/components/reset-password-request-form.tsx
+msgid "Visit <0>{0}</0> to manage this account."
+msgstr "Accesați <0>{0}</0> pentru a gestiona acest cont."
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Write"
+msgstr "Scriere"
+
+#: src/components/feedback/retry-after-notice.tsx
+msgid "You can try again now."
+msgstr "Acum puteți încerca din nou."
+
+#: src/data/email.ts
+msgid "You will no longer be prompted for a code to sign in."
+msgstr "Nu vi se va mai cere un cod pentru a vă conecta."
+
+#. placeholder {0}: domains[0]
+#: src/components/forms/fields/identifier-field.tsx
+msgid "you{0}"
+msgstr "tu{0}"
+
+#: src/data/email.ts
+msgid "Your next login will require a code that is sent to your email address."
+msgstr "Următoarea conectare va necesita un cod trimis la adresa dvs. de e-mail."

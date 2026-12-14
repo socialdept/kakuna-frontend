@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: ko\n"
+
+#: src/components/feedback/retry-after-notice.tsx
+msgid "{remaining, plural, one {Please try again in # second.} other {Please try again in # seconds.}}"
+msgstr "{remaining, plural, other {#초 후에 다시 시도해 주세요.}}"
+
+#: src/components/utils/scope-description.tsx
+msgid "+{more} more"
+msgstr "+{more}개 더 보기"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces"
+msgstr "<0/> 스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces on <1/>"
+msgstr "<1/>의 <0/> 스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces you own"
+msgstr "내가 소유한 <0/> 스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Create</0> spaces."
+msgstr "스페이스 <0>생성</0>."
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Delete</0> spaces."
+msgstr "스페이스 <0>삭제</0>."
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Update</0> spaces: change their settings and members."
+msgstr "스페이스 <0>변경</0>: 설정과 멤버를 변경합니다."
+
+#. placeholder {0}: domains?.[0] ?? '.example.com'
+#: src/components/forms/fields/handle-field.tsx
+msgid "alice{0}"
+msgstr "alice{0}"
+
+#: src/components/forms/fields/email-field.tsx
+#: src/components/forms/fields/identifier-field.tsx
+msgid "alice@example.com"
+msgstr "alice@example.com"
+
+#: src/components/utils/scope-description.tsx
+msgid "All <0/> spaces"
+msgstr "모든 <0/> 스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces"
+msgstr "모든 스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces on <0/>"
+msgstr "<0/>의 모든 스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces on the network"
+msgstr "네트워크의 모든 스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces you own"
+msgstr "내가 소유한 모든 스페이스"
+
+#: src/lib/api.ts
+msgid "An email address is required."
+msgstr "이메일 주소를 입력해야 합니다."
+
+#: src/components/forms/fields/handle-field.tsx
+msgid "Atmosphere handle"
+msgstr "Atmosphere 핸들"
+
+#: src/components/utils/scope-description.tsx
+msgid "DID: <0>{authority}</0>"
+msgstr "DID: <0>{authority}</0>"
+
+#: src/components/reset-password-view.tsx
+msgid "Enter your account's identifier and we'll send you a reset code."
+msgstr "계정 아이디를 입력하면 재설정 코드를 보내 드립니다."
+
+#: src/components/utils/scope-description.tsx
+msgid "I understand this app can access all of my private space data"
+msgstr "이 앱이 내 비공개 스페이스의 모든 데이터에 접근할 수 있음을 이해합니다"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Manage"
+msgstr "관리"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "No access"
+msgstr "접근 권한 없음"
+
+#: src/components/utils/scope-description.tsx
+msgid "No access."
+msgstr "접근 권한이 없습니다."
+
+#: src/components/utils/scope-description.tsx
+msgid "Permissioned spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:"
+msgstr "권한이 지정된 스페이스(그룹 대화, 포럼, 공유 앨범 등)에는 멤버만 볼 수 있는 데이터가 저장됩니다. 애플리케이션이 다음 접근 권한을 요청합니다:"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Read"
+msgstr "읽기"
+
+#: src/components/utils/scope-description.tsx
+msgid "Read only your own data."
+msgstr "내 데이터만 읽을 수 있습니다."
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Read own data"
+msgstr "내 데이터 읽기"
+
+#: src/components/utils/scope-description.tsx
+msgid "Read-only access."
+msgstr "읽기 전용 접근 권한입니다."
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces"
+msgstr "스페이스"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces can hold private data"
+msgstr "스페이스에는 비공개 데이터가 있을 수 있습니다"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces on <0/>"
+msgstr "<0/>의 스페이스"
+
+#. placeholder {0}: this.payload.identifier
+#: src/lib/api.ts
+msgid "The account \"{0}\" is hosted elsewhere."
+msgstr "\"{0}\" 계정은 다른 곳에서 호스팅됩니다."
+
+#: src/components/utils/scope-description.tsx
+msgid "This app wants every private space you're in"
+msgstr "이 앱이 내가 참여한 모든 비공개 스페이스를 요청합니다"
+
+#: src/lib/api.ts
+msgid "Too many attempts."
+msgstr "시도 횟수가 너무 많습니다."
+
+#: src/lib/api.ts
+msgid "Unable to verify that you are human. Please try again later."
+msgstr "사람인지 확인할 수 없습니다. 나중에 다시 시도해 주세요."
+
+#: src/components/utils/scope-description.tsx
+msgid "Use caution when granting apps access."
+msgstr "앱에 접근 권한을 허용할 때 주의하세요."
+
+#: src/components/utils/scope-description.tsx
+msgid "Very few apps need this. If you don't know why this one does, deny access."
+msgstr "이 권한이 필요한 앱은 거의 없습니다. 이 앱에 필요한 이유를 모른다면 접근을 거부하세요."
+
+#. placeholder {0}: error.issuer
+#: src/components/reset-password-request-form.tsx
+msgid "Visit <0>{0}</0> to manage this account."
+msgstr "이 계정을 관리하려면 <0>{0}</0>(으)로 이동하세요."
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Write"
+msgstr "쓰기"
+
+#: src/components/feedback/retry-after-notice.tsx
+msgid "You can try again now."
+msgstr "이제 다시 시도할 수 있습니다."
+
+#. placeholder {0}: domains[0]
+#: src/components/forms/fields/identifier-field.tsx
+msgid "you{0}"
+msgstr "you{0}"

@@ -75,7 +75,7 @@
 		const values = formValues as SignInValues
 		prev = { identifier: values.identifier, password: values.password }
 		const identifier = asNormalizedIdentifier(values.identifier, domains)
-		if (!identifier) throw new Error('Invalid identifier')
+		if (!identifier) throw new Error(t('Invalid identifier'))
 
 		const data: SignInData = { identifier, password: values.password }
 		if (!disableRemember) data.remember = values.remember != null

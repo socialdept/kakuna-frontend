@@ -115,7 +115,7 @@
 			handler={(values, signal) => {
 				const handle = composeHandle({ handle: String(values.handle ?? ''), domain: String(values.domain ?? '') })
 				// The domain is checked again, so a submit cannot send a handle outside the server's domains.
-				if (!handle || !domains.some((d) => handle.endsWith(d))) throw new Error('Invalid handle')
+				if (!handle || !domains.some((d) => handle.endsWith(d))) throw new Error(t('Invalid handle'))
 				return finish(handle, signal)
 			}}
 		>
@@ -129,7 +129,7 @@
 			onLoadingChange={(v) => (submitting = v)}
 			handler={(values, signal) => {
 				const handle = parseHandle(String(values.domain ?? ''))
-				if (!handle) throw new Error('Invalid handle')
+				if (!handle) throw new Error(t('Invalid handle'))
 				return finish(handle, signal)
 			}}
 		>

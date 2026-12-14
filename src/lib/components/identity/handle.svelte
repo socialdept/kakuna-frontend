@@ -7,7 +7,7 @@
 
 	export function stringifyHandle(handle?: string): string | undefined {
 		if (!handle) return undefined
-		return isInvalidHandle(handle) ? '⚠Invalid Handle' : handle.startsWith('@') ? handle : `@${handle}`
+		return isInvalidHandle(handle) ? `⚠${t('Invalid Handle')}` : handle.startsWith('@') ? handle : `@${handle}`
 	}
 </script>
 

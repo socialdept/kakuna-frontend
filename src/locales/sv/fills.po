@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: sv\n"
+
+#: src/components/feedback/retry-after-notice.tsx
+msgid "{remaining, plural, one {Please try again in # second.} other {Please try again in # seconds.}}"
+msgstr "{remaining, plural, one {Försök igen om # sekund.} other {Försök igen om # sekunder.}}"
+
+#: src/components/utils/scope-description.tsx
+msgid "+{more} more"
+msgstr "+{more} till"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces"
+msgstr "Utrymmen av typen <0/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces on <1/>"
+msgstr "Utrymmen av typen <0/> på <1/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0/> spaces you own"
+msgstr "Utrymmen av typen <0/> som du äger"
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Create</0> spaces."
+msgstr "<0>Skapa</0> utrymmen."
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Delete</0> spaces."
+msgstr "<0>Radera</0> utrymmen."
+
+#: src/components/utils/scope-description.tsx
+msgid "<0>Update</0> spaces: change their settings and members."
+msgstr "<0>Ändra</0> utrymmen: ändra deras inställningar och medlemmar."
+
+#. placeholder {0}: domains?.[0] ?? '.example.com'
+#: src/components/forms/fields/handle-field.tsx
+msgid "alice{0}"
+msgstr "alice{0}"
+
+#: src/components/forms/fields/email-field.tsx
+#: src/components/forms/fields/identifier-field.tsx
+msgid "alice@example.com"
+msgstr "alice@example.com"
+
+#: src/components/utils/scope-description.tsx
+msgid "All <0/> spaces"
+msgstr "Alla utrymmen av typen <0/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces"
+msgstr "Alla utrymmen"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces on <0/>"
+msgstr "Alla utrymmen på <0/>"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces on the network"
+msgstr "Alla utrymmen i nätverket"
+
+#: src/components/utils/scope-description.tsx
+msgid "All spaces you own"
+msgstr "Alla utrymmen som du äger"
+
+#: src/lib/api.ts
+msgid "An email address is required."
+msgstr "E-postadress krävs."
+
+#: src/components/forms/fields/handle-field.tsx
+msgid "Atmosphere handle"
+msgstr "Atmosphere-användarnamn"
+
+#: src/components/utils/scope-description.tsx
+msgid "DID: <0>{authority}</0>"
+msgstr "DID: <0>{authority}</0>"
+
+#: src/components/reset-password-view.tsx
+msgid "Enter your account's identifier and we'll send you a reset code."
+msgstr "Ange ditt kontos identifierare så skickar vi en återställningskod till dig."
+
+#: src/components/utils/scope-description.tsx
+msgid "I understand this app can access all of my private space data"
+msgstr "Jag förstår att den här appen kan komma åt all min privata data i utrymmen"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Manage"
+msgstr "Hantera"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "No access"
+msgstr "Ingen åtkomst"
+
+#: src/components/utils/scope-description.tsx
+msgid "No access."
+msgstr "Ingen åtkomst."
+
+#: src/components/utils/scope-description.tsx
+msgid "Permissioned spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:"
+msgstr "Behörighetsstyrda utrymmen (t.ex. gruppchattar, forum eller delade album) innehåller data som bara är synlig för deras medlemmar. Applikationen begär följande åtkomst:"
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Read"
+msgstr "Läsa"
+
+#: src/components/utils/scope-description.tsx
+msgid "Read only your own data."
+msgstr "Läsa endast din egen data."
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Read own data"
+msgstr "Läsa egen data"
+
+#: src/components/utils/scope-description.tsx
+msgid "Read-only access."
+msgstr "Endast läsåtkomst."
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces"
+msgstr "Utrymmen"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces can hold private data"
+msgstr "Utrymmen kan innehålla privat data"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces on <0/>"
+msgstr "Utrymmen på <0/>"
+
+#. placeholder {0}: this.payload.identifier
+#: src/lib/api.ts
+msgid "The account \"{0}\" is hosted elsewhere."
+msgstr "Kontot ”{0}” ligger hos en annan leverantör."
+
+#: src/components/utils/scope-description.tsx
+msgid "This app wants every private space you're in"
+msgstr "Den här appen begär åtkomst till alla privata utrymmen som du är med i"
+
+#: src/lib/api.ts
+msgid "Too many attempts."
+msgstr "För många försök."
+
+#: src/lib/api.ts
+msgid "Unable to verify that you are human. Please try again later."
+msgstr "Det gick inte att verifiera att du är människa. Försök igen senare."
+
+#: src/components/utils/scope-description.tsx
+msgid "Use caution when granting apps access."
+msgstr "Var försiktig när du beviljar appar åtkomst."
+
+#: src/components/utils/scope-description.tsx
+msgid "Very few apps need this. If you don't know why this one does, deny access."
+msgstr "Väldigt få appar behöver detta. Om du inte vet varför den här appen gör det bör du neka åtkomst."
+
+#. placeholder {0}: error.issuer
+#: src/components/reset-password-request-form.tsx
+msgid "Visit <0>{0}</0> to manage this account."
+msgstr "Gå till <0>{0}</0> för att hantera det här kontot."
+
+#: src/components/utils/scope-description.tsx
+msgctxt "SpaceAccess"
+msgid "Write"
+msgstr "Skriva"
+
+#: src/components/feedback/retry-after-notice.tsx
+msgid "You can try again now."
+msgstr "Du kan försöka igen nu."
+
+#. placeholder {0}: domains[0]
+#: src/components/forms/fields/identifier-field.tsx
+msgid "you{0}"
+msgstr "du{0}"

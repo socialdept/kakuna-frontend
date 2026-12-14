@@ -131,6 +131,20 @@ msgstr "코드를 보내지 못했습니다"
 msgid "Interface language selector"
 msgstr "인터페이스 언어 선택"
 
+#: src/lib/components/dialogs/update-handle-dialog.svelte
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invalid handle"
+msgstr "잘못된 핸들"
+
+#: src/lib/components/views/reset-password-view.svelte
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Invalid identifier"
+msgstr "잘못된 아이디"
+
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invite code is required"
+msgstr "초대 코드를 입력해야 합니다"
+
 #: src/lib/components/feedback/error-details.svelte
 #: src/lib/components/feedback/error-notice.svelte
 #: src/lib/components/manage/two-factor-section.svelte

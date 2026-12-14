@@ -131,6 +131,20 @@ msgstr "Failed to send code"
 msgid "Interface language selector"
 msgstr "Interface language selector"
 
+#: src/lib/components/dialogs/update-handle-dialog.svelte
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invalid handle"
+msgstr "Invalid handle"
+
+#: src/lib/components/views/reset-password-view.svelte
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Invalid identifier"
+msgstr "Invalid identifier"
+
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invite code is required"
+msgstr "Invite code is required"
+
 #: src/lib/components/feedback/error-details.svelte
 #: src/lib/components/feedback/error-notice.svelte
 #: src/lib/components/manage/two-factor-section.svelte

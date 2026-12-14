@@ -64,7 +64,7 @@
 			}}
 			handler={async (values) => {
 				const identifier = asNormalizedIdentifier(values.identifier, domains)
-				if (!identifier) throw new Error('Invalid identifier')
+				if (!identifier) throw new Error(t('Invalid identifier'))
 				await onResetPasswordRequest({ identifier } as WithOptionalLocale<InitiatePasswordResetInput>)
 				currentHint = identifier
 				setView('confirm')

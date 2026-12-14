@@ -131,6 +131,20 @@ msgstr "Trimiterea codului a eșuat"
 msgid "Interface language selector"
 msgstr "Selector pentru limba interfeței"
 
+#: src/lib/components/dialogs/update-handle-dialog.svelte
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invalid handle"
+msgstr "Identificator invalid"
+
+#: src/lib/components/views/reset-password-view.svelte
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Invalid identifier"
+msgstr "Identificator de cont invalid"
+
+#: src/lib/components/views/sign-up-view.svelte
+msgid "Invite code is required"
+msgstr "Codul de invitație este obligatoriu"
+
 #: src/lib/components/feedback/error-details.svelte
 #: src/lib/components/feedback/error-notice.svelte
 #: src/lib/components/manage/two-factor-section.svelte

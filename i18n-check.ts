@@ -93,5 +93,36 @@ for (const locale of LOCALES) {
 	if (stale.length) console.log(`${locale}: ${stale.length} no longer used${write ? ', removed' : ''}`)
 	if (write) writeFileSync(path, render(locale, entries))
 }
+// fills.po holds a translation for every reference entry the language's own catalog leaves empty, keyed the same way
+// (msgctxt and msgid), so messages.po stays the reference's file.
+const key = (e: PoEntry) => `${e.context ?? ''}\u0004${e.id}`
+function renderFills(locale: string, entries: PoEntry[]): string {
+	const header = `msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=utf-8\\n"\n"Language: ${locale}\\n"\n`
+	return [
+		header,
+		...entries.map(
+			(e) =>
+				`${(e.notes ?? []).map((n) => `#. ${n}\n`).join('')}${e.references.map((r) => `#: ${r}\n`).join('')}${
+					e.context ? `msgctxt ${quote(e.context)}\n` : ''
+				}msgid ${quote(e.id)}\nmsgstr ${quote(e.translation)}\n`,
+		),
+	].join('\n')
+}
+for (const locale of LOCALES.filter((l) => l !== 'en')) {
+	const path = `src/locales/${locale}/fills.po`
+	let existing = new Map<string, PoEntry>()
+	try {
+		existing = new Map(parsePo(readFileSync(path, 'utf8')).map((e) => [key(e), e]))
+	} catch {}
+	const gaps = parsePo(readFileSync(`src/locales/${locale}/messages.po`, 'utf8')).filter((e) => !e.translation)
+	const entries = gaps.map((e) => ({ ...e, translation: existing.get(key(e))?.translation ?? '' }))
+	const missing = entries.filter((e) => !e.translation)
+	if (missing.length) {
+		untranslated += missing.length
+		console.log(`${locale}: ${missing.length} reference messages untranslated in fills.po`)
+	}
+	if (write) writeFileSync(path, renderFills(locale, entries))
+}
+
 console.log(`${used.size} messages in use, ${used.size - ours.length} from the reference, ${ours.length} kakuna's own`)
 process.exit(untranslated || contextless ? 1 : 0)
