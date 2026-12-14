@@ -22,6 +22,7 @@ export type Hydration = {
 	__authorizeData?: any
 	__errorStatus?: number
 	__errorData?: unknown
+	__continueUrl?: string
 }
 
 export const hydration = window as unknown as Hydration
