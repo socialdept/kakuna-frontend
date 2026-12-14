@@ -1,0 +1,51 @@
+import { type Page, test as base, expect } from '@playwright/test'
+
+// Each test gets a page that fails on any console error or CSP violation, and a screenshot helper that saves one image
+// per project into e2e/.screens for review.
+export const test = base.extend<{ watched: Page; shot: (name: string) => Promise<void> }>({
+	watched: async ({ page }, use) => {
+		const problems: string[] = []
+		page.on('console', (msg) => {
+			if (msg.type() === 'error') problems.push(msg.text())
+		})
+		page.on('pageerror', (err) => problems.push(err.message))
+		await page.addInitScript(() => {
+			document.addEventListener('securitypolicyviolation', (e) =>
+				console.error(`CSP violation: ${e.violatedDirective} ${e.blockedURI}`),
+			)
+		})
+		await use(page)
+		// The server answers wrong passwords and codes with 4xx, which Chromium logs as a failed resource load.
+		const real = problems.filter((p) => !/Failed to load resource: the server responded with a status of 4\d\d/.test(p))
+		expect(real, 'console errors').toEqual([])
+	},
+	shot: async ({ page }, use, info) => {
+		await use(async (name) => {
+			await page.waitForLoadState('networkidle').catch(() => {})
+			await page.screenshot({ path: `e2e/.screens/${info.project.name}/${name}.png`, fullPage: true })
+		})
+	},
+})
+
+export { expect }
+
+export const PASSWORD = 'password'
+
+/** The sandbox accounts the suite signs in as. They are created once by `atmos` and use the password above. */
+export const accounts = {
+	brisk: { handle: 'brisk-wren.kakuna.atmos.internal', did: 'did:plc:wbyef5fdjtcmalz3cd2jz3bq' },
+	quiet: { handle: 'quiet-willow.kakuna.atmos.internal', did: 'did:plc:6hqazomllef2gw5eglfwsyfv' },
+	idle: { handle: 'idle-valley.kakuna.atmos.internal', did: 'did:plc:khxtrnaale3zvtlrmvsdpup7' },
+	bright: { handle: 'bright-flint.kakuna.atmos.internal', did: 'did:plc:zmiwvi2ykzsz4i66of7lusau' },
+}
+
+/** Signs in on /account/sign-in and waits for the account home. */
+export async function signInToAccount(page: Page, handle: string, password = PASSWORD) {
+	await page.goto('/account/sign-in')
+	const other = page.getByRole('button', { name: /another account|other account/i })
+	if (await other.isVisible().catch(() => false)) await other.click()
+	await page.getByRole('textbox', { name: /identifier|handle|username/i }).first().fill(handle)
+	await page.locator('input[type=password]').fill(password)
+	await page.getByRole('button', { name: /^sign in$/i }).click()
+	await page.waitForURL(/\/account\/u\//)
+}

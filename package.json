@@ -5,12 +5,14 @@
 	"scripts": {
 		"build": "vite build",
 		"watch": "vite build --watch",
-		"check": "svelte-check --tsconfig ./tsconfig.app.json"
+		"check": "svelte-check --tsconfig ./tsconfig.app.json",
+		"e2e": "playwright test"
 	},
 	"devDependencies": {
 		"@atproto/oauth-provider-api": "0.12.2",
 		"@atproto/syntax": "0.8.0",
 		"@lucide/svelte": "^1.64.0",
+		"@playwright/test": "~1.65.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
 		"@tsconfig/svelte": "^5.0.8",
