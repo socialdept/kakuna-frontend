@@ -153,3 +153,21 @@ html.auth-background body {
 		background-image: var(--branding-background-dark-image, none);
 	}
 }
+
+/*
+ * The reference fades a disabled settings row with opacity-60. Lucide icons never get opacity, so each part of the row
+ * gets its color mixed with the page background at the same strength, which draws the same result in solid colors.
+ */
+.settings-row-disabled {
+	color: color-mix(in oklab, var(--foreground) 60%, var(--background));
+	border-color: color-mix(in oklab, var(--border) 60%, var(--background));
+	background-color: color-mix(in oklab, var(--muted) 18%, transparent);
+}
+.settings-row-disabled [data-slot='item-description'],
+.settings-row-disabled .text-muted-foreground {
+	color: color-mix(in oklab, var(--muted-foreground) 60%, var(--background));
+}
+.settings-row-disabled [data-slot='item-media'] {
+	background-color: color-mix(in oklab, var(--muted) 60%, var(--background));
+	border-color: color-mix(in oklab, var(--border) 60%, var(--background));
+}

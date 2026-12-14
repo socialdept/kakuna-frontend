@@ -6,8 +6,8 @@
 	import { cn } from '$lib/utils'
 
 	// The reference's settings Row on the manage page: an AccountRow with an icon disc, a title and the current value.
-	// Destructive rows tint the icon and label. A disabled row is for a setting that cannot be reached yet, and is
-	// drawn in the muted color, since Lucide icons never get opacity.
+	// Destructive rows tint the icon and label. A disabled row is for a setting that cannot be reached yet, faded with
+	// .settings-row-disabled in app.css, since Lucide icons never get opacity.
 	let {
 		icon: Icon,
 		value,
@@ -33,7 +33,7 @@
 	disc
 	class={cn(
 		destructive && 'text-destructive hover:bg-destructive/10',
-		disabled && 'text-muted-foreground pointer-events-none',
+		disabled && 'settings-row-disabled pointer-events-none',
 		className,
 	)}
 >

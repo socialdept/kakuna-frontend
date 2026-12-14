@@ -75,11 +75,11 @@
 		<span aria-hidden="true" class="text-muted-foreground pointer-events-none absolute left-3 flex items-center">
 			<AtSignIcon class="size-5" />
 		</span>
-		<Input id={`handle_${id}`} name="handle" title="Type your username" type="text" placeholder="handle.com" inputmode="url" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" pattern={HANDLE_SEGMENT_PATTERN} minlength={MIN_LENGTH} maxlength={maxLength} dir="auto" {autofocus} {required} aria-describedby={`handle_hint_${id}`} class={cn(inputSize, 'pl-10')} bind:value={() => segment, (v: string) => (segment = v.toLowerCase())} />
+		<Input id={`handle_${id}`} name="handle" title="Type your username" type="text" placeholder={exampleSegment} inputmode="url" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" pattern={HANDLE_SEGMENT_PATTERN} minlength={MIN_LENGTH} maxlength={maxLength} dir="auto" {autofocus} {required} aria-describedby={`handle_hint_${id}`} class={cn(inputSize, 'pl-10')} bind:value={() => segment, (v: string) => (segment = v.toLowerCase())} />
 	</div>
 
 	<p id={`handle_hint_${id}`} class={cn('text-xs', !segment || valid ? 'text-muted-foreground' : 'text-destructive')}>
-		Use {MIN_LENGTH} to {maxLength} letters, numbers or hyphens
+		Use {MIN_LENGTH}–{maxLength} letters, numbers or hyphens
 	</p>
 
 	{#if domains.length > 1}

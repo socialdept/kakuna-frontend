@@ -1,5 +1,8 @@
 /* The @tailwindcss/typography rules the About page uses, copied from the reference UI's built stylesheet (MIT), with its prose-app colors. */
 /* In the components layer, as the plugin emits them, so utilities such as max-w-none override them. */
+/* This file can load before Tailwind's own stylesheet, so it declares Tailwind's layer order first. Otherwise components
+   would come first and lose to the base reset. */
+@layer theme, base, components, utilities;
 @layer components {
 .prose{color:var(--tw-prose-body);max-width:65ch}
 .prose :where(p):not(:where([class~=not-prose],[class~=not-prose] *)){margin-top:1.25em;margin-bottom:1.25em}

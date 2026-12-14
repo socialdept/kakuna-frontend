@@ -16,6 +16,7 @@ const BROWSERS: [RegExp, string][] = [
 	[/SamsungBrowser\//, 'Samsung Internet'],
 	[/Firefox\/|FxiOS\//, 'Firefox'],
 	[/CriOS\//, 'Mobile Chrome'],
+	[/HeadlessChrome\//, 'Chrome Headless'],
 	[/Chrome\//, 'Chrome'],
 	[/Mobile.*Safari\//, 'Mobile Safari'],
 	[/Safari\//, 'Safari'],
