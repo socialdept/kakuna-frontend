@@ -6,6 +6,7 @@
       "name": "kakuna-frontend",
       "devDependencies": {
         "@atproto/oauth-provider-api": "0.12.2",
+        "@atproto/oauth-scopes": "0.6.0",
         "@atproto/syntax": "0.8.0",
         "@lucide/svelte": "^1.64.0",
         "@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -31,6 +32,8 @@
     "@atproto/jwk": ["@atproto/jwk@0.8.0", "", { "dependencies": { "multiformats": "^13.0.0", "zod": "^3.23.8" } }, "sha512-3K7Aq1V3asM7cWwmAzsP4PjoD+EGkCQcf8bBJnwlYtqDpdisn4GNQc7fHUbnT8zczvGbxCCjcndWRlS4iBdH+A=="],
 
     "@atproto/oauth-provider-api": ["@atproto/oauth-provider-api@0.12.2", "", { "dependencies": { "@atproto/jwk": "^0.8.0", "@atproto/oauth-types": "^0.8.1", "@atproto/syntax": "^0.8.0" } }, "sha512-buJ1Wl66IUbfCTlf+e7IvdCA5OXGesLDkbrWxCrZazYZerC7yTpNKT8bXqxv8cOyfQOdiYu52UhpjfTkgw2wbw=="],
+
+    "@atproto/oauth-scopes": ["@atproto/oauth-scopes@0.6.0", "", { "dependencies": { "@atproto/did": "^0.5.7", "@atproto/syntax": "^0.8.0" } }, "sha512-U8g/hqWYcmalQSl0ZEsr0PGxl6H7fIim4pEs9MqTBe0kyJlUvcU6XBtB0TnmWqtU6v258685NBbMzI2fai6QiA=="],
 
     "@atproto/oauth-types": ["@atproto/oauth-types@0.8.1", "", { "dependencies": { "@atproto/did": "^0.5.7", "@atproto/jwk": "^0.8.0", "zod": "^3.23.8" } }, "sha512-Ohj2CA0LI6vhPyeYtL5pelcerQ7+jxL50iHcNYU/Vj3OHrpXSV3N8p4ZBsTH9MQFSpZ2HcCcUW0tERd7sflBHg=="],
 
