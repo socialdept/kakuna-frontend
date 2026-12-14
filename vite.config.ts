@@ -46,6 +46,7 @@ export default defineConfig({
 				'authorization-page': 'src/authorization-page.ts',
 				'account-page': 'src/account-page.ts',
 				'error-page': 'src/error-page.ts',
+				'cookie-error-page': 'src/cookie-error-page.ts',
 			},
 			output: { entryFileNames: '[name]-[hash].js', chunkFileNames: '[name]-[hash].js', assetFileNames: '[name]-[hash][extname]' },
 		},

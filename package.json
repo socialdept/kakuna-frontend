@@ -10,6 +10,7 @@
 	},
 	"devDependencies": {
 		"@atproto/oauth-provider-api": "0.12.2",
+		"@atproto/oauth-scopes": "0.6.0",
 		"@atproto/syntax": "0.8.0",
 		"@lucide/svelte": "^1.64.0",
 		"@playwright/test": "~1.65.0",

@@ -64,7 +64,8 @@
 		loading?: boolean
 		disabled?: boolean
 		onLoadingChange?: (loading: boolean) => void
-		renderError?: boolean
+		/** False hides the error, a snippet renders it in place of the default notice. */
+		renderError?: boolean | Snippet<[Error]>
 	} = $props()
 
 	const action = new AsyncAction<[TValues]>(
@@ -101,7 +102,7 @@
 	</div>
 
 	{#if action.error != null && renderError}
-		<ErrorNotice error={action.error} />
+		{#if typeof renderError === 'function'}{@render renderError(action.error)}{:else}<ErrorNotice error={action.error} />{/if}
 	{/if}
 
 	<div class={actionRow}>

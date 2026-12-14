@@ -5,11 +5,12 @@
 <script lang="ts">
 	import type { Session } from '@atproto/oauth-provider-api'
 	import type { Snippet } from 'svelte'
-	import AuthShell from '$lib/components/layouts/auth-shell.svelte'
 	import { getCustomization } from '$lib/customization'
 	import { type AuthStep, readLocationStep, syncLocationStep } from '$lib/location-step'
 	import type { SessionState } from '$lib/session.svelte'
+	import ResetPasswordView from './reset-password-view.svelte'
 	import SignInView from './sign-in-view.svelte'
+	import SignUpView from './sign-up-view.svelte'
 	import WelcomeView from './welcome-view.svelte'
 
 	// The reference's AuthenticationProvider: the views that lead to a signed-in session, then children with it. The
@@ -99,13 +100,31 @@
 {:else if view === 'welcome'}
 	<WelcomeView onSignIn={showSignIn} onSignUp={showSignUp} {onCancel} />
 {:else if view === 'sign-up'}
-	<AuthShell title="Sign up">
-		<p class="text-muted-foreground text-center">This page is not built yet.</p>
-	</AuthShell>
+	<SignUpView
+		{rememberDefault}
+		onBack={showHome}
+		onValidateNewHandle={async (data) => {
+			await auth.api.validateHandleAvailability(data as Parameters<typeof auth.api.validateHandleAvailability>[0])
+		}}
+		onDone={async (data) => {
+			await auth.api.signUp(data)
+			showHome()
+		}}
+	/>
 {:else if view === 'reset-password'}
-	<AuthShell title="Reset password">
-		<p class="text-muted-foreground text-center">This page is not built yet.</p>
-	</AuthShell>
+	<ResetPasswordView
+		hint={resetPasswordHint}
+		domains={availableUserDomains}
+		initialView={resetPasswordConfirm ? 'confirm' : 'request'}
+		onViewChange={(v) => (resetPasswordConfirm = v === 'confirm')}
+		onResetPasswordRequest={async (data) => {
+			await auth.api.initiatePasswordReset(data)
+		}}
+		onResetPasswordConfirm={async (data) => {
+			await auth.api.confirmResetPassword(data)
+		}}
+		onBack={showSignIn}
+	/>
 {:else}
 	<SignInView
 		{disableRemember}
