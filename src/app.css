@@ -10,6 +10,11 @@
 @custom-variant data-horizontal (&[data-orientation='horizontal']);
 @custom-variant data-vertical (&[data-orientation='vertical']);
 
+/* Base UI marks open, closed and checked parts with their own attributes, bits-ui with data-state. */
+@custom-variant data-open (&[data-state='open']);
+@custom-variant data-closed (&[data-state='closed']);
+@custom-variant data-checked (&[data-state='checked']);
+
 @theme {
 	--container-auth-card: 26rem;
 	--text-action: 0.9375rem;
