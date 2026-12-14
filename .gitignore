@@ -2,3 +2,4 @@ node_modules/
 dist/
 e2e/.results
 e2e/.screens
+e2e/.compare
