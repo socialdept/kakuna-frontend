@@ -26,6 +26,9 @@ export interface Driver {
 	/** On the consent view: refuse the app. */
 	reject?(page: Page): Promise<void>
 
+	/** On whichever page asked for a second factor after the password: enter the code and submit it. */
+	enterCode?(page: Page, code: string): Promise<void>
+
 	/** After a step the server refused: resolve once the page shows the person an error. */
 	expectError(page: Page): Promise<void>
 }

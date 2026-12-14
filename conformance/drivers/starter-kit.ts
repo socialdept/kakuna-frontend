@@ -31,5 +31,12 @@ export default defineDriver({
 
 	reject: (page) => page.getByRole('button', { name: 'Deny access' }).click(),
 
+	async enterCode(page, code) {
+		const field = page.locator('input[name=emailOtp]')
+		await field.waitFor()
+		await field.fill(code)
+		await page.getByRole('button', { name: 'Confirm' }).click()
+	},
+
 	expectError: (page) => page.getByRole('alert').first().waitFor(),
 })
