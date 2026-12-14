@@ -2,9 +2,15 @@ import './app.css'
 
 import { mount } from 'svelte'
 import { hydration } from '$lib/hydration'
-import Placeholder from './pages/placeholder.svelte'
+import Account from './pages/account.svelte'
 
-mount(Placeholder, {
+const forcedIdentifier = new URL(window.location.href).searchParams.get('login_hint') || undefined
+
+mount(Account, {
 	target: document.getElementById('root')!,
-	props: { customization: hydration.__customizationData ?? {}, title: 'My Atmosphere Account' },
+	props: {
+		customization: hydration.__customizationData ?? {},
+		sessions: hydration.__deviceSessions ?? [],
+		forcedIdentifier,
+	},
 })

@@ -21,6 +21,7 @@
 		promptMode,
 		forcedIdentifier,
 		onCancel,
+		syncStep = true,
 		children,
 	}: {
 		state: SessionState
@@ -29,6 +30,8 @@
 		promptMode?: string
 		forcedIdentifier?: string
 		onCancel?: () => void
+		/** Keeps the step in the URL fragment. The authorization page does, the account pages use their path. */
+		syncStep?: boolean
 		children: Snippet<[Session]>
 	} = $props()
 
@@ -48,7 +51,8 @@
 
 	const homeView: AuthView = $derived(canSwitchAccounts && canSignUp && sessions.length === 0 ? 'welcome' : 'sign-in')
 
-	const initialStep = readLocationStep()
+	// svelte-ignore state_referenced_locally
+	const initialStep = syncStep ? readLocationStep() : undefined
 	function viewFromStep(step: AuthStep | undefined): AuthView | undefined {
 		if (step === 'reset-password-confirm') return 'reset-password'
 		if (step === 'consent') return undefined
@@ -62,6 +66,7 @@
 	let resetPasswordHint = $state<string>()
 
 	$effect(() => {
+		if (!syncStep) return
 		syncLocationStep(
 			view === 'reset-password' && resetPasswordConfirm ? 'reset-password-confirm' : view === 'authenticated' ? 'consent' : view,
 		)
