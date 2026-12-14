@@ -1,0 +1,121 @@
+<script lang="ts" module>
+	/** Joins the `handle` segment and `domain` suffix a NewHandleField submits. */
+	export function composeHandle({ handle, domain }: { handle?: unknown; domain?: unknown }): string | undefined {
+		if (typeof handle !== 'string' || typeof domain !== 'string' || !handle || !domain) return undefined
+		return `${handle}${domain}`
+	}
+</script>
+
+<script lang="ts">
+	import AtSignIcon from '@lucide/svelte/icons/at-sign'
+	import { Input } from '$lib/components/ui/input'
+	import { RadioGroup, RadioGroupItem } from '$lib/components/ui/radio-group'
+	import { HANDLE_SEGMENT_PATTERN } from '$lib/form-patterns'
+	import { MAX_FULL_LENGTH, MAX_LENGTH, MIN_LENGTH, type ValidDomain, isValidDomain } from '$lib/handle'
+	import { cn } from '$lib/utils'
+	import { inputSize } from './text-field.svelte'
+
+	// The reference's NewHandleField: a typed segment named `handle` and a chosen domain named `domain`, stacked, with
+	// a preview of the whole handle below. Several domains show as full-width radio rows.
+	let {
+		label,
+		domains: availableDomains,
+		defaultHandle,
+		autofocus,
+		required,
+	}: {
+		label?: string
+		domains: readonly string[]
+		defaultHandle?: string
+		autofocus?: boolean
+		required?: boolean
+	} = $props()
+
+	const id = $props.id()
+	// svelte-ignore state_referenced_locally
+	const domains = availableDomains.filter(isValidDomain)
+
+	// svelte-ignore state_referenced_locally
+	let domain = $state<ValidDomain | null>((defaultHandle && domains.find((d) => defaultHandle.endsWith(d))) || domains[0] || null)
+	// svelte-ignore state_referenced_locally
+	let segment = $state(defaultHandle && domain && defaultHandle.endsWith(domain) ? defaultHandle.slice(0, -domain.length) : '')
+
+	const maxLength = $derived(domain ? Math.min(MAX_LENGTH, MAX_FULL_LENGTH - domain.length) : MAX_LENGTH)
+	const valid = $derived(
+		segment.length >= MIN_LENGTH && segment.length <= maxLength && /^[a-z0-9][a-z0-9-]+[a-z0-9]$/.test(segment),
+	)
+	const exampleSegment = 'yourname'
+</script>
+
+{#snippet preview()}
+	Your full username will be:
+	{#if segment}
+		<span class="text-foreground block font-medium break-all">@{segment}{domain}</span>
+	{:else}
+		<span class="block break-all">@{exampleSegment}{domain}</span>
+	{/if}
+{/snippet}
+
+<div class="flex flex-col gap-2">
+	{#if label}
+		<label for="handle_{id}" class="flex w-fit items-center gap-2 text-sm leading-snug font-medium">{label}</label>
+	{/if}
+
+	<div class="relative flex items-center">
+		<span aria-hidden="true" class="text-muted-foreground pointer-events-none absolute left-3 flex items-center">
+			<AtSignIcon class="size-5" />
+		</span>
+		<Input
+			id="handle_{id}"
+			name="handle"
+			title="Type your username"
+			type="text"
+			placeholder="handle.com"
+			inputmode="url"
+			autocorrect="off"
+			autocapitalize="off"
+			autocomplete="off"
+			spellcheck="false"
+			pattern={HANDLE_SEGMENT_PATTERN}
+			minlength={MIN_LENGTH}
+			maxlength={maxLength}
+			dir="auto"
+			{autofocus}
+			{required}
+			aria-describedby="handle_hint_{id}"
+			class={cn(inputSize, 'pl-10')}
+			bind:value={() => segment, (v: string) => (segment = v.toLowerCase())}
+		/>
+	</div>
+
+	<p id="handle_hint_{id}" class={cn('text-xs', !segment || valid ? 'text-muted-foreground' : 'text-destructive')}>
+		Use {MIN_LENGTH}–{maxLength} letters, numbers or hyphens
+	</p>
+
+	{#if domains.length > 1}
+		<RadioGroup
+			name="domain"
+			bind:value={() => domain ?? '', (v: string) => (domain = v as ValidDomain)}
+			aria-label="Select domain"
+			class="mt-1 gap-2"
+		>
+			{#each domains as d (d)}
+				<label
+					for="domain-{id}-{d}"
+					class={cn(
+						'flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors',
+						'has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-2',
+						d === domain ? 'border-primary bg-accent/50' : 'border-input hover:bg-accent/40',
+					)}
+				>
+					<RadioGroupItem id="domain-{id}-{d}" value={d} />
+					<span class="text-sm font-medium">{d}</span>
+				</label>
+			{/each}
+		</RadioGroup>
+		<p class="text-muted-foreground mt-1 text-sm">{@render preview()}</p>
+	{:else}
+		<input type="hidden" name="domain" value={domain ?? ''} />
+		<p class="bg-muted text-muted-foreground mt-1 rounded-lg px-3 py-2.5 text-sm">{@render preview()}</p>
+	{/if}
+</div>
