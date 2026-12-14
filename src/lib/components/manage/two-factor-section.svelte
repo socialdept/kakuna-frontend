@@ -16,6 +16,7 @@
 	import TextField from '$lib/components/forms/fields/text-field.svelte'
 	import { Button } from '$lib/components/ui/button'
 	import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '$lib/components/ui/item'
+	import { Progress } from '$lib/components/ui/progress'
 	import { Skeleton } from '$lib/components/ui/skeleton'
 	import CodeSnippet from '$lib/components/utils/code-snippet.svelte'
 	import { getAuthenticatedSession } from '$lib/account-app.svelte'
@@ -23,6 +24,7 @@
 	import {
 		type ChangeInput,
 		TwoFactorClient,
+		TwoFactorError,
 		type TwoFactorMethod,
 		type TwoFactorState,
 	} from '$lib/kakuna-two-factor'
@@ -138,11 +140,42 @@
 		step = result.backupCodes?.length ? { name: 'backup', codes: result.backupCodes } : undefined
 	}
 
+	// Adding an app or key takes three pages: set it up, confirm it is you, then the code it gives. The code comes last
+	// so an authenticator code is fresh when it is sent. A refused password or current code goes back to page 2.
+	const PAGES = 3
+	let page = $state(1)
+	let saved = $state({ name: '', aesKey: '', password: '', currentCode: '' })
+	let confirmError = $state<unknown>()
+	const CONFIRM_ERRORS = ['InvalidPassword', 'CodeRequired', 'InvalidCode', 'ExpiredCode']
+
+	function startAdding(next: Step) {
+		page = 1
+		saved = { name: '', aesKey: '', password: '', currentCode: '' }
+		confirmError = undefined
+		step = next
+	}
+
 	function startTotp() {
 		setup = undefined
-		step = { name: 'totp' }
+		startAdding({ name: 'totp' })
 		void totpSetup.run()
 	}
+
+	/** Sends the add call. A refused password or current code returns to the page that asked for it. */
+	async function submitAdd(call: () => Promise<{ backupCodes?: string[] }>, title: string) {
+		try {
+			await added(title, await call())
+		} catch (err) {
+			if (err instanceof TwoFactorError && CONFIRM_ERRORS.includes(err.error)) {
+				confirmError = err
+				page = 2
+				return
+			}
+			throw err
+		}
+	}
+
+	const confirm = $derived({ password: saved.password, currentCode: saved.currentCode || undefined })
 </script>
 
 {#snippet methodList(methods: TwoFactorMethod[])}
@@ -238,41 +271,91 @@
 						? 'Create new backup codes'
 						: 'Your backup codes'}
 		description={shown?.name === 'totp'
-			? 'Scan the QR code with your authenticator app, or enter the secret key in it. Then enter the code the app shows.'
+			? page === 1
+				? 'Scan the QR code with your authenticator app, or enter the secret key in it.'
+				: page === 2
+					? 'Name the app and confirm the change.'
+					: 'Enter the code the app shows now.'
 			: shown?.name === 'yubikey'
-				? 'Select the code field and touch your YubiKey. It types a code into the field.'
+				? page === 1
+					? 'Name the YubiKey and give the secret key of its slot when it has one.'
+					: page === 2
+						? 'Confirm the change.'
+						: 'Select the code field and touch your YubiKey. It types a code into the field.'
 				: shown?.name === 'remove'
 					? 'Signing in no longer accepts its codes. Removing the last authenticator app or YubiKey also removes the backup codes.'
 					: shown?.name === 'backup-new'
 						? 'New backup codes replace the current ones, which stop working.'
 						: 'Each code signs in once, in place of a code from an authenticator app or YubiKey. They are shown only now.'}
 	>
-		{#if shown?.name === 'totp'}
-			{#if !setup}
-				{#if totpSetup.error}
-					<ErrorNotice error={totpSetup.error} />
+		{#if shown?.name === 'totp' || shown?.name === 'yubikey'}
+			{@const totp = shown.name === 'totp'}
+			<div class="flex flex-col gap-2">
+				<p class="text-muted-foreground text-sm">Step {page} of {PAGES}</p>
+				<Progress value={(page / PAGES) * 100} class="h-1" />
+			</div>
+			{#if page === 1 && totp}
+				{#if !setup}
+					{#if totpSetup.error}
+						<ErrorNotice error={totpSetup.error} />
+					{:else}
+						<Skeleton class="mx-auto size-48 rounded-lg" />
+					{/if}
 				{:else}
-					<Skeleton class="mx-auto size-48 rounded-lg" />
+					<div class="flex flex-col items-center gap-3">
+						<img src={setup.qrCode} alt="QR code for the authenticator app" class="size-48 rounded-lg border bg-white p-2" />
+						<CodeSnippet label="Secret key" value={setup.secret} class="w-full" />
+					</div>
+					<FormShell submitLabel="Next" onCancel={close} handler={() => { page = 2 }} />
 				{/if}
-			{:else}
+			{:else if page === 1}
+				<FormShell submitLabel="Next" onCancel={close} handler={() => { page = 2 }}>
+					<TextField name="name" label="Name" placeholder="YubiKey" maxlength={64} autocomplete="off" bind:value={saved.name} autofocus />
+					<TextField
+						name="aesKey"
+						label={current.yubicoCloud ? 'Secret key (optional)' : 'Secret key'}
+						description={current.yubicoCloud
+							? "Only for a slot programmed with its own secret key, 32 hexadecimal characters. Without it, the code is checked with Yubico."
+							: "The slot's secret key, 32 hexadecimal characters. This server checks YubiKey codes with the slot's key."}
+						type="text"
+						autocomplete="off"
+						autocapitalize="off"
+						autocorrect="off"
+						spellcheck="false"
+						pattern="[0-9a-fA-F]{'{'}32{'}'}"
+						maxlength={32}
+						required={!current.yubicoCloud}
+						bind:value={saved.aesKey}
+					/>
+				</FormShell>
+			{:else if page === 2}
+				<FormShell
+					submitLabel="Next"
+					onBack={() => (page = 1)}
+					handler={(values) => {
+						saved.password = String(values.password ?? '')
+						saved.currentCode = values.currentCode ? String(values.currentCode) : ''
+						confirmError = undefined
+						page = 3
+					}}
+				>
+					{#if totp}
+						<TextField name="name" label="Name" placeholder="Authenticator app" maxlength={64} autocomplete="off" bind:value={saved.name} />
+					{/if}
+					<ConfirmFields twoFactor={current} onRequestEmail={requestEmail} autofocus={!totp} />
+					{#snippet extra()}{#if confirmError}<ErrorNotice error={confirmError} />{/if}{/snippet}
+				</FormShell>
+			{:else if totp && setup}
 				{@const secret = setup.secret}
-				<div class="flex flex-col items-center gap-3">
-					<img src={setup.qrCode} alt="QR code for the authenticator app" class="size-48 rounded-lg border bg-white p-2" />
-					<CodeSnippet label="Secret key" value={secret} class="w-full" />
-				</div>
 				<FormShell
 					submitLabel="Add authenticator app"
-					onCancel={close}
+					onBack={() => (page = 2)}
 					onLoadingChange={(v) => (submitting = v)}
-					handler={async (values) => {
-						const result = await client.addTotp({
-							...change(values),
-							name: String(values.name ?? ''),
-							secret,
-							code: String(values.code ?? ''),
-						})
-						await added('Authenticator app added', result)
-					}}
+					handler={(values) =>
+						submitAdd(
+							() => client.addTotp({ ...confirm, name: saved.name, secret, code: String(values.code ?? '') }),
+							'Authenticator app added',
+						)}
 				>
 					<TextField
 						name="code"
@@ -285,55 +368,32 @@
 						required
 						autofocus
 					/>
-					<TextField name="name" label="Name" placeholder="Authenticator app" maxlength={64} autocomplete="off" />
-					<ConfirmFields twoFactor={current} onRequestEmail={requestEmail} />
+				</FormShell>
+			{:else}
+				<FormShell
+					submitLabel="Add YubiKey"
+					onBack={() => (page = 2)}
+					onLoadingChange={(v) => (submitting = v)}
+					handler={(values) =>
+						submitAdd(
+							() => client.addYubikey({ ...confirm, name: saved.name, aesKey: saved.aesKey, otp: String(values.otp ?? '') }),
+							'YubiKey added',
+						)}
+				>
+					<TextField
+						name="otp"
+						label="Code from the YubiKey"
+						type="text"
+						autocomplete="off"
+						autocapitalize="off"
+						autocorrect="off"
+						spellcheck="false"
+						maxlength={64}
+						required
+						autofocus
+					/>
 				</FormShell>
 			{/if}
-		{:else if shown?.name === 'yubikey'}
-			<FormShell
-				submitLabel="Add YubiKey"
-				onCancel={close}
-				onLoadingChange={(v) => (submitting = v)}
-				handler={async (values) => {
-					const result = await client.addYubikey({
-						...change(values),
-						name: String(values.name ?? ''),
-						otp: String(values.otp ?? ''),
-						aesKey: String(values.aesKey ?? ''),
-					})
-					await added('YubiKey added', result)
-				}}
-			>
-				<TextField
-					name="otp"
-					label="Code from the YubiKey"
-					type="text"
-					autocomplete="off"
-					autocapitalize="off"
-					autocorrect="off"
-					spellcheck="false"
-					maxlength={64}
-					required
-					autofocus
-				/>
-				<TextField name="name" label="Name" placeholder="YubiKey" maxlength={64} autocomplete="off" />
-				<TextField
-					name="aesKey"
-					label={current.yubicoCloud ? 'Secret key (optional)' : 'Secret key'}
-					description={current.yubicoCloud
-						? "Only for a slot programmed with its own secret key, 32 hexadecimal characters. Without it, the code is checked with Yubico."
-						: "The slot's secret key, 32 hexadecimal characters. This server checks YubiKey codes with the slot's key."}
-					type="text"
-					autocomplete="off"
-					autocapitalize="off"
-					autocorrect="off"
-					spellcheck="false"
-					pattern="[0-9a-fA-F]{'{'}32{'}'}"
-					maxlength={32}
-					required={!current.yubicoCloud}
-				/>
-				<ConfirmFields twoFactor={current} onRequestEmail={requestEmail} />
-			</FormShell>
 		{:else if shown?.name === 'remove'}
 			{@const method = shown.method}
 			<FormShell
