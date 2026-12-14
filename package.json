@@ -9,6 +9,7 @@
 	},
 	"devDependencies": {
 		"@atproto/oauth-provider-api": "0.12.2",
+		"@atproto/syntax": "0.8.0",
 		"@lucide/svelte": "^1.64.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
