@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { type Page, type Response, test as base, expect } from '@playwright/test'
 import type { Account, Driver } from './driver'
-import { API, CALLBACK, createAccount, frontendDist, useFrontend } from './server'
+import { API, CALLBACK, createAccount, deleteAccount, frontendDist, useFrontend } from './server'
 
 // Each test gets the frontend's driver, a fresh account, and a page that fails the test on a console error, a broken
 // content security policy, or an API call the server refused for a missing check (fetch metadata, referrer, CSRF).
@@ -20,7 +20,9 @@ export const test = base.extend<Fixtures>({
 		await use(mod.default as Driver)
 	},
 	account: async ({}, use) => {
-		await use(await createAccount())
+		const account = await createAccount()
+		await use(account)
+		await deleteAccount(account)
 	},
 	api: async ({}, use) => {
 		await use([])

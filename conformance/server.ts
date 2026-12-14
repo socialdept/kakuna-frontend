@@ -40,6 +40,21 @@ export async function createAccount(): Promise<Account> {
 	return { ...account, did: out.did }
 }
 
+/**
+ * Deletes an account the suite created, with KAKUNA_CONFORMANCE_ADMIN_PASSWORD. Without it the accounts stay on the
+ * server.
+ */
+export async function deleteAccount(account: Account) {
+	const password = process.env.KAKUNA_CONFORMANCE_ADMIN_PASSWORD
+	if (!password) return
+	const r = await fetch(`${baseURL}/xrpc/com.atproto.admin.deleteAccount`, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json', authorization: `Basic ${btoa(`admin:${password}`)}` },
+		body: JSON.stringify({ did: account.did }),
+	})
+	if (!r.ok) throw new Error(`deleting ${account.handle}: ${r.status} ${await r.text()}`)
+}
+
 /** A DPoP key and the proofs signed with it, as an OAuth client keeps them. */
 class DPoP {
 	private keys = crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])

@@ -22,9 +22,11 @@ KAKUNA_CONFORMANCE_DIST=dist bun run conformance           # every flow, through
 | `KAKUNA_E2E_URL` | The kakuna to run against. Defaults to `https://kakuna.atmos.internal`. It must serve a built frontend (`KAKUNA_FRONTEND` other than `cocoon`), so the pages have a shell to swap into. |
 | `KAKUNA_CONFORMANCE_DIST` | The build to check. Without it the suite checks the frontend the server serves. |
 | `KAKUNA_CONFORMANCE_DRIVER` | The driver, a path relative to this folder. Defaults to `./drivers/starter-kit.ts`. |
+| `KAKUNA_CONFORMANCE_ADMIN_PASSWORD` | The server's admin password. With it, each test deletes the account it created. |
 | `KAKUNA_CONFORMANCE_INVITE` | An invite code with enough uses, when the server requires invites. Each test signs up a fresh account. |
 
-Run it against a test server, never a production PDS: every test creates an account.
+Run it against a test server, never a production PDS: every test creates an account, and without the admin password
+the accounts stay.
 
 ## Writing a driver
 
