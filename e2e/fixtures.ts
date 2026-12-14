@@ -49,3 +49,19 @@ export async function signInToAccount(page: Page, handle: string, password = PAS
 	await page.getByRole('button', { name: /^sign in$/i }).click()
 	await page.waitForURL(/\/account\/u\//)
 }
+
+/**
+ * Starts an OAuth sign-in from the sandbox's Social app and waits for kakuna's authorization page. Kakuna handles do
+ * not resolve from there, so the account is named by DID.
+ */
+export async function startAuthorization(page: Page, did: string) {
+	await page.goto('https://social.atmos.internal')
+	const dialog = page.getByRole('dialog', { name: /sign in to social/i })
+	if (!(await dialog.isVisible({ timeout: 3000 }).catch(() => false))) {
+		await page.getByRole('complementary').getByRole('button', { name: 'Sign in' }).click()
+	}
+	await dialog.getByRole('radio', { name: 'OAuth' }).click()
+	await dialog.getByRole('combobox').fill(did)
+	await dialog.getByRole('button', { name: 'Continue' }).click()
+	await page.waitForURL(/kakuna\.atmos\.internal\/oauth\/authorize/)
+}
