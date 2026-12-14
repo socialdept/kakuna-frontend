@@ -4,7 +4,6 @@
 	import MailIcon from '@lucide/svelte/icons/mail'
 	import MoonIcon from '@lucide/svelte/icons/moon'
 	import ShieldAlertIcon from '@lucide/svelte/icons/shield-alert'
-	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check'
 	import SunIcon from '@lucide/svelte/icons/sun'
 	import TrashIcon from '@lucide/svelte/icons/trash'
 	import DeactivateAccountDialog from '$lib/components/dialogs/deactivate-account-dialog.svelte'
@@ -27,8 +26,8 @@
 	import { getCustomization } from '$lib/customization'
 	import { getNotifications } from '$lib/notifications.svelte'
 
-	// The reference's /account/u/:id/manage: the account's settings as a list of rows, each opening its dialog, and
-	// kakuna's authenticator apps, YubiKeys and backup codes below them. Each call toasts its outcome, as the
+	// The reference's /account/u/:id/manage: the account's settings as a list of rows, each opening its dialog, with the
+	// 2FA row opening in place to emailed codes and kakuna's authenticator apps, YubiKeys and backup codes. Each call toasts its outcome, as the
 	// reference's mutations do, and the API's success hooks put the updated account in the session.
 	const auth = getAuthenticatedSession()
 	const { availableUserDomains = [], show2FaWarningOnEmailUpdate } = getCustomization()
@@ -173,60 +172,54 @@
 			>
 				{#snippet trigger({ props })}<SettingsRow {...props} icon={LockIcon}>Password</SettingsRow>{/snippet}
 			</UpdatePasswordDialog>
-
-			{#if account.emailAuthFactor}
-				<DisableEmailAuthFactorDialog
-					{email}
-					onRequest={async () => {
-						try {
-							await auth.api.disableEmailAuthFactor({ did })
-							notify({
-								title: 'Email login verification disabled',
-								description: 'You will no longer be prompted for a code to sign in.',
-							})
-						} catch (err) {
-							if (err instanceof SecondAuthenticationFactorRequiredError) return { tokenRequired: true }
-							notifyError(err, { title: 'Failed to send security code', description: 'Please try again in a moment.' })
-							throw err
-						}
-					}}
-					onConfirm={async ({ token }) => {
-						await mutate(
-							() => auth.api.disableEmailAuthFactor({ did, token }),
-							['Email login verification disabled', 'You will no longer be prompted for a code to sign in.'],
-							(err) =>
-								err instanceof SecondAuthenticationFactorRequiredError
-									? null
-									: ['Failed to disable email login verification', 'Please try again in a moment.'],
-						)
-					}}
-				>
-					{#snippet trigger({ props })}
-						<SettingsRow {...props} icon={ShieldCheckIcon} value="Enabled">Two-factor authentication (2FA)</SettingsRow>
-					{/snippet}
-				</DisableEmailAuthFactorDialog>
-			{:else if !account.emailVerified}
-				<SettingsRow disabled icon={ShieldAlertIcon} value="Verify email to enable">
-					Two-factor authentication (2FA)
-				</SettingsRow>
-			{:else}
-				<EnableEmailAuthFactorDialog
-					onConfirm={async () => {
-						await mutate(
-							() => auth.api.enableEmailAuthFactor({ did }),
-							['Email login verification enabled', 'Your next login will require a code that is sent to your email address.'],
-							['Failed to enable email login verification', 'Please try again in a moment.'],
-						)
-					}}
-				>
-					{#snippet trigger({ props })}
-						<SettingsRow {...props} icon={ShieldAlertIcon} value="Disabled">Two-factor authentication (2FA)</SettingsRow>
-					{/snippet}
-				</EnableEmailAuthFactorDialog>
-			{/if}
 		{/if}
 
-		<TwoFactorSection />
+		<TwoFactorSection>
+			{#snippet emailAction()}
+				{#if account.email && account.emailAuthFactor}
+					<DisableEmailAuthFactorDialog
+						email={account.email}
+						onRequest={async () => {
+							try {
+								await auth.api.disableEmailAuthFactor({ did })
+								notify({
+									title: 'Email login verification disabled',
+									description: 'You will no longer be prompted for a code to sign in.',
+								})
+							} catch (err) {
+								if (err instanceof SecondAuthenticationFactorRequiredError) return { tokenRequired: true }
+								notifyError(err, { title: 'Failed to send security code', description: 'Please try again in a moment.' })
+								throw err
+							}
+						}}
+						onConfirm={async ({ token }) => {
+							await mutate(
+								() => auth.api.disableEmailAuthFactor({ did, token }),
+								['Email login verification disabled', 'You will no longer be prompted for a code to sign in.'],
+								(err) =>
+									err instanceof SecondAuthenticationFactorRequiredError
+										? null
+										: ['Failed to disable email login verification', 'Please try again in a moment.'],
+							)
+						}}
+					>
+						{#snippet trigger({ props })}<Button {...props} variant="secondary" size="xs">Turn off</Button>{/snippet}
+					</DisableEmailAuthFactorDialog>
+				{:else if account.emailVerified}
+					<EnableEmailAuthFactorDialog
+						onConfirm={async () => {
+							await mutate(
+								() => auth.api.enableEmailAuthFactor({ did }),
+								['Email login verification enabled', 'Your next login will require a code that is sent to your email address.'],
+								['Failed to enable email login verification', 'Please try again in a moment.'],
+							)
+						}}
+					>
+						{#snippet trigger({ props })}<Button {...props} variant="secondary" size="xs">Turn on</Button>{/snippet}
+					</EnableEmailAuthFactorDialog>
+				{/if}
+			{/snippet}
+		</TwoFactorSection>
 
 		{#if account.deactivated}
 			<ReactivateAccountDialog

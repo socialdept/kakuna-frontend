@@ -1,8 +1,11 @@
 <script lang="ts">
+	import { Accordion } from 'bits-ui'
 	import KeyRoundIcon from '@lucide/svelte/icons/key-round'
 	import ListChecksIcon from '@lucide/svelte/icons/list-checks'
+	import MailIcon from '@lucide/svelte/icons/mail'
+	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check'
 	import SmartphoneIcon from '@lucide/svelte/icons/smartphone'
-	import { onMount } from 'svelte'
+	import { type Snippet, onMount } from 'svelte'
 	import { AsyncAction } from '$lib/async-action.svelte'
 	import DialogShell from '$lib/components/dialogs/dialog-shell.svelte'
 	import ErrorNotice from '$lib/components/feedback/error-notice.svelte'
@@ -25,13 +28,18 @@
 	} from '$lib/kakuna-two-factor'
 	import { getNotifications } from '$lib/notifications.svelte'
 	import ConfirmFields from './two-factor-confirm-fields.svelte'
-	import SettingsRow from './settings-row.svelte'
+	import SettingsAccordionRow from './settings-accordion-row.svelte'
+	import TwoFactorLine from './two-factor-line.svelte'
 
-	// kakuna's own second factors on the manage page: authenticator apps, YubiKeys and backup codes, through the
-	// garden.kakuna.account.* methods. The row opens one dialog that lists them and walks through each change. Every
-	// change asks for the password and, once there is a second factor, a current code.
+	// The manage page's 2FA row. It opens in place to one line per kind of second factor: the reference's emailed
+	// codes, and kakuna's authenticator apps, YubiKeys and backup codes through the garden.kakuna.account.* methods.
+	// The email line's action is the reference's enable or disable dialog, passed in by the page. Every other action
+	// opens one dialog at its step. Each change asks for the password and, once there is a second factor, a current code.
+	let { emailAction }: { emailAction?: Snippet } = $props()
+
 	const session = getAuthenticatedSession()
 	const { notify, notifyError } = getNotifications()
+	const account = $derived(session.account)
 
 	const client = new TwoFactorClient(
 		session.account.did,
@@ -58,21 +66,25 @@
 		})
 	})
 
+	const showsKakuna = $derived(!unavailable && (offersTotp || offersYubikey))
+	const apps = $derived(tf?.methods.filter((m) => m.kind !== 'yubikey') ?? [])
+	const keys = $derived(tf?.methods.filter((m) => m.kind === 'yubikey') ?? [])
+
 	type Step =
-		| { name: 'list' }
 		| { name: 'totp' }
 		| { name: 'yubikey' }
 		| { name: 'remove'; method: TwoFactorMethod }
 		| { name: 'backup-new' }
 		| { name: 'backup'; codes: string[] }
 
-	let open = $state(false)
-	let step = $state<Step>({ name: 'list' })
-	let submitting = $state(false)
-
+	let step = $state<Step>()
+	// The last step stays drawn while the dialog closes.
+	let shown = $state<Step>()
 	$effect(() => {
-		if (!open) step = { name: 'list' }
+		if (step) shown = step
 	})
+	let submitting = $state(false)
+	const close = () => (step = undefined)
 
 	const totpSetup = new AsyncAction(async (signal) => {
 		setup = await client.startTotp(signal)
@@ -82,13 +94,27 @@
 	const dateFormat = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
 	const formatDate = (iso: string) => dateFormat.format(new Date(iso))
 
-	const kindLabel = (kind: string) => (kind === 'yubikey' ? 'YubiKey' : 'Authenticator app')
+	const count = (list: TwoFactorMethod[]) =>
+		list.length === 0 ? 'None added' : list.length === 1 ? list[0].name : `${list.length} added`
+
+	const emailValue = $derived.by(() => {
+		if (!account.email) return 'Needs an email address'
+		if (!account.emailVerified) return 'Verify email to turn on'
+		if (!account.emailAuthFactor) return 'Off'
+		return tf?.methods.length ? 'On, not asked while an app or key is added' : 'On'
+	})
 
 	const summary = $derived.by(() => {
-		if (!tf) return undefined
-		if (tf.methods.length === 0) return 'None added'
-		return tf.methods.map((m) => m.name).join(', ')
+		const parts: string[] = []
+		if (account.emailAuthFactor) parts.push('Email codes')
+		if (apps.length) parts.push(apps.length === 1 ? 'Authenticator app' : `${apps.length} authenticator apps`)
+		if (keys.length) parts.push(keys.length === 1 ? 'YubiKey' : `${keys.length} YubiKeys`)
+		return parts.length ? parts.join(', ') : 'Off'
 	})
+
+	const backupValue = $derived(
+		!tf ? '' : tf.backupCodesRemaining === 1 ? '1 code left' : tf.backupCodesRemaining === 0 ? 'None left' : `${tf.backupCodesRemaining} codes left`,
+	)
 
 	const change = (values: Record<string, FormDataEntryValue>): ChangeInput => ({
 		password: String(values.password ?? ''),
@@ -105,11 +131,11 @@
 		}
 	}
 
-	/** After an added method: show the first backup codes when there are any, or go back to the list. */
+	/** After an added method: show the first backup codes when there are any, or close. */
 	async function added(title: string, result: { backupCodes?: string[] }) {
 		notify({ title, description: 'Signing in now needs a code from it in place of an emailed code.' })
 		await load.run()
-		step = result.backupCodes?.length ? { name: 'backup', codes: result.backupCodes } : { name: 'list' }
+		step = result.backupCodes?.length ? { name: 'backup', codes: result.backupCodes } : undefined
 	}
 
 	function startTotp() {
@@ -119,107 +145,109 @@
 	}
 </script>
 
-{#if !unavailable && (offersTotp || offersYubikey)}
-	<DialogShell
-		bind:open
-		dismissable={!submitting}
-		title={step.name === 'totp'
-			? 'Add an authenticator app'
-			: step.name === 'yubikey'
-				? 'Add a YubiKey'
-				: step.name === 'remove'
-					? `Remove ${step.method.name}`
-					: step.name === 'backup-new'
-						? 'Create new backup codes'
-						: step.name === 'backup'
-							? 'Your backup codes'
-							: 'Authenticator apps and YubiKeys'}
-		description={step.name === 'totp'
-			? 'Scan the QR code with your authenticator app, or enter the secret key in it. Then enter the code the app shows.'
-			: step.name === 'yubikey'
-				? 'Select the code field and touch your YubiKey. It types a code into the field.'
-				: step.name === 'remove'
-					? 'Signing in no longer accepts its codes. Removing the last authenticator app or YubiKey also removes the backup codes.'
-					: step.name === 'backup-new'
-						? 'New backup codes replace the current ones, which stop working.'
-						: step.name === 'backup'
-							? 'Each code signs in once, in place of a code from an authenticator app or YubiKey. They are shown only now.'
-							: 'An authenticator app or YubiKey gives the code that signing in asks for, in place of an emailed code.'}
-	>
-		{#snippet trigger({ props })}
-			<SettingsRow {...props} icon={KeyRoundIcon} disabled={!tf}>
-				Authenticator apps and YubiKeys
-				{#snippet value()}
-					{#if summary}{summary}{:else}<Skeleton class="h-4 w-32" />{/if}
-				{/snippet}
-			</SettingsRow>
+{#snippet methodList(methods: TwoFactorMethod[])}
+	<div role="list" class="bg-background flex w-full flex-col rounded-lg border">
+		{#each methods as method (method.methodId)}
+			<Item size="xs" role="listitem" class="border-border rounded-none border-0 not-first:border-t">
+				<ItemMedia>
+					{#if method.kind === 'yubikey'}
+						<KeyRoundIcon aria-hidden="true" class="text-muted-foreground size-4" />
+					{:else}
+						<SmartphoneIcon aria-hidden="true" class="text-muted-foreground size-4" />
+					{/if}
+				</ItemMedia>
+				<ItemContent class="min-w-0">
+					<ItemTitle class="w-full"><span class="block min-w-0 truncate">{method.name}</span></ItemTitle>
+					<ItemDescription class="text-xs">
+						Added {formatDate(method.createdAt)}{#if method.lastUsedAt}, last used {formatDate(method.lastUsedAt)}{/if}
+					</ItemDescription>
+				</ItemContent>
+				<ItemActions>
+					<Button
+						variant="ghost"
+						size="xs"
+						class="text-destructive hover:bg-destructive/10 hover:text-destructive"
+						onclick={() => (step = { name: 'remove', method })}
+					>
+						Remove
+					</Button>
+				</ItemActions>
+			</Item>
+		{/each}
+	</div>
+{/snippet}
+
+<Accordion.Root type="single">
+	<SettingsAccordionRow id="two-factor" icon={ShieldCheckIcon} title="Two-factor authentication (2FA)">
+		{#snippet value()}
+			{#if showsKakuna && !tf}<Skeleton class="h-4 w-32" />{:else}{summary}{/if}
 		{/snippet}
-
-		{#if !tf}
-			{#if load.error}<ErrorNotice error={load.error} />{/if}
-		{:else if step.name === 'list'}
-			{@const current = tf}
-			<div class="flex flex-col gap-4">
-				{#if current.methods.length === 0}
-					<Notice role="note" class="text-sm">No authenticator app or YubiKey is added to this account.</Notice>
-				{:else}
-					<div role="list" data-slot="item-group" class="group/item-group flex w-full flex-col gap-2.5">
-						{#each current.methods as method (method.methodId)}
-							<Item variant="outline" size="sm" role="listitem">
-								<ItemMedia>
-									{#if method.kind === 'yubikey'}
-										<KeyRoundIcon aria-hidden="true" class="text-muted-foreground size-5" />
-									{:else}
-										<SmartphoneIcon aria-hidden="true" class="text-muted-foreground size-5" />
-									{/if}
-								</ItemMedia>
-								<ItemContent class="min-w-0">
-									<ItemTitle class="w-full"><span class="block min-w-0 truncate">{method.name}</span></ItemTitle>
-									<ItemDescription>
-										{kindLabel(method.kind)}, added {formatDate(method.createdAt)}{#if method.lastUsedAt}, last used
-											{formatDate(method.lastUsedAt)}{/if}
-									</ItemDescription>
-								</ItemContent>
-								<ItemActions>
-									<Button
-										variant="ghost"
-										size="sm"
-										class="text-destructive hover:bg-destructive/10 hover:text-destructive"
-										onclick={() => (step = { name: 'remove', method })}
-									>
-										Remove
-									</Button>
-								</ItemActions>
-							</Item>
-						{/each}
+		<div class="flex flex-col divide-y">
+			<TwoFactorLine icon={MailIcon} title="Email codes" value={emailValue} action={emailAction} />
+			{#if showsKakuna}
+				{#if !tf}
+					<div class="flex flex-col gap-2 py-2.5">
+						{#if load.error}<ErrorNotice error={load.error} />{:else}<Skeleton class="h-9 w-full" /><Skeleton class="h-9 w-full" />{/if}
 					</div>
-
-					<Item variant="muted" size="sm">
-						<ItemMedia><ListChecksIcon aria-hidden="true" class="text-muted-foreground size-5" /></ItemMedia>
-						<ItemContent>
-							<ItemTitle>Backup codes</ItemTitle>
-							<ItemDescription>
-								{current.backupCodesRemaining}
-								{current.backupCodesRemaining === 1 ? 'code' : 'codes'} left
-							</ItemDescription>
-						</ItemContent>
-						<ItemActions>
-							<Button variant="secondary" size="sm" onclick={() => (step = { name: 'backup-new' })}>Create new codes</Button>
-						</ItemActions>
-					</Item>
+				{:else}
+					{#if offersTotp || apps.length}
+						<TwoFactorLine icon={SmartphoneIcon} title="Authenticator apps" value={count(apps)}>
+							{#snippet action()}
+								{#if offersTotp}<Button variant="secondary" size="xs" onclick={startTotp}>Add</Button>{/if}
+							{/snippet}
+							{#if apps.length}{@render methodList(apps)}{/if}
+						</TwoFactorLine>
+					{/if}
+					{#if offersYubikey || keys.length}
+						<TwoFactorLine icon={KeyRoundIcon} title="YubiKeys" value={count(keys)}>
+							{#snippet action()}
+								{#if offersYubikey}
+									<Button variant="secondary" size="xs" onclick={() => (step = { name: 'yubikey' })}>Add</Button>
+								{/if}
+							{/snippet}
+							{#if keys.length}{@render methodList(keys)}{/if}
+						</TwoFactorLine>
+					{/if}
+					{#if tf.methods.length}
+						<TwoFactorLine icon={ListChecksIcon} title="Backup codes" value={backupValue}>
+							{#snippet action()}
+								<Button variant="secondary" size="xs" onclick={() => (step = { name: 'backup-new' })}>Create new codes</Button>
+							{/snippet}
+						</TwoFactorLine>
+					{/if}
 				{/if}
+			{/if}
+		</div>
+	</SettingsAccordionRow>
+</Accordion.Root>
 
-				<div class={actionRow}>
-					{#if offersTotp}
-						<ActionButton onclick={startTotp}>Add authenticator app</ActionButton>
-					{/if}
-					{#if offersYubikey}
-						<ActionButton variant="secondary" onclick={() => (step = { name: 'yubikey' })}>Add YubiKey</ActionButton>
-					{/if}
-				</div>
-			</div>
-		{:else if step.name === 'totp'}
-			{@const current = tf}
+{#if showsKakuna && tf}
+	{@const current = tf}
+	<DialogShell
+		bind:open={() => step !== undefined, (next) => {
+			if (!next) close()
+		}}
+		dismissable={!submitting}
+		title={shown?.name === 'totp'
+			? 'Add an authenticator app'
+			: shown?.name === 'yubikey'
+				? 'Add a YubiKey'
+				: shown?.name === 'remove'
+					? `Remove ${shown.method.name}`
+					: shown?.name === 'backup-new'
+						? 'Create new backup codes'
+						: 'Your backup codes'}
+		description={shown?.name === 'totp'
+			? 'Scan the QR code with your authenticator app, or enter the secret key in it. Then enter the code the app shows.'
+			: shown?.name === 'yubikey'
+				? 'Select the code field and touch your YubiKey. It types a code into the field.'
+				: shown?.name === 'remove'
+					? 'Signing in no longer accepts its codes. Removing the last authenticator app or YubiKey also removes the backup codes.'
+					: shown?.name === 'backup-new'
+						? 'New backup codes replace the current ones, which stop working.'
+						: 'Each code signs in once, in place of a code from an authenticator app or YubiKey. They are shown only now.'}
+	>
+		{#if shown?.name === 'totp'}
 			{#if !setup}
 				{#if totpSetup.error}
 					<ErrorNotice error={totpSetup.error} />
@@ -234,7 +262,7 @@
 				</div>
 				<FormShell
 					submitLabel="Add authenticator app"
-					onBack={() => (step = { name: 'list' })}
+					onCancel={close}
 					onLoadingChange={(v) => (submitting = v)}
 					handler={async (values) => {
 						const result = await client.addTotp({
@@ -261,11 +289,10 @@
 					<ConfirmFields twoFactor={current} onRequestEmail={requestEmail} />
 				</FormShell>
 			{/if}
-		{:else if step.name === 'yubikey'}
-			{@const current = tf}
+		{:else if shown?.name === 'yubikey'}
 			<FormShell
 				submitLabel="Add YubiKey"
-				onBack={() => (step = { name: 'list' })}
+				onCancel={close}
 				onLoadingChange={(v) => (submitting = v)}
 				handler={async (values) => {
 					const result = await client.addYubikey({
@@ -307,28 +334,26 @@
 				/>
 				<ConfirmFields twoFactor={current} onRequestEmail={requestEmail} />
 			</FormShell>
-		{:else if step.name === 'remove'}
-			{@const current = tf}
-			{@const method = step.method}
+		{:else if shown?.name === 'remove'}
+			{@const method = shown.method}
 			<FormShell
 				submitLabel="Remove"
 				submitVariant="destructive"
-				onBack={() => (step = { name: 'list' })}
+				onCancel={close}
 				onLoadingChange={(v) => (submitting = v)}
 				handler={async (values) => {
 					await client.remove({ ...change(values), methodId: method.methodId })
 					notify({ title: 'Sign-in method removed', description: `${method.name} no longer signs in to this account.` })
 					await load.run()
-					step = { name: 'list' }
+					close()
 				}}
 			>
 				<ConfirmFields twoFactor={current} onRequestEmail={requestEmail} autofocus />
 			</FormShell>
-		{:else if step.name === 'backup-new'}
-			{@const current = tf}
+		{:else if shown?.name === 'backup-new'}
 			<FormShell
 				submitLabel="Create new codes"
-				onBack={() => (step = { name: 'list' })}
+				onCancel={close}
 				onLoadingChange={(v) => (submitting = v)}
 				handler={async (values) => {
 					const { backupCodes } = await client.createBackupCodes(change(values))
@@ -339,8 +364,8 @@
 			>
 				<ConfirmFields twoFactor={current} onRequestEmail={requestEmail} autofocus />
 			</FormShell>
-		{:else if step.name === 'backup'}
-			{@const codes = step.codes}
+		{:else if shown?.name === 'backup'}
+			{@const codes = shown.codes}
 			<div class="flex flex-col gap-4">
 				<Notice role="warning" class="text-sm">
 					Store these codes somewhere safe. They cannot be shown again.
@@ -352,7 +377,7 @@
 					<CopyButton value={codes.join('\n')} size="icon-sm" class="absolute top-2 right-2" />
 				</div>
 				<div class={actionRow}>
-					<ActionButton onclick={() => (step = { name: 'list' })}>Done</ActionButton>
+					<ActionButton onclick={close}>Done</ActionButton>
 				</div>
 			</div>
 		{/if}

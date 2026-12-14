@@ -22,7 +22,27 @@ test('opens each account settings dialog', async ({ watched: page, context, shot
 		await expect(dialog).toBeHidden()
 	}
 
+	// The 2FA row opens in place to one line per kind. brisk-wren's email is unverified, so email codes cannot be on.
 	const twoFactor = page.getByRole('button', { name: /two-factor authentication/i })
-	await expect(twoFactor).toBeDisabled()
-	await expect(twoFactor).toHaveClass(/settings-row-disabled/)
+	await expect(twoFactor).toHaveAttribute('aria-expanded', 'false')
+	await twoFactor.click()
+	await expect(twoFactor).toHaveAttribute('aria-expanded', 'true')
+	const lines = page.locator('[data-slot=two-factor-line]')
+	await expect(lines.filter({ hasText: 'Email codes' })).toContainText('Verify email to turn on')
+	await expect(lines.filter({ hasText: 'Email codes' }).getByRole('button')).toHaveCount(0)
+	await page.locator('[data-slot=settings-accordion-row] [data-state=open]').last().evaluate((el) =>
+		Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+	)
+	await shot('manage-two-factor-open')
+
+	for (const [line, title] of [
+		['Authenticator apps', 'Add an authenticator app'],
+		['YubiKeys', 'Add a YubiKey'],
+	] as const) {
+		await lines.filter({ hasText: line }).getByRole('button', { name: 'Add' }).click()
+		const dialog = page.getByRole('dialog')
+		await expect(dialog.getByRole('heading', { name: title })).toBeVisible()
+		await page.keyboard.press('Escape')
+		await expect(dialog).toBeHidden()
+	}
 })
