@@ -15,7 +15,6 @@
 
 <SignInView
 	{disableRemember}
-	rememberDefault={true}
 	{forcedIdentifier}
 	sessions={auth.sessions}
 	session={pending}

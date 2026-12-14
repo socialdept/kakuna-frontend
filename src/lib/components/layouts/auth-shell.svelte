@@ -4,6 +4,7 @@
 	import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '$lib/components/ui/card'
 	import LinkExternal from '$lib/components/utils/link-external.svelte'
 	import { getCustomization } from '$lib/customization'
+	import LocaleSelector from '$lib/components/locale-selector.svelte'
 	import { shortLinkTitle } from '$lib/links'
 	import { cn } from '$lib/utils'
 
@@ -64,6 +65,7 @@
 			<CardContent>{@render children?.()}</CardContent>
 
 			<CardFooter class="flex-col justify-center gap-4 border-t-0 bg-transparent pt-2">
+				<LocaleSelector class="text-action px-3 data-[size=sm]:h-10" />
 				{#if links?.length}
 					<div class="text-muted-foreground flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-base whitespace-nowrap">
 						{#each links as link (link.href)}

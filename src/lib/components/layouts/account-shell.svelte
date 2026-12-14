@@ -2,6 +2,7 @@
 	import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left'
 	import type { Snippet } from 'svelte'
 	import AccountMenu from '$lib/components/identity/account-menu.svelte'
+	import LocaleSelector from '$lib/components/locale-selector.svelte'
 	import { Button } from '$lib/components/ui/button'
 	import { Separator } from '$lib/components/ui/separator'
 	import {
@@ -119,6 +120,7 @@
 		</SidebarContent>
 
 		<SidebarFooter>
+			<LocaleSelector class="w-full" />
 			<AccountMenu />
 		</SidebarFooter>
 	</Sidebar>

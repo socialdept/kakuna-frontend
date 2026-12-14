@@ -40,12 +40,14 @@ export const accounts = {
 }
 
 /** Signs in on /account/sign-in and waits for the account home. */
-export async function signInToAccount(page: Page, handle: string, password = PASSWORD) {
-	await page.goto('/account/sign-in')
+export async function signInToAccount(page: Page, handle: string, password = PASSWORD, origin = '') {
+	await page.goto(`${origin}/account/sign-in`)
 	const other = page.getByRole('button', { name: /another account|other account/i })
 	if (await other.isVisible().catch(() => false)) await other.click()
 	await page.getByRole('textbox', { name: /identifier|handle|username/i }).first().fill(handle)
 	await page.locator('input[type=password]').fill(password)
+	const remember = page.getByRole('checkbox', { name: /remember/i })
+	if (await remember.isVisible().catch(() => false)) await remember.check()
 	await page.getByRole('button', { name: /^sign in$/i }).click()
 	await page.waitForURL(/\/account\/u\//)
 }
