@@ -29,6 +29,7 @@
 		handler,
 		onValues,
 		submitLabel = 'Submit',
+		submitIcon,
 		submitVariant = 'default',
 		submittable = true,
 		onCancel,
@@ -49,6 +50,8 @@
 		handler: (values: TValues, signal: AbortSignal) => void | PromiseLike<void>
 		onValues?: (values: Partial<TValues>) => void
 		submitLabel?: string | null
+		/** Drawn after the submit label, as the reference's labels that carry an icon. */
+		submitIcon?: Snippet
 		submitVariant?: 'default' | 'destructive' | 'secondary'
 		submittable?: boolean
 		onCancel?: () => void
@@ -106,6 +109,7 @@
 			<ActionButton type="submit" variant={submitVariant} disabled={off || !submittable}>
 				{#if busy}<Loader2Icon class="animate-spin" aria-hidden="true" />{/if}
 				{submitLabel}
+				{@render submitIcon?.()}
 			</ActionButton>
 		{/if}
 		{@render actions?.()}

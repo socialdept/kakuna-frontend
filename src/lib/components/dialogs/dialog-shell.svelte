@@ -15,7 +15,7 @@
 		children,
 	}: {
 		trigger?: Snippet<[{ props: Record<string, unknown> }]>
-		title: string
+		title: string | Snippet
 		description?: string | Snippet
 		open?: boolean
 		dismissable?: boolean
@@ -42,7 +42,7 @@
 		escapeKeydownBehavior={dismissable ? 'close' : 'ignore'}
 	>
 		<DialogHeader>
-			<DialogTitle>{title}</DialogTitle>
+			<DialogTitle>{#if typeof title === 'string'}{title}{:else}{@render title()}{/if}</DialogTitle>
 			{#if description}
 				<DialogDescription>
 					{#if typeof description === 'string'}{description}{:else}{@render description()}{/if}

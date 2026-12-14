@@ -5,21 +5,27 @@
 <script lang="ts">
 	import type { ComponentProps } from 'svelte'
 	import { OTP_CODE_PATTERN, formatOtpCode } from '$lib/form-patterns'
+	import RequestCodeButton from '../request-code-button.svelte'
 	import TextField from './text-field.svelte'
 
-	// The reference's TokenField, for the codes the PDS emails: two groups of five, formatted as they are typed.
+	// The reference's TokenField, for the codes the PDS emails: two groups of five, formatted as they are typed. With
+	// onResend, a link under the field sends a new code, after the cooldown of the one just sent.
 	let {
 		example = OTP_CODE_EXAMPLE,
 		title = example,
 		value = $bindable(''),
+		onResend,
+		ref = $bindable(null),
 		...rest
-	}: Omit<ComponentProps<typeof TextField>, 'type' | 'pattern' | 'minlength' | 'maxlength' | 'placeholder'> & {
+	}: Omit<ComponentProps<typeof TextField>, 'type' | 'pattern' | 'minlength' | 'maxlength' | 'placeholder' | 'below'> & {
 		example?: string
+		onResend?: () => void | PromiseLike<void>
 	} = $props()
 </script>
 
 <TextField
 	{...rest}
+	bind:ref
 	bind:value
 	type="text"
 	autocapitalize="characters"
@@ -46,4 +52,24 @@
 			}
 		}
 	}}
-/>
+>
+	{#snippet below()}
+		{#if onResend}
+			<span class="inline-flex items-center text-xs">
+				Didn't receive a code?
+				<RequestCodeButton
+					action={async () => {
+						await onResend()
+						if (rest.autofocus) setTimeout(() => ref?.focus())
+					}}
+					variant="link"
+					size="sm"
+					class="text-foreground h-auto gap-1 px-1 py-0 text-xs underline-offset-2 disabled:opacity-100 [&_[data-slot=request-code-label]]:underline [&_svg]:hidden"
+					startWithCooldown
+				>
+					Click here to resend.
+				</RequestCodeButton>
+			</span>
+		{/if}
+	{/snippet}
+</TextField>
