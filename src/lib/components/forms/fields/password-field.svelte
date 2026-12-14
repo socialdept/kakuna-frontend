@@ -12,6 +12,7 @@
 		autocomplete = 'current-password',
 		title = 'Password',
 		ref = $bindable(null),
+		value = $bindable(),
 		...rest
 	}: Omit<ComponentProps<typeof TextField>, 'type'> & { autoHide?: boolean } = $props()
 
@@ -21,6 +22,7 @@
 <TextField
 	{...rest}
 	bind:ref
+	bind:value
 	{title}
 	type={visible ? 'text' : 'password'}
 	{autocomplete}
