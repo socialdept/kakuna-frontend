@@ -1,0 +1,330 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: sv\n"
+
+#: src/routes/account/u/about.svelte
+msgid "<0>AT Protocol</0>: Technical documentation for developers"
+msgstr "<0>AT Protocol</0>: Teknisk dokumentation för utvecklare"
+
+#: src/routes/account/u/about.svelte
+msgid "<0>Bluesky Social</0>: General information about the network"
+msgstr "<0>Bluesky Social</0>: Allmän information om nätverket"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add"
+msgstr "Lägg till"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add YubiKey"
+msgstr "Lägg till YubiKey"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add a YubiKey"
+msgstr "Lägg till en YubiKey"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add an authenticator app"
+msgstr "Lägg till en autentiseringsapp"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add authenticator app"
+msgstr "Lägg till autentiseringsapp"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Added {added}"
+msgstr "Tillagd {added}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Added {added}, last used {lastUsed}"
+msgstr "Tillagd {added}, senast använd {lastUsed}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Authenticator app"
+msgstr "Autentiseringsapp"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Authenticator app added"
+msgstr "Autentiseringsappen har lagts till"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Authenticator apps"
+msgstr "Autentiseringsappar"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Backup codes"
+msgstr "Reservkoder"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Backup codes created"
+msgstr "Reservkoder har skapats"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Check your inbox for the code."
+msgstr "Titta i din inkorg efter koden."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Code from the YubiKey"
+msgstr "Kod från YubiKey"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Code from the app"
+msgstr "Kod från appen"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Code sent"
+msgstr "Koden har skickats"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Confirm the change."
+msgstr "Bekräfta ändringen."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Create new backup codes"
+msgstr "Skapa nya reservkoder"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Create new codes"
+msgstr "Skapa nya koder"
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Current code"
+msgstr "Aktuell kod"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Done"
+msgstr "Klar"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Each code signs in once, in place of your 2FA code. They are shown only now."
+msgstr "Varje kod kan användas för en inloggning, i stället för din 2FA-kod. Koderna visas bara nu."
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Email code"
+msgstr "E-postkod"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Email codes"
+msgstr "E-postkoder"
+
+#: src/lib/kakuna-two-factor.ts
+msgid "Enter a code from one of your current sign-in methods."
+msgstr "Ange en kod från en av dina nuvarande inloggningsmetoder."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Enter the code the app shows now."
+msgstr "Ange koden som appen visar just nu."
+
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Enter your 2FA code or a backup code."
+msgstr "Ange din 2FA-kod eller en reservkod."
+
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Enter your 2FA code."
+msgstr "Ange din 2FA-kod."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Failed to send code"
+msgstr "Det gick inte att skicka koden"
+
+#: src/lib/components/locale-selector.svelte
+msgid "Interface language selector"
+msgstr "Val av gränssnittsspråk"
+
+#: src/lib/components/feedback/error-details.svelte
+#: src/lib/components/feedback/error-notice.svelte
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Name"
+msgstr "Namn"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Name the YubiKey and give the secret key of its slot when it has one."
+msgstr "Namnge din YubiKey och ange den hemliga nyckeln för dess plats om den har en."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Name the app and confirm the change."
+msgstr "Namnge appen och bekräfta ändringen."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Needs an email address"
+msgstr "Kräver en e-postadress"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "New backup codes replace the current ones, which stop working."
+msgstr "Nya reservkoder ersätter de nuvarande, som slutar fungera."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "None added"
+msgstr "Inga tillagda"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Off"
+msgstr "Av"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "On"
+msgstr "På"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "On, not asked while an app or key is added"
+msgstr "På, efterfrågas inte så länge en app eller nyckel är tillagd"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Only for a slot programmed with its own secret key, 32 hexadecimal characters. Without it, the code is checked with Yubico."
+msgstr "Endast för en plats som programmerats med en egen hemlig nyckel, 32 hexadecimala tecken. Utan den kontrolleras koden hos Yubico."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "QR code for the authenticator app"
+msgstr "QR-kod för autentiseringsappen"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Remove"
+msgstr "Ta bort"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Remove {name}"
+msgstr "Ta bort {name}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Scan the QR code with your authenticator app, or enter the secret key in it."
+msgstr "Skanna QR-koden med din autentiseringsapp, eller ange den hemliga nyckeln i appen."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Secret key"
+msgstr "Hemlig nyckel"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Secret key (optional)"
+msgstr "Hemlig nyckel (valfritt)"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Select the code field and touch your YubiKey. It types a code into the field."
+msgstr "Markera kodfältet och rör vid din YubiKey. Den skriver in en kod i fältet."
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Send a code"
+msgstr "Skicka en kod"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Sign-in method removed"
+msgstr "Inloggningsmetoden har tagits bort"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Signing in no longer accepts its codes. Removing your last app or key also removes the backup codes."
+msgstr "Dess koder godtas inte längre vid inloggning. Om du tar bort din sista app eller nyckel tas även reservkoderna bort."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Signing in now needs a code from it in place of an emailed code."
+msgstr "Inloggning kräver nu en kod härifrån i stället för en kod via e-post."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Step {page} of {pages}"
+msgstr "Steg {page} av {pages}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Store these codes somewhere safe. They cannot be shown again."
+msgstr "Förvara koderna på ett säkert ställe. De kan inte visas igen."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The code does not match. Check it and try again."
+msgstr "Koden stämmer inte. Kontrollera den och försök igen."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The code has expired. Request a new one."
+msgstr "Koden har gått ut. Begär en ny."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The code is incorrect."
+msgstr "Koden är felaktig."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The password is incorrect."
+msgstr "Lösenordet är felaktigt."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "The previous backup codes no longer work."
+msgstr "De tidigare reservkoderna fungerar inte längre."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "The slot's secret key, 32 hexadecimal characters. This server checks YubiKey codes with the slot's key."
+msgstr "Platsens hemliga nyckel, 32 hexadecimala tecken. Den här servern kontrollerar YubiKey-koder med platsens nyckel."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "This YubiKey is already added to your account."
+msgstr "Den här YubiKey är redan tillagd i ditt konto."
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "This account signs in with emailed codes. A code sent to its email address confirms the change."
+msgstr "Det här kontot loggar in med koder via e-post. En kod som skickas till kontots e-postadress bekräftar ändringen."
+
+#: src/pages/placeholder.svelte
+msgid "This page is not built yet."
+msgstr "Den här sidan är inte byggd än."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "This server does not check factory YubiKeys. Enter the slot's secret key."
+msgstr "Den här servern kontrollerar inte YubiKey-nycklar med fabriksinställningar. Ange platsens hemliga nyckel."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "This sign-in method no longer exists."
+msgstr "Den här inloggningsmetoden finns inte längre."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "Too many incorrect codes. Codes are refused for 15 minutes."
+msgstr "För många felaktiga koder. Koder nekas i 15 minuter."
+
+#: src/routes/account/u/manage.svelte
+msgid "Turn off"
+msgstr "Stäng av"
+
+#: src/routes/account/u/manage.svelte
+msgid "Turn on"
+msgstr "Slå på"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Verify email to turn on"
+msgstr "Verifiera e-postadressen för att slå på"
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Your 2FA code, or a backup code."
+msgstr "Din 2FA-kod, eller en reservkod."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Your backup codes"
+msgstr "Dina reservkoder"
+
+#: src/lib/components/dialogs/reactivate-account-dialog.svelte
+msgid "Your profile, posts, feeds, and lists will become visible again across the Atmosphere network. That includes the Bluesky app and any other Atmosphere app you use with this account."
+msgstr "Din profil, dina inlägg, flöden och listor blir synliga igen i hela Atmosphere-nätverket. Det gäller Bluesky-appen och alla andra Atmosphere-appar du använder med det här kontot."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "YubiKey added"
+msgstr "YubiKey har lagts till"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "YubiKeys"
+msgstr "YubiKeys"
+
+#: src/lib/kakuna-two-factor.ts
+msgid "Yubico could not check the YubiKey. Try again later, or use another code."
+msgstr "Yubico kunde inte kontrollera din YubiKey. Försök igen senare, eller använd en annan kod."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, =0 {None left} one {# code left} other {# codes left}}"
+msgstr "{count, plural, =0 {Inga kvar} one {# kod kvar} other {# koder kvar}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, one {# added} other {# added}}"
+msgstr "{count, plural, one {# tillagd} other {# tillagda}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, one {Authenticator app} other {# authenticator apps}}"
+msgstr "{count, plural, one {Autentiseringsapp} other {# autentiseringsappar}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, one {YubiKey} other {# YubiKeys}}"
+msgstr "{count, plural, one {YubiKey} other {# YubiKeys}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{name} no longer signs in to this account."
+msgstr "{name} kan inte längre logga in på det här kontot."

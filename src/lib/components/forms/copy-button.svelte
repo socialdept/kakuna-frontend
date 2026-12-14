@@ -3,6 +3,7 @@
 	import CopyIcon from '@lucide/svelte/icons/copy'
 	import type { ComponentProps } from 'svelte'
 	import { Button } from '$lib/components/ui/button'
+	import { t } from '$lib/i18n.svelte'
 	import { cn } from '$lib/utils'
 
 	// The reference's CopyButton: copies `value` and shows a tick for two seconds.
@@ -29,7 +30,7 @@
 		{variant}
 		{size}
 		class={cn('shrink-0', className)}
-		aria-label={copied ? undefined : 'Copy to clipboard'}
+		aria-label={copied ? undefined : t('Copy to clipboard')}
 		onclick={async () => {
 			try {
 				await navigator.clipboard.writeText(value)
@@ -40,7 +41,7 @@
 		}}
 	>
 		{#if copied}
-			<CheckIcon aria-hidden="true" class="size-4" /><span class="sr-only">Copied</span>
+			<CheckIcon aria-hidden="true" class="size-4" /><span class="sr-only">{t('Copied')}</span>
 		{:else}
 			<CopyIcon aria-hidden="true" class="size-4" />
 		{/if}

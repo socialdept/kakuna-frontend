@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ShieldCheckIcon from '@lucide/svelte/icons/shield-check'
 	import type { Snippet } from 'svelte'
+	import { t } from '$lib/i18n.svelte'
 	import FormShell from '$lib/components/forms/form-shell.svelte'
 	import DialogShell from './dialog-shell.svelte'
 
@@ -18,12 +19,12 @@
 <DialogShell
 	bind:open
 	{trigger}
-	title="Enable two-factor authentication"
-	description="Require an email code to sign in to your account."
+	title={t('Enable two-factor authentication')}
+	description={t('Require an email code to sign in to your account.')}
 	dismissable={!submitting}
 >
 	<FormShell
-		submitLabel="Enable"
+		submitLabel={t('Enable')}
 		onCancel={() => (open = false)}
 		onLoadingChange={(v) => (submitting = v)}
 		handler={async () => {

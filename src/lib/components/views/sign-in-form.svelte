@@ -1,12 +1,13 @@
 <script lang="ts" module>
 	import type { SignInInput } from '@atproto/oauth-provider-api'
 	import type { KakunaSignInFactor, WithOptionalLocale } from '$lib/api'
+	import { t } from '$lib/i18n.svelte'
 
 	export type SignInData = WithOptionalLocale<SignInInput>
 
 	/** What to enter, for an account that signs in with an authenticator, a YubiKey or backup codes. */
 	export function strongFactorHelp(factors: KakunaSignInFactor[]): string {
-		return factors.includes('backupCode') ? 'Enter your 2FA code or a backup code.' : 'Enter your 2FA code.'
+		return factors.includes('backupCode') ? t('Enter your 2FA code or a backup code.') : t('Enter your 2FA code.')
 	}
 </script>
 
@@ -61,7 +62,7 @@
 </script>
 
 <RateLimitedForm
-	submitLabel={secondFactor ? 'Confirm' : 'Sign in'}
+	submitLabel={secondFactor ? t('Confirm', undefined, 'verb') : t('Sign in', undefined, 'verb')}
 	submittable={!secondFactor || Boolean(code)}
 	{onBack}
 	{backLabel}
@@ -107,8 +108,8 @@
 
 	<PasswordField
 		name="password"
-		label="Password"
-		placeholder="Enter your password"
+		label={t('Password')}
+		placeholder={t('Enter your password')}
 		enterkeyhint={secondFactor ? 'next' : 'done'}
 		autofocus={identifierReadonly}
 		required
@@ -119,21 +120,21 @@
 					type="button"
 					variant="link"
 					class="text-foreground h-auto p-0 text-sm font-normal"
-					aria-label="Reset your password"
+					aria-label={t('Reset your password')}
 					onclick={(event) => {
 						const form = (event.currentTarget as HTMLButtonElement).form
 						const hint = asNormalizedIdentifier(form ? new FormData(form).get('identifier') : null, domains)
 						onForgotPassword(hint)
-					}}>Forgot?</Button
+					}}>{t('Forgot?')}</Button
 				>
 			{/if}
 		{/snippet}
 	</PasswordField>
 
-	<p role="note" class="text-muted-foreground text-sm leading-snug">Only enter your password on sites you trust.</p>
+	<p role="note" class="text-muted-foreground text-sm leading-snug">{t('Only enter your password on sites you trust.')}</p>
 
 	{#if !disableRemember}
-		<CheckboxField name="remember" checked={rememberDefault} label="Remember this account on this device" />
+		<CheckboxField name="remember" checked={rememberDefault} label={t('Remember this account on this device')} />
 	{/if}
 
 	{#if secondFactor}
@@ -142,8 +143,8 @@
 				<TextField
 					name="emailOtp"
 					bind:value={code}
-					label="2FA Confirmation"
-					title="Confirmation code"
+					label={t('2FA Confirmation')}
+					title={t('Confirmation code')}
 					type="text"
 					inputmode={secondFactor.factors.length === 1 && secondFactor.factors[0] === 'totp' ? 'numeric' : 'text'}
 					autocomplete="one-time-code"
@@ -160,15 +161,15 @@
 				<TokenField
 					name="emailOtp"
 					bind:value={code}
-					label="2FA Confirmation"
-					title="Confirmation code"
+					label={t('2FA Confirmation')}
+					title={t('Confirmation code')}
 					enterkeyhint="done"
 					required
 					autofocus
 					data-1p-ignore
 				/>
 				<p class="text-muted-foreground mt-3 text-sm leading-snug">
-					Check your {secondFactor.hint} email for a login code and enter it here.
+					{t('Check your {0} email for a login code and enter it here.', { 0: secondFactor.hint })}
 				</p>
 			{/if}
 		</div>

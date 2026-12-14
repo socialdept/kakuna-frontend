@@ -15,6 +15,7 @@
 	import AuthShell from '$lib/components/layouts/auth-shell.svelte'
 	import { Progress } from '$lib/components/ui/progress'
 	import { getCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import SignUpDisclaimer from './sign-up-disclaimer.svelte'
 
 	// The reference's SignUpView and SignUpWizard: the handle first, so its availability check catches the likeliest
@@ -42,21 +43,21 @@
 	type CredentialValues = { email: string; password: string; inviteCode?: string }
 </script>
 
-<AuthShell title="Sign up" subtitle="We're so excited to have you join us!">
+<AuthShell title={t('Sign up')} subtitle={t('We\'re so excited to have you join us!')}>
 	{#key step}
 		<div class="flex flex-col">
 			<div class="mb-4 flex flex-col gap-2">
-				<p class="text-muted-foreground text-sm">Step {step} of {count}</p>
+				<p class="text-muted-foreground text-sm">{t('Step {currentPosition} of {count}', { currentPosition: step, count })}</p>
 				<Progress value={(step / count) * 100} class="h-1" />
 			</div>
 
 			{#if step === 1}
-				<h2 class="mb-4 text-xl font-medium">Choose a username</h2>
+				<h2 class="mb-4 text-xl font-medium">{t('Choose a username')}</h2>
 				<FormShell
 					class="grow"
 					{onBack}
-					backLabel="Back"
-					submitLabel="Next"
+					backLabel={t('Back')}
+					submitLabel={t('Next')}
 					onValues={(next) => (values.handle = composeHandle(next))}
 					handler={async (formValues) => {
 						const handle = composeHandle(formValues)
@@ -69,16 +70,16 @@
 				>
 					<NewHandleField domains={availableUserDomains} defaultHandle={values.handle} required autofocus />
 					<p class="text-muted-foreground text-sm">
-						You can change this username to any domain name you control after your account is set up.
+						{t('You can change this username to any domain name you control after your account is set up.')}
 					</p>
 				</FormShell>
 			{:else}
-				<h2 class="mb-4 text-xl font-medium">Your account</h2>
+				<h2 class="mb-4 text-xl font-medium">{t('Your account')}</h2>
 				<FormShell
 					class="grow"
 					onBack={() => (step = 1)}
-					backLabel="Back"
-					submitLabel="Sign up"
+					backLabel={t('Back')}
+					submitLabel={t('Sign up')}
 					onValues={(next) => {
 						const v = next as Partial<CredentialValues>
 						values.email = v.email
@@ -105,10 +106,10 @@
 						<TextField
 							name="inviteCode"
 							value={values.inviteCode ?? ''}
-							label="Invite code"
+							label={t('Invite code')}
 							autofocus
-							title="Invite code"
-							placeholder="example-com-xxxxx-xxxxx"
+							title={t('Invite code')}
+							placeholder={t('example-com-xxxxx-xxxxx')}
 							required
 							enterkeyhint="next"
 						>
@@ -118,13 +119,13 @@
 					<EmailField
 						name="email"
 						value={values.email ?? ''}
-						label="Email"
+						label={t('Email')}
 						autofocus={!inviteCodeRequired}
 						autocomplete={'username email' as 'email'}
 						enterkeyhint="next"
 						required
 					/>
-					<NewPasswordField name="password" value={values.password ?? ''} label="Password" enterkeyhint="next" required />
+					<NewPasswordField name="password" value={values.password ?? ''} label={t('Password')} enterkeyhint="next" required />
 					<SignUpDisclaimer {links} />
 				</FormShell>
 			{/if}

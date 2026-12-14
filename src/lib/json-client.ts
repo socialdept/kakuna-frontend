@@ -1,4 +1,5 @@
-// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/json-client.ts), with English strings in place of Lingui messages.
+// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/json-client.ts), with t() in place of Lingui's msg descriptors.
+import { t } from './i18n.svelte'
 
 export type JsonScalar = string | number | boolean | null
 export type Json = JsonScalar | Json[] | { [key: string]: undefined | Json }
@@ -159,6 +160,6 @@ export class JsonErrorResponse<P = unknown> extends Error {
     options?: ErrorOptions,
   ) {
     super(message, options)
-    this.msg = `Unexpected server response`
+    this.msg = t('Unexpected server response')
   }
 }

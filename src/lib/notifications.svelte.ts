@@ -2,6 +2,7 @@
 import { getContext, setContext } from 'svelte'
 import { apiErrorParser } from './api-error-parser'
 import { parseError } from './error-parser'
+import { t } from './i18n.svelte'
 
 export type NotificationVariant = 'success' | 'warning' | 'error' | 'info'
 
@@ -24,7 +25,7 @@ export function errorToNotification(err: unknown, overrides?: Partial<Notificati
 	const { description, message } = apiErrorParser(err) ?? parseError(err)
 	return {
 		variant: overrides?.variant ?? ('error' as const),
-		title: overrides?.title ?? 'An error occurred',
+		title: overrides?.title ?? t('An error occurred'),
 		description: description ?? overrides?.description ?? message,
 	}
 }

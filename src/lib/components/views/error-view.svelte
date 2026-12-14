@@ -5,6 +5,7 @@
 	import ActionButton from '$lib/components/forms/action-button.svelte'
 	import AuthShell from '$lib/components/layouts/auth-shell.svelte'
 	import { type ErrorParser, type ParsedError, parseError } from '$lib/error-parser'
+	import { t } from '$lib/i18n.svelte'
 
 	// The reference's ErrorView, the error surface for the whole app. Shaped like every other auth screen: heading,
 	// one line of copy, a stack of actions. The error code sits under the copy in small type, and clicking the copy
@@ -14,13 +15,14 @@
 		parser = apiErrorParser,
 		retry,
 		retryLabel,
-		title = 'Something went wrong',
+		title,
 		children,
 	}: {
 		error?: unknown
 		parser?: ErrorParser
 		retry?: () => void
 		retryLabel?: string
+		/** Defaults to "Something went wrong". */
 		title?: string
 		/** Replaces the default actions. */
 		children?: Snippet
@@ -40,18 +42,18 @@
 	const canGoBack = typeof window !== 'undefined' && window.history.length > 1
 </script>
 
-<AuthShell {title}>
+<AuthShell title={title ?? t('Something went wrong')}>
 	{#snippet subtitle()}
 		{#if parsed}
 			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions (a hidden debug toggle) -->
 			<span role="alert" onclick={() => clicks++} class="text-balance"
-				>{parsed.description ?? 'An unknown error occurred'}</span
+				>{parsed.description ?? t('An unknown error occurred')}</span
 			>
 		{/if}
 	{/snippet}
 	<div class="flex flex-col gap-5">
 		{#if parsed?.code && !showDetails}
-			<p class="text-muted-foreground text-center font-mono text-xs">Code: {parsed.code}</p>
+			<p class="text-muted-foreground text-center font-mono text-xs">{t('Code', undefined, 'Error')}: {parsed.code}</p>
 		{/if}
 
 		{#if showDetails && parsed}
@@ -70,10 +72,12 @@
 				{@render children()}
 			{:else}
 				<ActionButton class="w-full" onclick={() => (retry ? retry() : window.location.reload())}
-					>{retryLabel || 'Try again'}</ActionButton
+					>{retryLabel || t('Try again')}</ActionButton
 				>
 				{#if canGoBack}
-					<ActionButton variant="secondary" class="w-full" onclick={() => window.history.back()}>Go back</ActionButton>
+					<ActionButton variant="secondary" class="w-full" onclick={() => window.history.back()}
+						>{t('Go back')}</ActionButton
+					>
 				{/if}
 			{/if}
 		</div>

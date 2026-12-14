@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { type OAuthClientMetadata, isConventionalOAuthClientId } from '$lib/oauth-client'
+	import { t } from '$lib/i18n.svelte'
 	import UrlViewer from '$lib/components/utils/url-viewer.svelte'
 
 	// The reference's ClientName. A trusted client goes by its own name. Others go by their client ID, shown as the
@@ -24,7 +25,7 @@
 {#if clientTrusted && clientMetadata.client_name}
 	<span class={className}>{clientMetadata.client_name}</span>
 {:else if url?.protocol === 'http:'}
-	<span class={className}>An application on your device</span>
+	<span class={className}>{t('An application on your device')}</span>
 {:else if url?.protocol === 'https:'}
 	<UrlViewer class={className} {url} proto={!simplified} host={true} path={!simplified} query={!simplified} hash={false} />
 {:else}

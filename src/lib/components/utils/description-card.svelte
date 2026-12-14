@@ -4,6 +4,7 @@
 	import type { HTMLAttributes } from 'svelte/elements'
 	import DialogShell from '$lib/components/dialogs/dialog-shell.svelte'
 	import { Button } from '$lib/components/ui/button'
+	import { t } from '$lib/i18n.svelte'
 
 	// The reference's DescriptionCard: an icon, a title and a description, with a question mark that opens the
 	// details (children, then extra) in a dialog.
@@ -55,7 +56,7 @@
 							variant="ghost"
 							size="icon"
 							class="rounded-full"
-							aria-label={hint ?? 'Expand details'}
+							aria-label={hint ?? t('Expand details')}
 							aria-haspopup="dialog"
 						>
 							<CircleQuestionMarkIcon class="size-4" aria-hidden="true" />

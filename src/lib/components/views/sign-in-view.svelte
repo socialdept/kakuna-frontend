@@ -2,6 +2,7 @@
 	import type { Session } from '@atproto/oauth-provider-api'
 	import AuthShell from '$lib/components/layouts/auth-shell.svelte'
 	import { getCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import SignInForm, { type SignInData } from './sign-in-form.svelte'
 	import SignInPicker from './sign-in-picker.svelte'
 
@@ -44,7 +45,7 @@
 </script>
 
 {#if session}
-	<AuthShell title="Sign in" subtitle="Confirm your password to continue">
+	<AuthShell title={t('Sign in', undefined, 'AuthenticationPage')} subtitle={t('Confirm your password to continue')}>
 		<SignInForm
 			domains={availableUserDomains}
 			{disableRemember}
@@ -57,7 +58,7 @@
 		/>
 	</AuthShell>
 {:else if forcedIdentifier}
-	<AuthShell title="Sign in" subtitle="Enter your password">
+	<AuthShell title={t('Sign in', undefined, 'AuthenticationPage')} subtitle={t('Enter your password')}>
 		<SignInForm
 			domains={availableUserDomains}
 			{disableRemember}
@@ -71,11 +72,11 @@
 		/>
 	</AuthShell>
 {:else if sessions.length === 0}
-	<AuthShell title="Sign in">
+	<AuthShell title={t('Sign in', undefined, 'AuthenticationPage')}>
 		<SignInForm domains={availableUserDomains} {disableRemember} {rememberDefault} handler={onSignIn} {onForgotPassword} {onBack} {backLabel} />
 	</AuthShell>
 {:else if showForm}
-	<AuthShell title="Sign in">
+	<AuthShell title={t('Sign in', undefined, 'AuthenticationPage')}>
 		<SignInForm
 			domains={availableUserDomains}
 			{disableRemember}
@@ -86,7 +87,7 @@
 		/>
 	</AuthShell>
 {:else}
-	<AuthShell title={'Continue with\nan existing account'} documentTitle="Sign in">
+	<AuthShell title={t('Continue with\nan existing account', undefined, 'AuthenticationPage')} documentTitle={t('Sign in', undefined, 'AuthenticationPage')}>
 		<SignInPicker {sessions} onSession={setSession} onOther={() => (showForm = true)} {onBack} {backLabel} {onSignUp} />
 	</AuthShell>
 {/if}

@@ -2,14 +2,15 @@
 	import AtSignIcon from '@lucide/svelte/icons/at-sign'
 	import type { ComponentProps } from 'svelte'
 	import { DOMAIN_LESS_IDENTIFIER_PATTERN, IDENTIFIER_PATTERN, normalizeIdentifier } from '$lib/form-patterns'
+	import { t } from '$lib/i18n.svelte'
 	import TextField from './text-field.svelte'
 
 	// The reference's IdentifierField: a handle, an email address or a DID, normalized as it is typed (lowercase, no
 	// leading "@"), and given the first user domain on blur and Enter when it is a bare name.
 	let {
 		domains = [],
-		label = 'Username or Email',
-		title = 'Username or email address',
+		label,
+		title,
 		placeholder,
 		readonly,
 		...rest
@@ -21,11 +22,11 @@
 <TextField
 	{...rest}
 	type="text"
-	{label}
-	{title}
+	label={label ?? t('Username or Email')}
+	title={title ?? t('Username or email address')}
 	{readonly}
 	pattern={`\\s*(?:${domains.length > 0 ? DOMAIN_LESS_IDENTIFIER_PATTERN : IDENTIFIER_PATTERN})\\s*`}
-	placeholder={placeholder ?? (domains.length > 0 ? `you${domains[0]}` : 'alice@example.com')}
+	placeholder={placeholder ?? (domains.length > 0 ? t('you{0}', { 0: domains[0] }) : t('alice@example.com'))}
 	autocapitalize="none"
 	autocorrect="off"
 	autocomplete="username"

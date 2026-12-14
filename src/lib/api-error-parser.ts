@@ -1,4 +1,4 @@
-// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/api-error-parser.ts), with English strings in place of Lingui messages.
+// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/api-error-parser.ts), with translated strings in place of Lingui message descriptors.
 import { OAuthErrorResponse, isOAuthErrorPayload } from '$lib/api'
 import type { ParsedError } from './error-parser'
 import { JsonErrorResponse } from './json-client'

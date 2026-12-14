@@ -21,13 +21,14 @@
 	} from '$lib/components/ui/sidebar'
 	import LinkExternal from '$lib/components/utils/link-external.svelte'
 	import { getCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import { shortLinkTitle } from '$lib/links'
 	import { getRouter } from '$lib/router.svelte'
 	import { type AccountShellLink, isCurrentPath, setAccountShellLinks } from './account-shell-links'
 
 	// The reference's AccountShell: the sidebar with the collapsible rail, the sheet on phones, Cmd or Ctrl+B and the
 	// remembered open state, and the inset with its sticky header. It owns the page frame, including the title. The
-	// reference's locale selector is left out, the pages are English only.
+	// links arrive translated, the layout builds them with t() in a $derived.
 	let {
 		title,
 		base,
@@ -64,7 +65,7 @@
 				<SidebarMenuItem>
 					<SidebarMenuButton element="div" class="data-[slot=sidebar-menu-button]:p-1.5!">
 						{#if logo}
-							<img src={logo} alt={name || 'Logo'} class="h-5! w-auto max-w-24 shrink-0 object-contain" />
+							<img src={logo} alt={name || t('Logo')} class="h-5! w-auto max-w-24 shrink-0 object-contain" />
 						{/if}
 						<span class="text-base font-semibold">{titleString ?? name}</span>
 					</SidebarMenuButton>
@@ -129,11 +130,11 @@
 		<header class="bg-background sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 border-b px-4">
 			<!-- On a sub-page the phone header goes back to the account home. The trigger stays on desktop. -->
 			{#if !atBase}
-				<Button variant="ghost" size="icon" class="-ml-1 md:hidden" aria-label="Back" href={base.href}>
+				<Button variant="ghost" size="icon" class="-ml-1 md:hidden" aria-label={t('Back')} href={base.href}>
 					<ArrowLeftIcon />
 				</Button>
 			{/if}
-			<SidebarTrigger aria-label="Navigation" class={atBase ? undefined : 'max-md:hidden'} />
+			<SidebarTrigger aria-label={t('Navigation')} class={atBase ? undefined : 'max-md:hidden'} />
 			<!-- self-center overrides the separator's self-stretch, which with a set h-4 pins it to the top. -->
 			<Separator orientation="vertical" class="mr-2 data-vertical:h-4 data-vertical:self-center" />
 			{#if currentLink?.title}
@@ -143,7 +144,7 @@
 			{#if logo || name}
 				<div class="ml-auto flex min-w-0 items-center gap-2 md:hidden">
 					{#if logo}
-						<img src={logo} alt={name || 'Logo'} class="h-5 w-auto max-w-24 shrink-0 object-contain" />
+						<img src={logo} alt={name || t('Logo')} class="h-5 w-auto max-w-24 shrink-0 object-contain" />
 					{/if}
 					{#if name}<span class="truncate text-sm font-medium">{name}</span>{/if}
 				</div>

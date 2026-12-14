@@ -27,6 +27,7 @@
 	import UserIcon from '@lucide/svelte/icons/user'
 	import type { Account } from '@atproto/oauth-provider-api'
 	import { Avatar } from '$lib/components/ui/avatar'
+	import { t } from '$lib/i18n.svelte'
 	import { cn } from '$lib/utils'
 
 	let { account, size = 'md', class: className }: { account?: Account; size?: AccountAvatarSize; class?: string } =
@@ -34,14 +35,14 @@
 </script>
 
 <div class={cn('relative flex-none', className)}>
-	<Avatar src={account?.picture} alt="Account avatar" class={sizeMap[size]}>
+	<Avatar src={account?.picture} alt={t('Account avatar')} class={sizeMap[size]}>
 		{#snippet fallback()}<UserIcon class="m-[10%] size-[80%]" />{/snippet}
 		{#snippet badge()}
 			{#if account?.deactivated}
 				<span
 					data-slot="avatar-badge"
 					aria-hidden="true"
-					title="Deactivated account"
+					title={t('Deactivated account')}
 					class={cn(
 						'bg-primary text-primary-foreground ring-background absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-blend-color ring-2 select-none',
 						'bg-muted-foreground text-background top-0 right-0 bottom-auto',

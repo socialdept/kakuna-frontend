@@ -5,6 +5,7 @@
 	import { Toaster } from '$lib/components/ui/toast'
 	import { type AccountApp, setAccountApp } from '$lib/account-app.svelte'
 	import { setCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import { Notifications, setNotifications } from '$lib/notifications.svelte'
 	import { Router, accountPath, setRouter } from '$lib/router.svelte'
 	import { SessionState } from '$lib/session.svelte'
@@ -107,7 +108,7 @@
 </script>
 
 {#if auth.fatal}
-	<AuthShell title="An error occurred">
+	<AuthShell title={t('An error occurred')}>
 		<ErrorNotice error={auth.fatal} />
 	</AuthShell>
 {:else if route.name === 'index'}

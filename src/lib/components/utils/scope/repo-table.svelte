@@ -6,6 +6,7 @@
 		RepoPermission,
 		type ScopePermissionsTransition,
 	} from '@atproto/oauth-scopes'
+	import { t } from '$lib/i18n.svelte'
 	import ScopeValue from './scope-value.svelte'
 
 	// The reference's RepoTable: what an app may create, update and delete in the repository, and whether it may
@@ -44,10 +45,10 @@
 	<table class="w-full table-auto text-left {className}">
 		<thead>
 			<tr class="text-sm">
-				<th class="font-normal">Data</th>
-				<th class="text-center font-normal">Create</th>
-				<th class="text-center font-normal">Update</th>
-				<th class="text-center font-normal">Delete</th>
+				<th class="font-normal">{t('Data')}</th>
+				<th class="text-center font-normal">{t('Create')}</th>
+				<th class="text-center font-normal">{t('Update')}</th>
+				<th class="text-center font-normal">{t('Delete')}</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -63,8 +64,8 @@
 			{/each}
 			{#if hasBlobs}
 				<tr>
-					<td class="pt-2">Blob storage</td>
-					<td colspan={3} class="pt-2 text-center">Upload files</td>
+					<td class="pt-2">{t('Blob storage')}</td>
+					<td colspan={3} class="pt-2 text-center">{t('Upload files')}</td>
 				</tr>
 			{/if}
 		</tbody>

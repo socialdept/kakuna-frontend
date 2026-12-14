@@ -1,10 +1,12 @@
 <script lang="ts">
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
 	import CustomizationName from '$lib/components/customization-name.svelte'
+	import Trans from '$lib/components/i18n/trans.svelte'
 	import AccountSummary from '$lib/components/identity/account-summary.svelte'
 	import { getAccountShellLinks, isCurrentPath } from '$lib/components/layouts/account-shell-links'
 	import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '$lib/components/ui/item'
 	import { getAuthenticatedSession } from '$lib/account-app.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import { accountPath, getRouter } from '$lib/router.svelte'
 
 	// The reference's account home: the summary, who hosts the account, and the shell's links as a list with their
@@ -20,9 +22,9 @@
 	<AccountSummary account={authenticated.account}>
 		<!-- The newline only applies on phones. From md up the sentence fits on one line. The link has its own line. -->
 		<p class="text-muted-foreground text-center text-sm whitespace-pre-line md:whitespace-normal">
-			{'Your Atmosphere account\nis hosted by '}<CustomizationName />.
+			<Trans message={'Your Atmosphere account\nis hosted by <0/>.'} components={{ 0: name }} />
 			<a href={accountPath(authenticated.account, 'about')} class="text-foreground mt-1 block underline underline-offset-4">
-				What does this mean?
+				{t('What does this mean?')}
 			</a>
 		</p>
 	</AccountSummary>
@@ -60,3 +62,5 @@
 		</div>
 	{/if}
 </div>
+
+{#snippet name()}<CustomizationName />{/snippet}

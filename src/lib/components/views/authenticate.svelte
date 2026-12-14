@@ -6,6 +6,7 @@
 	import type { Session } from '@atproto/oauth-provider-api'
 	import type { Snippet } from 'svelte'
 	import { getCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import { type AuthStep, readLocationStep, syncLocationStep } from '$lib/location-step'
 	import type { SessionState } from '$lib/session.svelte'
 	import ResetPasswordView from './reset-password-view.svelte'
@@ -138,7 +139,7 @@
 		}}
 		onSignUp={showSignUp}
 		onBack={homeView === 'sign-in' ? onCancel : showHome}
-		backLabel={homeView === 'sign-in' ? 'Cancel' : undefined}
+		backLabel={homeView === 'sign-in' ? t('Cancel') : undefined}
 		onForgotPassword={(hint) => {
 			resetPasswordConfirm = false
 			view = 'reset-password'

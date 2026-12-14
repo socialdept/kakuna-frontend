@@ -3,6 +3,7 @@ import './app.css'
 import { mount } from 'svelte'
 import type { AuthorizeData } from '$lib/authorize-data'
 import { hydration } from '$lib/hydration'
+import { initLocale } from '$lib/i18n.svelte'
 import Authorization from './pages/authorization.svelte'
 
 const authorizeData = hydration.__authorizeData as AuthorizeData
@@ -15,6 +16,9 @@ if (url.pathname === '/oauth/authorize' && !url.searchParams.has('request_uri'))
 	url.searchParams.set('request_uri', authorizeData.requestUri)
 	window.history.replaceState(history.state, '', url.pathname + url.search + url.hash)
 }
+
+// The app's ui_locales come first, then the browser's languages.
+await initLocale(authorizeData.uiLocales?.split(' '))
 
 mount(Authorization, {
 	target: document.getElementById('root')!,

@@ -3,7 +3,8 @@
 </script>
 
 <script lang="ts">
-	import type { ComponentProps } from 'svelte'
+	import type { ComponentProps, Snippet } from 'svelte'
+	import Trans from '$lib/components/i18n/trans.svelte'
 	import { OTP_CODE_PATTERN, formatOtpCode } from '$lib/form-patterns'
 	import RequestCodeButton from '../request-code-button.svelte'
 	import TextField from './text-field.svelte'
@@ -56,8 +57,8 @@
 	{#snippet below()}
 		{#if onResend}
 			<span class="inline-flex items-center text-xs">
-				Didn't receive a code?
-				<RequestCodeButton
+				<Trans message="Didn't receive a code? <0>Click here to resend.</0>" components={{ 0: resend }} />
+				{#snippet resend(children: Snippet)}<RequestCodeButton
 					action={async () => {
 						await onResend()
 						if (rest.autofocus) setTimeout(() => ref?.focus())
@@ -65,10 +66,8 @@
 					variant="link"
 					size="sm"
 					class="text-foreground h-auto gap-1 px-1 py-0 text-xs underline-offset-2 disabled:opacity-100 [&_[data-slot=request-code-label]]:underline [&_svg]:hidden"
-					startWithCooldown
-				>
-					Click here to resend.
-				</RequestCodeButton>
+					startWithCooldown>{@render children()}</RequestCodeButton
+				>{/snippet}
 			</span>
 		{/if}
 	{/snippet}

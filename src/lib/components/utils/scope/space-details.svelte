@@ -1,5 +1,8 @@
 <script lang="ts">
 	import CheckIcon from '@lucide/svelte/icons/check'
+	import type { Snippet } from 'svelte'
+	import Trans from '$lib/components/i18n/trans.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import type { SpaceAccessRow } from '$lib/space-access'
 	import ScopeValue from './scope-value.svelte'
 	import SpaceLabel from './space-label.svelte'
@@ -12,6 +15,9 @@
 	}: { rows: readonly SpaceAccessRow[]; hideAuthority?: boolean; class?: string } = $props()
 </script>
 
+{#snippet bold(children: Snippet)}<b>{@render children()}</b>{/snippet}
+{#snippet code(children: Snippet)}<code>{@render children()}</code>{/snippet}
+
 {#if rows.length}
 	<div class="flex flex-col gap-3 {className}">
 		{#each rows as row (row.key)}
@@ -21,30 +27,37 @@
 				<div class="text-sm"><SpaceLabel {row} {hideAuthority} /></div>
 
 				{#if !hideAuthority && row.authority !== '*' && row.authority !== 'self'}
-					<p class="text-muted-foreground text-xs break-all">DID: <code>{row.authority}</code></p>
+					<p class="text-muted-foreground text-xs break-all">
+						<Trans message={'DID: <0>{authority}</0>'} values={{ authority: row.authority }} components={{ 0: code }} />
+					</p>
 				{/if}
 
-				{#if row.manage.has('create')}<div class="text-muted-foreground text-xs"><b>Create</b> spaces.</div>{/if}
+				{#if row.manage.has('create')}
+					<div class="text-muted-foreground text-xs"><Trans message="<0>Create</0> spaces." components={{ 0: bold }} /></div>
+				{/if}
 				{#if row.manage.has('update')}
-					<div class="text-muted-foreground text-xs"><b>Update</b> spaces: change their settings and members.</div>
+					<div class="text-muted-foreground text-xs">
+						<Trans message="<0>Update</0> spaces: change their settings and members." components={{ 0: bold }} />
+					</div>
 				{/if}
-				{#if row.manage.has('delete')}<div class="text-muted-foreground text-xs"><b>Delete</b> spaces.</div>{/if}
+				{#if row.manage.has('delete')}
+					<div class="text-muted-foreground text-xs"><Trans message="<0>Delete</0> spaces." components={{ 0: bold }} /></div>
+				{/if}
 
-				{#if !row.read && row.readSelf}<div class="text-muted-foreground text-xs">Read only your own data.</div>{/if}
+				{#if !row.read && row.readSelf}<div class="text-muted-foreground text-xs">{t('Read only your own data.')}</div>{/if}
 
 				{#if writeEntries.length === 0}
 					<div class="text-muted-foreground text-xs">
-						{#if row.read}{#if !row.manage.size}Read-only access.{/if}{:else if !row.readSelf && !row.manage.size}No
-							access.{/if}
+						{#if row.read}{#if !row.manage.size}{t('Read-only access.')}{/if}{:else if !row.readSelf && !row.manage.size}{t('No access.')}{/if}
 					</div>
 				{:else}
 					<table class="w-full table-auto text-left">
 						<thead>
 							<tr class="text-xs">
-								<th class="font-normal">Data</th>
-								<th class="text-center font-normal">Create</th>
-								<th class="text-center font-normal">Update</th>
-								<th class="text-center font-normal">Delete</th>
+								<th class="font-normal">{t('Data')}</th>
+								<th class="text-center font-normal">{t('Create')}</th>
+								<th class="text-center font-normal">{t('Update')}</th>
+								<th class="text-center font-normal">{t('Delete')}</th>
 							</tr>
 						</thead>
 						<tbody>

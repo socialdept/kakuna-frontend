@@ -3,6 +3,7 @@
 	import DialogShell from '$lib/components/dialogs/dialog-shell.svelte'
 	import FormShell from '$lib/components/forms/form-shell.svelte'
 	import { Button } from '$lib/components/ui/button'
+	import { t } from '$lib/i18n.svelte'
 
 	// The reference's OAuthSessionDetailsDialog: what an app can do with the account, and a button to revoke it.
 	// The reference lists the permissions with ScopeDescription, which the consent page ports. Until then this lists
@@ -31,7 +32,7 @@
 <DialogShell {trigger} title={clientName} description={clientIdentifier} bind:open dismissable={!submitting}>
 	<FormShell
 		submitVariant="destructive"
-		submitLabel="Revoke access"
+		submitLabel={t('Revoke access', undefined, 'OAuthApp')}
 		onLoadingChange={(loading) => (submitting = loading)}
 		handler={async () => {
 			await onRevoke()
@@ -39,12 +40,12 @@
 		}}
 	>
 		{#snippet actions()}
-			<Button variant="secondary" disabled={submitting} onclick={() => (open = false)}>Close</Button>
+			<Button variant="secondary" disabled={submitting} onclick={() => (open = false)}>{t('Close')}</Button>
 		{/snippet}
 		{#if hasIdentityOnlyAccess}
-			<p>This app can uniquely identify you through your account.</p>
+			<p>{t('This app can uniquely identify you through your account.')}</p>
 		{:else}
-			<p>This app has access to your account with the following permissions:</p>
+			<p>{t('This app has access to your account with the following permissions:')}</p>
 			<ul class="text-muted-foreground flex flex-col gap-1 font-mono text-xs break-all">
 				{#each scopes as s (s)}<li>{s}</li>{/each}
 			</ul>

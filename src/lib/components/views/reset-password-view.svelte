@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte'
 	import type { ConfirmResetPasswordInput, InitiatePasswordResetInput } from '@atproto/oauth-provider-api'
 	import { UnknownAtprotoAccountError, type WithOptionalLocale } from '$lib/api'
 	import ErrorNotice from '$lib/components/feedback/error-notice.svelte'
@@ -6,9 +7,11 @@
 	import NewPasswordField from '$lib/components/forms/fields/new-password-field.svelte'
 	import TokenField from '$lib/components/forms/fields/token-field.svelte'
 	import RateLimitedForm from '$lib/components/forms/rate-limited-form.svelte'
+	import Trans from '$lib/components/i18n/trans.svelte'
 	import AuthShell from '$lib/components/layouts/auth-shell.svelte'
 	import { Button } from '$lib/components/ui/button'
 	import { asNormalizedIdentifier } from '$lib/form-patterns'
+	import { t } from '$lib/i18n.svelte'
 
 	// The reference's ResetPasswordView with its request and confirm forms: ask for a code, enter it with a new
 	// password, then a confirmation that sends the user back.
@@ -48,10 +51,11 @@
 </script>
 
 {#if view === 'request'}
-	<AuthShell title="Forgot Password" subtitle="Enter your account's identifier and we'll send you a reset code.">
+	<AuthShell title={t('Forgot Password')}
+		subtitle={t('Enter your account\'s identifier and we\'ll send you a reset code.')}>
 		<RateLimitedForm
 			bind:ref={requestForm}
-			submitLabel="Next"
+			submitLabel={t('Next')}
 			submittable={requestSubmittable}
 			{onBack}
 			onValues={(values) => {
@@ -71,10 +75,13 @@
 				<ErrorNotice {error}>
 					{#if error instanceof UnknownAtprotoAccountError && error.issuer != null}
 						<p>
-							Visit <a href={error.issuer} rel="noopener noreferrer" class="text-primary cursor-pointer underline"
-								>{error.issuer}</a
-							> to manage this account.
+							<Trans message="Visit <0>{0}</0> to manage this account." values={{ 0: error.issuer }} components={{ 0: issuer }} />
 						</p>
+						{#snippet issuer(children: Snippet)}<a
+								href={error.issuer}
+								rel="noopener noreferrer"
+								class="text-primary cursor-pointer underline">{@render children()}</a
+							>{/snippet}
 					{/if}
 				</ErrorNotice>
 			{/snippet}
@@ -84,14 +91,14 @@
 			<Button
 				variant="link"
 				class="text-muted-foreground hover:text-foreground h-auto p-0 text-sm font-normal underline underline-offset-4"
-				onclick={() => setView('confirm')}>Already have a code?</Button
+				onclick={() => setView('confirm')}>{t('Already have a code?')}</Button
 			>
 		</p>
 	</AuthShell>
 {:else if view === 'confirm'}
-	<AuthShell title="Reset Password" subtitle="Enter the code you received by email to reset your password.">
+	<AuthShell title={t('Reset Password')} subtitle={t('Enter the code you received by email to reset your password.')}>
 		<RateLimitedForm
-			submitLabel="Next"
+			submitLabel={t('Next')}
 			onBack={() => setView('request')}
 			handler={async (values) => {
 				await onResetPasswordConfirm({
@@ -105,14 +112,14 @@
 				<!-- A hidden username lets password managers file the new password under the right account. -->
 				<input type="text" autocomplete="username" value={currentHint} readonly hidden />
 			{/if}
-			<TokenField name="token" label="Reset code" enterkeyhint="next" required autofocus />
-			<NewPasswordField name="password" label="New password" enterkeyhint="done" required />
+			<TokenField name="token" label={t('Reset code')} enterkeyhint="next" required autofocus />
+			<NewPasswordField name="password" label={t('New password')} enterkeyhint="done" required />
 		</RateLimitedForm>
 	</AuthShell>
 {:else}
-	<AuthShell title="Password Updated" subtitle="You can now sign in with your new password.">
+	<AuthShell title={t('Password Updated')} subtitle={t('You can now sign in with your new password.')}>
 		<div class="text-center">
-			{#if onBack}<Button onclick={() => onBack()}>Okay</Button>{/if}
+			{#if onBack}<Button onclick={() => onBack()}>{t('Okay')}</Button>{/if}
 		</div>
 	</AuthShell>
 {/if}

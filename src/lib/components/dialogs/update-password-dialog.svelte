@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte'
+	import { t } from '$lib/i18n.svelte'
 	import ActionButton from '$lib/components/forms/action-button.svelte'
 	import RateLimitedForm from '$lib/components/forms/rate-limited-form.svelte'
 	import NewPasswordField from '$lib/components/forms/fields/new-password-field.svelte'
@@ -33,13 +34,13 @@
 <DialogShell
 	bind:open
 	{trigger}
-	title="Change your password"
-	description="To change your password, you'll need to enter a security code sent to your email."
+	title={t('Change your password')}
+	description={t('To change your password, you\'ll need to enter a security code sent to your email.')}
 	dismissable={!submitting}
 >
 	{#if !confirming}
 		<RateLimitedForm
-			submitLabel="Send verification code"
+			submitLabel={t('Send verification code')}
 			onLoadingChange={(v) => (submitting = v)}
 			handler={async () => {
 				await onRequest()
@@ -47,7 +48,7 @@
 			}}
 		>
 			{#snippet actions()}
-				<ActionButton type="button" variant="ghost" onclick={() => (confirming = true)}>Already have a code?</ActionButton>
+				<ActionButton type="button" variant="ghost" onclick={() => (confirming = true)}>{t('Already have a code?')}</ActionButton>
 			{/snippet}
 		</RateLimitedForm>
 	{:else}
@@ -63,8 +64,8 @@
 				<!-- A hidden username, so password managers file the new password under the account. -->
 				<input type="text" autocomplete="username" value={currentUsername} readonly hidden />
 			{/if}
-			<TokenField name="token" label="Reset code" enterkeyhint="next" required autofocus />
-			<NewPasswordField name="password" label="New password" enterkeyhint="done" required />
+			<TokenField name="token" label={t('Reset code')} enterkeyhint="next" required autofocus />
+			<NewPasswordField name="password" label={t('New password')} enterkeyhint="done" required />
 		</RateLimitedForm>
 	{/if}
 </DialogShell>

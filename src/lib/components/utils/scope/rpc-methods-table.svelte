@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { type AudParam, type LxmParam, RpcPermission, type ScopePermissionsTransition } from '@atproto/oauth-scopes'
+	import { t } from '$lib/i18n.svelte'
 	import ScopeValue from './scope-value.svelte'
 
 	// The reference's RpcMethodsTable: the calls an app may make, grouped by the service they go to.
@@ -24,8 +25,8 @@
 	<table class="w-full table-auto {className}">
 		<thead>
 			<tr class="text-sm">
-				<th class="text-left font-normal">Call</th>
-				<th class="text-left font-normal">Towards</th>
+				<th class="text-left font-normal">{t('Call', undefined, 'RPC lxm')}</th>
+				<th class="text-left font-normal">{t('Towards', undefined, 'RPC aud')}</th>
 			</tr>
 		</thead>
 		<tbody>

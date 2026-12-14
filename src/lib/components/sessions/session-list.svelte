@@ -24,6 +24,7 @@
 	import { Separator } from '$lib/components/ui/separator'
 	import { Skeleton } from '$lib/components/ui/skeleton'
 	import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '$lib/components/ui/table'
+	import { t } from '$lib/i18n.svelte'
 	import { cn } from '$lib/utils'
 
 	// The reference's SessionList, for the apps and devices pages. Below `md` the table becomes one stacked row per
@@ -93,7 +94,7 @@
 							<TableHead class={column.className}>{@render header(column)}</TableHead>
 						{/each}
 						<TableHead class="w-0 text-right">
-							<span class="sr-only">Actions</span>
+							<span class="sr-only">{t('Actions')}</span>
 						</TableHead>
 					</TableRow>
 				</TableHeader>
@@ -160,7 +161,7 @@
 		</div>
 
 		{#if !loading && !filtered.length}
-			<p class="text-muted-foreground py-6 text-center text-sm">No matches</p>
+			<p class="text-muted-foreground py-6 text-center text-sm">{t('No matches')}</p>
 		{/if}
 	</div>
 {/if}

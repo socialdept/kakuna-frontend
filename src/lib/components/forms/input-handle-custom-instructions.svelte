@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CodeSnippet from '$lib/components/utils/code-snippet.svelte'
 	import LinkExternal from '$lib/components/utils/link-external.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import InputRadioGroup from './input-radio-group.svelte'
 
 	// The reference's InputHandleCustomInstructions: how to point a domain at the account, by DNS or HTTP, updated as
@@ -10,27 +11,27 @@
 	type Method = 'dns' | 'http'
 	let method = $state<Method>('dns')
 
-	const placeholder = '<your-domain>'
+	const placeholder = $derived(t('<your-domain>'))
 	const methods = $derived([
 		{
 			method: 'dns' as const,
-			label: 'DNS',
-			description: "If you have access to your domain's DNS configuration panel (e.g. via your domain registrar)",
-			message: "Add the following record to your domain's DNS configuration.",
+			label: t('DNS'),
+			description: t('If you have access to your domain\'s DNS configuration panel (e.g. via your domain registrar)'),
+			message: t('Add the following record to your domain\'s DNS configuration.'),
 			values: [
-				{ label: 'Host', value: `_atproto.${handle ?? placeholder}`, copyable: handle != null },
-				{ label: 'Type', value: 'TXT', copyable: true },
-				{ label: 'Value', value: `did=${did}`, copyable: true },
+				{ label: t('Host'), value: `_atproto.${handle ?? placeholder}`, copyable: handle != null },
+				{ label: t('Type'), value: 'TXT', copyable: true },
+				{ label: t('Value'), value: `did=${did}`, copyable: true },
 			],
 		},
 		{
 			method: 'http' as const,
-			label: 'HTTP',
-			description: "If you have access to your domain's web hosting configuration (e.g. via FTP)",
-			message: 'Make a text file with the contents below available at the following URL.',
+			label: t('HTTP'),
+			description: t('If you have access to your domain\'s web hosting configuration (e.g. via FTP)'),
+			message: t('Make a text file with the contents below available at the following URL.'),
 			values: [
-				{ label: 'URL', value: `https://${handle ?? placeholder}/.well-known/atproto-did`, copyable: handle != null },
-				{ label: 'File contents', value: did, copyable: true },
+				{ label: t('URL'), value: `https://${handle ?? placeholder}/.well-known/atproto-did`, copyable: handle != null },
+				{ label: t('File contents'), value: did, copyable: true },
 			],
 		},
 	])
@@ -48,23 +49,17 @@
 		const steps = methods
 			.map(({ label, message, values }) => `${label}: ${message}\n${values.map((v) => `${v.label}: ${v.value}`).join('\n')}`)
 			.join('\n\n')
-		const text = `Hello,
-
-To associate the domain "${handle}" with my AT Protocol identity (${did}), one of the following configuration changes is required. Either method is sufficient, only one needs to be applied.
-
-${steps}
-
-The change can be verified by visiting the following URL: ${troubleshootHref}
-A detailed tutorial can be found here: ${tutorialHref}
-
-Thank you.`
+		const text = t(
+			'Hello,\n\nTo associate the domain "{handle}" with my AT Protocol identity ({did}), one of the following configuration changes is required. Either method is sufficient, only one needs to be applied.\n\n{0}\n\nThe change can be verified by visiting the following URL: {troubleshootHref}\nA detailed tutorial can be found here: {tutorialHref}\n\nThank you.',
+			{ handle, did, 0: steps, troubleshootHref, tutorialHref },
+		)
 		return `mailto:?body=${encodeURIComponent(text)}`
 	})
 </script>
 
 <div class={className}>
 	<fieldset>
-		<legend class="text-muted-foreground mb-1.5 text-sm font-medium">Verification method</legend>
+		<legend class="text-muted-foreground mb-1.5 text-sm font-medium">{t('Verification method')}</legend>
 		<InputRadioGroup
 			maxColumns={1}
 			value={current.method}
@@ -80,8 +75,8 @@ Thank you.`
 	{/each}
 
 	<p class="my-2 flex flex-row flex-wrap gap-3">
-		<LinkExternal href={tutorialHref} class="text-foreground hover:underline">Help</LinkExternal>
-		<LinkExternal href={troubleshootHref} class="text-foreground hover:underline">Troubleshoot</LinkExternal>
-		<LinkExternal href={mailtoHref} noUtm class="text-foreground hover:underline">Email these instructions</LinkExternal>
+		<LinkExternal href={tutorialHref} class="text-foreground hover:underline">{t('Help')}</LinkExternal>
+		<LinkExternal href={troubleshootHref} class="text-foreground hover:underline">{t('Troubleshoot')}</LinkExternal>
+		<LinkExternal href={mailtoHref} noUtm class="text-foreground hover:underline">{t('Email these instructions')}</LinkExternal>
 	</p>
 </div>

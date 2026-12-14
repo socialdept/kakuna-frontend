@@ -1,6 +1,6 @@
-// Ported from @atproto/oauth-provider-ui (MIT): lib/lang.ts and the LangString and LangProp components. The pages are
-// in English, so the locale is always 'en'.
+// Ported from @atproto/oauth-provider-ui (MIT): lib/lang.ts and the LangString and LangProp components.
 import type { MultiLangString } from '@atproto/oauth-provider-api'
+import { getLocale } from './i18n.svelte'
 
 type LangStringValue = undefined | null | string | Record<string, string | undefined>
 
@@ -31,7 +31,7 @@ export function getLangString(value: LangStringValue, locale: string, fallback?:
 /** The reference's LangString: the matching string, else the fallback, else the English or any string. */
 export function langString(value?: string | MultiLangString, fallback?: string | null): string | undefined {
 	return (
-		getLangString(value, 'en') ||
+		getLangString(value, getLocale()) ||
 		fallback ||
 		(typeof value === 'object' ? value['en'] || Object.values(value).find(Boolean) : value) ||
 		undefined

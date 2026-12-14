@@ -1,33 +1,30 @@
-import type { LinkDefinition, MultiLangString } from '@atproto/oauth-provider-api'
+import type { LinkDefinition } from '@atproto/oauth-provider-api'
+import { t, getLocale } from './i18n.svelte'
+import { getLangString } from './lang'
 
-// The reference's LinkTitle and ShortLinkTitle, in English until its catalogs are ported.
-
-function langString(value: string | MultiLangString | undefined): string | undefined {
-	if (!value) return undefined
-	if (typeof value === 'string') return value
-	return value['en'] || Object.values(value).find(Boolean)
-}
+// The reference's LinkTitle and ShortLinkTitle.
 
 export function linkTitle(link: LinkDefinition): string | undefined {
-	const title = langString(link.title)
+	const title = getLangString(link.title, getLocale())
 	if (title) return title
-	if (link.rel === 'canonical') return 'Home'
-	if (link.rel === 'privacy-policy') return 'Privacy Policy'
-	if (link.rel === 'terms-of-service') return 'Terms of Service'
-	if (link.rel === 'help') return 'Support'
-	return undefined
+	if (link.rel === 'canonical') return t('Home')
+	if (link.rel === 'privacy-policy') return t('Privacy Policy')
+	if (link.rel === 'terms-of-service') return t('Terms of Service')
+	if (link.rel === 'help') return t('Support')
+	if (typeof link.title === 'object') return link.title['en'] || Object.values(link.title).find(Boolean)
+	return link.title
 }
 
 export function shortLinkTitle(link: LinkDefinition): string | undefined {
 	switch (link.rel) {
 		case 'canonical':
-			return 'Home'
+			return t('Home')
 		case 'terms-of-service':
-			return 'Terms'
+			return t('Terms')
 		case 'privacy-policy':
-			return 'Privacy'
+			return t('Privacy')
 		case 'help':
-			return 'Support'
+			return t('Support')
 		default:
 			return linkTitle(link)
 	}

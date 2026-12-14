@@ -3,6 +3,7 @@ import path from 'node:path'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { type Plugin, defineConfig } from 'vite'
+import { poCatalogs } from './po-catalog'
 
 // The PDS serves these files the way it serves the reference UI, from a bundle-manifest.json in the same shape as
 // @atproto/oauth-provider-ui's: every file by name, with its type, mime type, sha256 and, for chunks, whether it is a
@@ -34,7 +35,9 @@ function bundleManifest(): Plugin {
 }
 
 export default defineConfig({
-	plugins: [tailwindcss(), svelte(), bundleManifest()],
+	// A relative base resolves lazily loaded chunks, such as a language's catalog, next to the page's own script.
+	base: './',
+	plugins: [tailwindcss(), svelte(), poCatalogs(), bundleManifest()],
 	resolve: { alias: { $lib: path.resolve('./src/lib') } },
 	build: {
 		outDir: 'dist',

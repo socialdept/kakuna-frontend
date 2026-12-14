@@ -3,6 +3,7 @@
 	import TextField from '$lib/components/forms/fields/text-field.svelte'
 	import TokenField from '$lib/components/forms/fields/token-field.svelte'
 	import RequestCodeButton from '$lib/components/forms/request-code-button.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import type { TwoFactorState } from '$lib/kakuna-two-factor'
 
 	// What every change to the sign-in methods asks for: the password, and once the account has a second factor, a
@@ -15,13 +16,13 @@
 	}: { twoFactor: TwoFactorState; onRequestEmail: () => void | PromiseLike<void>; autofocus?: boolean } = $props()
 </script>
 
-<PasswordField name="password" label="Password" autocomplete="current-password" required {autofocus} />
+<PasswordField name="password" label={t('Password')} autocomplete="current-password" required {autofocus} />
 
 {#if twoFactor.methods.length > 0}
 	<TextField
 		name="currentCode"
-		label="Current code"
-		description="Your 2FA code, or a backup code."
+		label={t('Current code')}
+		description={t('Your 2FA code, or a backup code.')}
 		type="text"
 		autocomplete="one-time-code"
 		autocapitalize="off"
@@ -31,16 +32,16 @@
 		required
 	/>
 {:else if twoFactor.emailCodes}
-	<TokenField name="currentCode" label="Email code" required>
+	<TokenField name="currentCode" label={t('Email code')} required>
 		{#snippet description()}
-			This account signs in with emailed codes. A code sent to its email address confirms the change.
+			{t('This account signs in with emailed codes. A code sent to its email address confirms the change.')}
 			<RequestCodeButton
 				action={onRequestEmail}
 				variant="link"
 				size="sm"
 				class="text-foreground h-auto gap-1 px-1 py-0 text-sm underline-offset-2 disabled:opacity-100 [&_[data-slot=request-code-label]]:underline [&_svg]:hidden"
 			>
-				Send a code
+				{t('Send a code')}
 			</RequestCodeButton>
 		{/snippet}
 	</TokenField>

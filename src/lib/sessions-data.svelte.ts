@@ -1,6 +1,7 @@
 // Ported from @atproto/oauth-provider-ui (MIT): data/account-sessions.ts and data/oauth-sessions.ts.
 import type { ActiveAccountSession, ActiveOAuthSession, DidString } from '@atproto/oauth-provider-api'
 import type { Api } from './api'
+import { t } from './i18n.svelte'
 import type { Notifications } from './notifications.svelte'
 import { Query } from './query.svelte'
 
@@ -21,9 +22,9 @@ export async function revokeAccountSession(
 	try {
 		await api.revokeAccountSession(input)
 		void query.refresh()
-		notifications.notify({ title: 'Successfully removed device' })
+		notifications.notify({ title: t('Successfully removed device') })
 	} catch (err) {
-		notifications.notifyError(err, { title: 'Failed to remove device' })
+		notifications.notifyError(err, { title: t('Failed to remove device') })
 		throw err
 	}
 }
@@ -36,9 +37,9 @@ export async function revokeOAuthSession(
 ) {
 	try {
 		await api.revokeOAuthSession(input)
-		notifications.notify({ title: 'Successfully revoked access', duration: 2e3 })
+		notifications.notify({ title: t('Successfully revoked access'), duration: 2e3 })
 	} catch (err) {
-		notifications.notifyError(err, { title: 'Failed to revoke access', duration: 2e3 })
+		notifications.notifyError(err, { title: t('Failed to revoke access'), duration: 2e3 })
 		throw err
 	} finally {
 		void query.refresh()

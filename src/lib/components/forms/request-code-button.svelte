@@ -3,6 +3,7 @@
 	import type { ComponentProps } from 'svelte'
 	import { onDestroy } from 'svelte'
 	import { Button } from '$lib/components/ui/button'
+	import { t } from '$lib/i18n.svelte'
 	import { RateLimitedAction } from '$lib/rate-limited-action.svelte'
 	import { cn } from '$lib/utils'
 
@@ -40,15 +41,17 @@
 	{size}
 	class={cn('relative', className)}
 	disabled={disabled || handler.isRateLimited || handler.isPending}
-	title={showRateLimit ? `Retry in ${seconds}s` : rest.title}
-	aria-label={showRateLimit ? `Please wait ${seconds} ${seconds === 1 ? 'second' : 'seconds'} before trying again.` : rest['aria-label']}
+	title={showRateLimit ? t('Retry in {remainingSeconds}s', { remainingSeconds: seconds }) : rest.title}
+	aria-label={showRateLimit
+		? t('Please wait {remainingSeconds, plural, one {# second} other {# seconds}} before trying again.', { remainingSeconds: seconds })
+		: rest['aria-label']}
 	aria-live={showRateLimit ? 'polite' : undefined}
 	aria-atomic="true"
 	onclick={() => void handler?.trigger()}
 >
 	{#if !showRateLimit}<SendIcon aria-hidden="true" />{/if}
 	<span data-slot="request-code-label" class="truncate">
-		{#if children}{@render children()}{:else}Send verification code{/if}
+		{#if children}{@render children()}{:else}{t('Send verification code')}{/if}
 	</span>
-	{#if showRateLimit}<span class="tabular-nums">Retry in {seconds}s</span>{/if}
+	{#if showRateLimit}<span class="tabular-nums">{t('Retry in {remainingSeconds}s', { remainingSeconds: seconds })}</span>{/if}
 </Button>

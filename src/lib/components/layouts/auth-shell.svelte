@@ -4,6 +4,7 @@
 	import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '$lib/components/ui/card'
 	import LinkExternal from '$lib/components/utils/link-external.svelte'
 	import { getCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import LocaleSelector from '$lib/components/locale-selector.svelte'
 	import { shortLinkTitle } from '$lib/links'
 	import { cn } from '$lib/utils'
@@ -42,7 +43,7 @@
 			{#if logo || name}
 				<div class="flex items-center justify-center px-(--card-spacing) pt-2">
 					{#if logo}
-						<img src={logo} alt={name || 'Logo'} class="h-9 w-auto max-w-32 object-contain" />
+						<img src={logo} alt={name || t('Logo')} class="h-9 w-auto max-w-32 object-contain" />
 					{:else}
 						<span class="text-lg font-semibold">{name}</span>
 					{/if}

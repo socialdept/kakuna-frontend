@@ -3,6 +3,7 @@
 // XRPC way, {"error", "message"}.
 import { CSRF_COOKIE_NAME, CSRF_HEADER_NAME } from '@atproto/oauth-provider-api'
 import { readCookie } from './cookies'
+import { msg, t } from './i18n.svelte'
 import { JsonErrorResponse } from './json-client'
 
 export type TwoFactorKind = 'totp' | 'yubikey'
@@ -28,16 +29,16 @@ export type ChangeInput = { password: string; currentCode?: string }
 export type AddedMethod = { method: TwoFactorMethod; backupCodes?: string[] }
 
 const messages: Record<string, string> = {
-	InvalidPassword: 'The password is incorrect.',
-	CodeRequired: 'Enter a code from one of your current sign-in methods.',
-	InvalidCode: 'The code is incorrect.',
-	ExpiredCode: 'The code has expired. Request a new one.',
-	RateLimitExceeded: 'Too many incorrect codes. Codes are refused for 15 minutes.',
-	InvalidNewCode: 'The code does not match. Check it and try again.',
-	AlreadyAdded: 'This YubiKey is already added to your account.',
-	YubicoNotConfigured: "This server does not check factory YubiKeys. Enter the slot's secret key.",
-	YubicoUnavailable: 'Yubico could not check the YubiKey. Try again later, or use another code.',
-	NotFound: 'This sign-in method no longer exists.',
+	InvalidPassword: msg('The password is incorrect.'),
+	CodeRequired: msg('Enter a code from one of your current sign-in methods.'),
+	InvalidCode: msg('The code is incorrect.'),
+	ExpiredCode: msg('The code has expired. Request a new one.'),
+	RateLimitExceeded: msg('Too many incorrect codes. Codes are refused for 15 minutes.'),
+	InvalidNewCode: msg('The code does not match. Check it and try again.'),
+	AlreadyAdded: msg('This YubiKey is already added to your account.'),
+	YubicoNotConfigured: msg('This server does not check factory YubiKeys. Enter the slot\'s secret key.'),
+	YubicoUnavailable: msg('Yubico could not check the YubiKey. Try again later, or use another code.'),
+	NotFound: msg('This sign-in method no longer exists.'),
 }
 
 type XrpcErrorPayload = { error?: string; message?: string }
@@ -49,7 +50,8 @@ export class TwoFactorError extends JsonErrorResponse<XrpcErrorPayload> {
 		super(status, headers, payload, payload.message ?? payload.error ?? `HTTP ${status}`)
 		this.name = 'TwoFactorError'
 		this.error = payload.error ?? 'InternalServerError'
-		this.msg = messages[this.error] ?? payload.message ?? 'Unexpected server response'
+		const known = messages[this.error]
+		this.msg = known ? t(known) : (payload.message ?? t('Unexpected server response'))
 	}
 }
 

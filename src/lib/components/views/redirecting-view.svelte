@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ActionButton from '$lib/components/forms/action-button.svelte'
 	import AuthShell from '$lib/components/layouts/auth-shell.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import { cn } from '$lib/utils'
 
 	// The reference's RedirectingView: shown after consent or rejection, with a link for when the automatic redirect
@@ -54,7 +55,7 @@
 
 <AuthShell {title}>
 	<div class="flex w-full flex-col gap-4">
-		<p class="text-center">You are being redirected...</p>
+		<p class="text-center">{t('You are being redirected...')}</p>
 		{#if showLink}
 			<ActionButton
 				href={url}
@@ -62,7 +63,7 @@
 				aria-disabled={!canClick}
 				class={cn('w-full', !canClick && 'pointer-events-none opacity-50')}
 			>
-				<span class="truncate">Click here if nothing happens</span>
+				<span class="truncate">{t('Click here if nothing happens')}</span>
 			</ActionButton>
 		{/if}
 	</div>

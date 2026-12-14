@@ -4,13 +4,14 @@
 	import KeyIcon from '@lucide/svelte/icons/key'
 	import type { ComponentProps } from 'svelte'
 	import { Button } from '$lib/components/ui/button'
+	import { t } from '$lib/i18n.svelte'
 	import TextField from './text-field.svelte'
 
 	// The reference's PasswordField: a show and hide toggle, hidden again when focus leaves the field.
 	let {
 		autoHide = true,
 		autocomplete = 'current-password',
-		title = 'Password',
+		title,
 		ref = $bindable(null),
 		value = $bindable(),
 		...rest
@@ -23,7 +24,7 @@
 	{...rest}
 	bind:ref
 	bind:value
-	{title}
+	title={title ?? t('Password')}
 	type={visible ? 'text' : 'password'}
 	{autocomplete}
 	autocapitalize="none"
@@ -41,7 +42,7 @@
 			variant="ghost"
 			size="icon"
 			class="size-7"
-			aria-label={visible ? 'Hide' : 'Make visible'}
+			aria-label={visible ? t('Hide') : t('Make visible')}
 			onclick={() => {
 				visible = !visible
 				setTimeout(() => {

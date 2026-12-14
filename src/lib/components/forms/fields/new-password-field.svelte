@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { ComponentProps } from 'svelte'
 	import PasswordStrength from '$lib/components/feedback/password-strength.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import { MIN_PASSWORD_LENGTH } from '$lib/password'
 	import PasswordField from './password-field.svelte'
 
@@ -16,9 +17,9 @@
 <PasswordField
 	{...rest}
 	bind:value
-	placeholder="Enter a password"
-	aria-label="Enter your new password"
-	title={`Password with at least ${MIN_PASSWORD_LENGTH} characters`}
+	placeholder={t('Enter a password')}
+	aria-label={t('Enter your new password')}
+	title={t('Password with at least {MIN_PASSWORD_LENGTH, plural, other {# characters}}', { MIN_PASSWORD_LENGTH })}
 	{minlength}
 	{autocomplete}
 >

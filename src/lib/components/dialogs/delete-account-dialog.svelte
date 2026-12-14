@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte'
+	import { t } from '$lib/i18n.svelte'
+	import Trans from '$lib/components/i18n/trans.svelte'
 	import { AsyncAction } from '$lib/async-action.svelte'
 	import Notice from '$lib/components/feedback/notice.svelte'
 	import FormShell, { actionRow } from '$lib/components/forms/form-shell.svelte'
@@ -56,34 +58,44 @@
 	})
 </script>
 
+{#snippet strong(children: Snippet)}<strong class="break-words">{@render children()}</strong>{/snippet}
+
 {#snippet title()}
-	{#if handle}Delete account <Handle {handle} />{:else}Delete account{/if}
+	{#if handle}
+		{#snippet handleTag(_: Snippet)}<Handle handle={handle ?? ''} />{/snippet}
+		<Trans message="Delete account <0/>" components={{ 0: handleTag }} />
+	{:else}{t('Delete account')}{/if}
 {/snippet}
 
 {#snippet finalDescription()}
 	{#if handle}
-		This will irreversibly delete your Bluesky account <Handle {handle} class="font-bold" /> and all associated data.
-		Note that this will affect any other Atmosphere services you use with this account.
+		{#snippet handleTag(_: Snippet)}<Handle handle={handle ?? ''} class="font-bold" />{/snippet}
+		<Trans
+			message="This will irreversibly delete your Bluesky account <0/> and all associated data. Note that this will affect any other Atmosphere services you use with this account."
+			components={{ 0: handleTag }}
+		/>
 	{:else}
-		This will irreversibly delete your Bluesky account and all associated data. Note that this will affect any other
-		Atmosphere services you use with this account.
+		{t('This will irreversibly delete your Bluesky account and all associated data. Note that this will affect any other Atmosphere services you use with this account.')}
 	{/if}
 {/snippet}
 
 {#snippet confirmDescription()}
 	{#if email}
-		Check <strong class="break-words">{email}</strong> for an email with the confirmation code to enter below:
+		<Trans message="Check <0>{email}</0> for an email with the confirmation code to enter below:" values={{ email }} components={{ 0: strong }} />
 	{:else}
-		Check your email for the confirmation code to enter below:
+		{t('Check your email for the confirmation code to enter below:')}
 	{/if}
 {/snippet}
 
 {#snippet requestDescription()}
 	{#if email}
-		For security reasons, we'll need to send a confirmation code to your email address
-		<strong class="break-words">{email}</strong>.
+		<Trans
+			message="For security reasons, we'll need to send a confirmation code to your email address <0>{email}</0>."
+			values={{ email }}
+			components={{ 0: strong }}
+		/>
 	{:else}
-		For security reasons, we'll need to send a confirmation code to your email address.
+		{t('For security reasons, we\'ll need to send a confirmation code to your email address.')}
 	{/if}
 {/snippet}
 
@@ -91,7 +103,7 @@
 	bind:open
 	{trigger}
 	dismissable={!submitting}
-	title={step === 'final' ? 'Are you really, really sure?' : title}
+	title={step === 'final' ? t('Are you really, really sure?') : title}
 	description={step === 'final' ? finalDescription : step === 'confirm' ? confirmDescription : requestDescription}
 >
 	{#if step === 'final'}
@@ -102,16 +114,16 @@
 				onclick={() => void finalConfirm.run()}
 				class="w-full sm:w-auto"
 			>
-				Yes, delete my account
+				{t('Yes, delete my account')}
 			</Button>
 			<Button variant="secondary" onclick={() => (open = false)} disabled={finalConfirm.loading} class="w-full sm:w-auto">
-				Cancel
+				{t('Cancel')}
 			</Button>
 		</div>
 	{:else if step === 'confirm'}
 		<FormShell
 			submitVariant="destructive"
-			submitLabel="Delete my account"
+			submitLabel={t('Delete my account')}
 			onCancel={() => (open = false)}
 			handler={async (values) => {
 				credentials = { token: String(values.token), password: String(values.password) }
@@ -122,14 +134,13 @@
 				<!-- A hidden username, so password managers offer the account's password. -->
 				<input type="text" autocomplete="username" value={email} readonly hidden />
 			{/if}
-			<TokenField name="token" label="Confirmation code" enterkeyhint="next" required autofocus onResend={onRequest} />
-			<PasswordField name="password" label="Password" autocomplete="current-password" enterkeyhint="done" required />
+			<TokenField name="token" label={t('Confirmation code')} enterkeyhint="next" required autofocus onResend={onRequest} />
+			<PasswordField name="password" label={t('Password')} autocomplete="current-password" enterkeyhint="done" required />
 		</FormShell>
 	{:else}
 		<div class="align-stretch flex flex-col gap-4">
 			<Notice role="note" class="text-sm">
-				You can also temporarily deactivate your account instead. Your profile, posts, feeds, and lists will no longer
-				be visible to other Bluesky users. You can reactivate your account at any time by logging in.
+				{t('You can also temporarily deactivate your account instead. Your profile, posts, feeds, and lists will no longer be visible to other Bluesky users. You can reactivate your account at any time by logging in.')}
 			</Notice>
 			<div class={actionRow}>
 				<RequestCodeButton
@@ -141,9 +152,9 @@
 					size="default"
 					class="w-full sm:w-auto"
 				>
-					Send email
+					{t('Send email')}
 				</RequestCodeButton>
-				<Button variant="secondary" onclick={() => (open = false)} class="w-full sm:w-auto">Cancel</Button>
+				<Button variant="secondary" onclick={() => (open = false)} class="w-full sm:w-auto">{t('Cancel')}</Button>
 			</div>
 		</div>
 	{/if}

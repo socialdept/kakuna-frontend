@@ -1,6 +1,7 @@
 import type { Account, Session } from '@atproto/oauth-provider-api'
 import { Api, UnauthorizedError, UnknownRequestUriError } from './api'
 import { upsert } from './util'
+import { getLocale } from './i18n.svelte'
 
 export type SessionWithToken = Session & { ephemeralToken?: string }
 
@@ -13,11 +14,11 @@ export class SessionState {
 	fatal = $state<unknown>(null)
 	readonly api: Api
 
-	constructor(initial: readonly Session[], selected: string | undefined, locale = 'en') {
+	constructor(initial: readonly Session[], selected: string | undefined) {
 		this.sessions = [...initial]
 		if (selected && initial.some((s) => s.account.did === selected)) this.current = selected
 		this.api = new Api({
-			locale,
+			locale: getLocale,
 			onFetchError: (err) => {
 				if (err instanceof UnknownRequestUriError) this.fatal = err
 				if (err instanceof UnauthorizedError && this.session) this.removeSession(this.session.account.did)

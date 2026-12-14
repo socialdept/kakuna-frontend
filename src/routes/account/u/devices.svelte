@@ -8,6 +8,7 @@
 	import { Button } from '$lib/components/ui/button'
 	import DateAgo from '$lib/components/utils/date-ago.svelte'
 	import { getAuthenticatedSession } from '$lib/account-app.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import { getNotifications } from '$lib/notifications.svelte'
 	import { accountSessionsQuery, revokeAccountSession } from '$lib/sessions-data.svelte'
 	import { browserName } from '$lib/user-agent'
@@ -30,9 +31,9 @@
 
 {#snippet deviceName(session: ActiveAccountSession)}
 	<span class="flex min-w-0 items-center gap-2">
-		<span class="truncate">{browserName(session.deviceMetadata.userAgent) || 'Unknown user agent'}</span>
+		<span class="truncate">{browserName(session.deviceMetadata.userAgent) || t('Unknown user agent', undefined, 'device list')}</span>
 		{#if session.isCurrentDevice}
-			<Badge variant="secondary" class="shrink-0">This device</Badge>
+			<Badge variant="secondary" class="shrink-0">{t('This device', undefined, 'device list')}</Badge>
 		{/if}
 	</span>
 {/snippet}
@@ -47,7 +48,7 @@
 		size="sm"
 		class="shrink-0"
 		disabled={session.isCurrentDevice || pending[session.deviceId]}
-		title={session.isCurrentDevice ? 'Cannot remove current device' : undefined}
+		title={session.isCurrentDevice ? t('Cannot remove current device') : undefined}
 		onclick={async () => {
 			pending[session.deviceId] = true
 			try {
@@ -59,21 +60,21 @@
 			}
 		}}
 	>
-		Sign out
+		{t('Sign out', undefined, 'device list')}
 	</Button>
 {/snippet}
 
 {#if query.error && !query.data}
 	<Notice role="status">
-		Failed to load your devices
+		{t('Failed to load your devices')}
 		{#snippet action({ variant })}
-			<Button size="sm" {variant} onclick={() => void query.refresh()}>Retry</Button>
+			<Button size="sm" {variant} onclick={() => void query.refresh()}>{t('Retry')}</Button>
 		{/snippet}
 	</Notice>
 {:else}
 	<div class="flex flex-col gap-4">
 		<p class="text-muted-foreground text-base leading-snug">
-			Where your account is signed in. Sign out of anything you don't recognize.
+			{t('Where your account is signed in. Sign out of anything you don\'t recognize.')}
 		</p>
 
 		<SessionList
@@ -81,14 +82,14 @@
 			loading={!query.data}
 			rowKey={(session) => `${did}@${session.deviceId}`}
 			searchText={(session) => [session.deviceMetadata.userAgent, session.deviceMetadata.ipAddress].join(' ')}
-			filterLabel="Filter devices"
+			filterLabel={t('Filter devices')}
 			emptyIcon={MonitorSmartphoneIcon}
-			empty="Looks like you aren't logged in on any other devices."
+			empty={t('Looks like you aren\'t logged in on any other devices.')}
 			mobileTitle={deviceName}
 			columns={[
-				{ header: 'Device', cellClassName: 'font-medium', hideOnMobile: true, cell: deviceName },
-				{ header: 'IP address', cellClassName: 'font-mono text-xs', cell: ipAddress },
-				{ header: 'Last seen', className: 'whitespace-nowrap', cellClassName: 'text-muted-foreground', cell: lastSeen },
+				{ header: t('Device', undefined, 'device list'), cellClassName: 'font-medium', hideOnMobile: true, cell: deviceName },
+				{ header: t('IP address', undefined, 'device list'), cellClassName: 'font-mono text-xs', cell: ipAddress },
+				{ header: t('Last seen', undefined, 'device list'), className: 'whitespace-nowrap', cellClassName: 'text-muted-foreground', cell: lastSeen },
 			]}
 			action={signOut}
 		/>

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Trans from '$lib/components/i18n/trans.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import { langProp } from '$lib/lang'
 	import type { SpaceAccessRow } from '$lib/space-access'
 
@@ -27,18 +29,27 @@
 	<b>{r.space ? langProp(r.space, 'title', r.type) : r.type}</b>
 {/snippet}
 
+{#snippet rowType()}{#if row}{@render typeLabel(row)}{/if}{/snippet}
+{#snippet rowAuthority()}{#if row}{@render authorityName(row.authority, row.authorityHandle)}{/if}{/snippet}
+
 {#if authorityOnly}
 	{@render authorityName(authorityOnly.did, authorityOnly.handle)}
 {:else if row}
 	{#if hideAuthority}
-		{#if row.type === '*'}All spaces{:else}{@render typeLabel(row)} spaces{/if}
+		{#if row.type === '*'}{t('All spaces')}{:else}<Trans message="<0/> spaces" components={{ 0: rowType }} />{/if}
 	{:else if row.authority === 'self'}
-		{#if row.type === '*'}All spaces you own{:else}{@render typeLabel(row)} spaces you own{/if}
+		{#if row.type === '*'}{t('All spaces you own')}{:else}<Trans
+				message="<0/> spaces you own"
+				components={{ 0: rowType }}
+			/>{/if}
 	{:else if row.authority === '*'}
-		{#if row.type === '*'}All spaces on the network{:else}All {@render typeLabel(row)} spaces{/if}
+		{#if row.type === '*'}{t('All spaces on the network')}{:else}<Trans
+				message="All <0/> spaces"
+				components={{ 0: rowType }}
+			/>{/if}
 	{:else if row.type === '*'}
-		All spaces on {@render authorityName(row.authority, row.authorityHandle)}
+		<Trans message="All spaces on <0/>" components={{ 0: rowAuthority }} />
 	{:else}
-		{@render typeLabel(row)} spaces on {@render authorityName(row.authority, row.authorityHandle)}
+		<Trans message="<0/> spaces on <1/>" components={{ 0: rowType, 1: rowAuthority }} />
 	{/if}
 {/if}

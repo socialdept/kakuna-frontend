@@ -24,6 +24,7 @@
 	import { getAuthenticatedSession } from '$lib/account-app.svelte'
 	import { SecondAuthenticationFactorRequiredError } from '$lib/api'
 	import { getCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import { getNotifications } from '$lib/notifications.svelte'
 
 	// The reference's /account/u/:id/manage: the account's settings as a list of rows, each opening its dialog, with the
@@ -56,14 +57,14 @@
 	const verifyRequest = () =>
 		mutate(
 			() => auth.api.verifyEmailRequest({ did }),
-			['Verification email sent', 'Check your inbox for the verification code.'],
-			['Failed to send verification email', 'Please try again in a moment.'],
+			[t('Verification email sent'), t('Check your inbox for the verification code.')],
+			[t('Failed to send verification email'), t('Please try again in a moment.')],
 		)
 	const verifyConfirm = (email: string, token: string) =>
 		mutate(
 			() => auth.api.verifyEmailConfirm({ did, email, token }),
-			['Email verified', 'Your email address has been verified.'],
-			['Failed to verify email', 'Please check your verification code and try again.'],
+			[t('Email verified'), t('Your email address has been verified.')],
+			[t('Failed to verify email'), t('Please check your verification code and try again.')],
 		)
 </script>
 
@@ -76,7 +77,7 @@
 			</ItemMedia>
 			<ItemContent class="min-w-0">
 				<ItemTitle class="w-full text-base leading-snug">
-					<span class="block min-w-0 font-medium">Email not verified</span>
+					<span class="block min-w-0 font-medium">{t('Email not verified')}</span>
 				</ItemTitle>
 			</ItemContent>
 			<ItemActions>
@@ -89,7 +90,7 @@
 						await verifyConfirm(email, token)
 					}}
 				>
-					{#snippet trigger({ props })}<Button {...props} variant="secondary" class="h-9">Verify</Button>{/snippet}
+					{#snippet trigger({ props })}<Button {...props} variant="secondary" class="h-9">{t('Verify', undefined, 'verify email')}</Button>{/snippet}
 				</VerifyEmailDialog>
 			</ItemActions>
 		</Item>
@@ -101,14 +102,14 @@
 			onUpdateRequest={() =>
 				mutate(
 					() => auth.api.updateEmailRequest({ did }),
-					['Email change request sent', 'Check your inbox.'],
-					['Failed to request email change', 'Please check the email address and try again.'],
+					[t('Email change request sent'), t('Check your inbox.')],
+					[t('Failed to request email change'), t('Please check the email address and try again.')],
 				)}
 			onUpdateConfirm={async ({ email, token }) => {
 				await mutate(
 					() => auth.api.updateEmailConfirm({ did, email, token }),
-					['Email change successful', 'You can now sign in with your new email.'],
-					['Failed to change email', 'Please check your reset code and try again.'],
+					[t('Email change successful'), t('You can now sign in with your new email.')],
+					[t('Failed to change email'), t('Please check your reset code and try again.')],
 				)
 			}}
 			onVerifyRequest={async () => {
@@ -121,12 +122,12 @@
 			{#snippet intro()}
 				{#if show2FaWarningOnEmailUpdate}
 					<Notice role="warning" class="text-sm">
-						If you update your email address, email 2FA (if enabled) will be disabled.
+						{t('If you update your email address, email 2FA (if enabled) will be disabled.')}
 					</Notice>
 				{/if}
 			{/snippet}
 			{#snippet trigger({ props })}
-				<SettingsRow {...props} icon={MailIcon} value={account.email}>Email address</SettingsRow>
+				<SettingsRow {...props} icon={MailIcon} value={account.email}>{t('Email address')}</SettingsRow>
 			{/snippet}
 		</UpdateEmailDialog>
 
@@ -137,14 +138,14 @@
 			handler={async ({ handle }) => {
 				await mutate(
 					() => auth.api.updateHandle({ did, handle }),
-					['Username updated', 'Your username has been updated.'],
-					['Failed to update username', 'Please check the username and try again.'],
+					[t('Username updated'), t('Your username has been updated.')],
+					[t('Failed to update username'), t('Please check the username and try again.')],
 				)
 			}}
 		>
 			{#snippet trigger({ props })}
 				<SettingsRow {...props} icon={AtSignIcon}>
-					Username
+					{t('Username')}
 					{#snippet value()}<Handle handle={account.handle} />{/snippet}
 				</SettingsRow>
 			{/snippet}
@@ -158,19 +159,19 @@
 				onRequest={async () => {
 					await mutate(
 						() => auth.api.initiatePasswordReset({ identifier: email }),
-						['Password reset email sent', 'Check your inbox.'],
-						['Failed to request password reset', 'Please check the email address and try again.'],
+						[t('Password reset email sent'), t('Check your inbox.')],
+						[t('Failed to request password reset'), t('Please check the email address and try again.')],
 					)
 				}}
 				onConfirm={async (data) => {
 					await mutate(
 						() => auth.api.confirmResetPassword(data),
-						['Password reset successful', 'You can now sign in with your new password.'],
-						['Failed to reset password', 'Please check your reset code and try again.'],
+						[t('Password reset successful'), t('You can now sign in with your new password.')],
+						[t('Failed to reset password'), t('Please check your reset code and try again.')],
 					)
 				}}
 			>
-				{#snippet trigger({ props })}<SettingsRow {...props} icon={LockIcon}>Password</SettingsRow>{/snippet}
+				{#snippet trigger({ props })}<SettingsRow {...props} icon={LockIcon}>{t('Password')}</SettingsRow>{/snippet}
 			</UpdatePasswordDialog>
 		{/if}
 
@@ -183,39 +184,39 @@
 							try {
 								await auth.api.disableEmailAuthFactor({ did })
 								notify({
-									title: 'Email login verification disabled',
-									description: 'You will no longer be prompted for a code to sign in.',
+									title: t('Email login verification disabled'),
+									description: t('You will no longer be prompted for a code to sign in.'),
 								})
 							} catch (err) {
 								if (err instanceof SecondAuthenticationFactorRequiredError) return { tokenRequired: true }
-								notifyError(err, { title: 'Failed to send security code', description: 'Please try again in a moment.' })
+								notifyError(err, { title: t('Failed to send security code'), description: t('Please try again in a moment.') })
 								throw err
 							}
 						}}
 						onConfirm={async ({ token }) => {
 							await mutate(
 								() => auth.api.disableEmailAuthFactor({ did, token }),
-								['Email login verification disabled', 'You will no longer be prompted for a code to sign in.'],
+								[t('Email login verification disabled'), t('You will no longer be prompted for a code to sign in.')],
 								(err) =>
 									err instanceof SecondAuthenticationFactorRequiredError
 										? null
-										: ['Failed to disable email login verification', 'Please try again in a moment.'],
+										: [t('Failed to disable email login verification'), t('Please try again in a moment.')],
 							)
 						}}
 					>
-						{#snippet trigger({ props })}<Button {...props} variant="secondary" size="xs">Turn off</Button>{/snippet}
+						{#snippet trigger({ props })}<Button {...props} variant="secondary" size="xs">{t('Turn off')}</Button>{/snippet}
 					</DisableEmailAuthFactorDialog>
 				{:else if account.emailVerified}
 					<EnableEmailAuthFactorDialog
 						onConfirm={async () => {
 							await mutate(
 								() => auth.api.enableEmailAuthFactor({ did }),
-								['Email login verification enabled', 'Your next login will require a code that is sent to your email address.'],
-								['Failed to enable email login verification', 'Please try again in a moment.'],
+								[t('Email login verification enabled'), t('Your next login will require a code that is sent to your email address.')],
+								[t('Failed to enable email login verification'), t('Please try again in a moment.')],
 							)
 						}}
 					>
-						{#snippet trigger({ props })}<Button {...props} variant="secondary" size="xs">Turn on</Button>{/snippet}
+						{#snippet trigger({ props })}<Button {...props} variant="secondary" size="xs">{t('Turn on')}</Button>{/snippet}
 					</EnableEmailAuthFactorDialog>
 				{/if}
 			{/snippet}
@@ -226,25 +227,25 @@
 				onConfirm={async () => {
 					await mutate(
 						() => auth.api.reactivateAccount({ did }),
-						['Account reactivated', 'Your account is visible again.'],
-						['Failed to reactivate account', 'Please try again in a moment.'],
+						[t('Account reactivated'), t('Your account is visible again.')],
+						[t('Failed to reactivate account'), t('Please try again in a moment.')],
 					)
 				}}
 			>
-				{#snippet trigger({ props })}<SettingsRow {...props} icon={SunIcon}>Reactivate account</SettingsRow>{/snippet}
+				{#snippet trigger({ props })}<SettingsRow {...props} icon={SunIcon}>{t('Reactivate account')}</SettingsRow>{/snippet}
 			</ReactivateAccountDialog>
 		{:else}
 			<DeactivateAccountDialog
 				onConfirm={async () => {
 					await mutate(
 						() => auth.api.deactivateAccount({ did }),
-						['Account deactivated', 'Your account is now deactivated.'],
-						['Failed to deactivate account', 'Please try again in a moment.'],
+						[t('Account deactivated'), t('Your account is now deactivated.')],
+						[t('Failed to deactivate account'), t('Please try again in a moment.')],
 					)
 				}}
 			>
 				{#snippet trigger({ props })}
-					<SettingsRow {...props} icon={MoonIcon} variant="destructive">Deactivate account</SettingsRow>
+					<SettingsRow {...props} icon={MoonIcon} variant="destructive">{t('Deactivate account')}</SettingsRow>
 				{/snippet}
 			</DeactivateAccountDialog>
 		{/if}
@@ -255,20 +256,20 @@
 			onRequest={async () => {
 				await mutate(
 					() => auth.api.deleteAccountRequest({ did }),
-					['Confirmation email sent', 'Check your inbox for the confirmation code.'],
-					['Failed to send confirmation email', 'Please try again in a moment.'],
+					[t('Confirmation email sent'), t('Check your inbox for the confirmation code.')],
+					[t('Failed to send confirmation email'), t('Please try again in a moment.')],
 				)
 			}}
 			onConfirm={async ({ token, password }) => {
 				await mutate(
 					() => auth.api.deleteAccountConfirm({ did, token, password }),
-					['Account deleted', 'Your account and all associated data have been deleted.'],
-					['Failed to delete account', 'Please check your code and password, then try again.'],
+					[t('Account deleted'), t('Your account and all associated data have been deleted.')],
+					[t('Failed to delete account'), t('Please check your code and password, then try again.')],
 				)
 			}}
 		>
 			{#snippet trigger({ props })}
-				<SettingsRow {...props} icon={TrashIcon} variant="destructive">Delete account</SettingsRow>
+				<SettingsRow {...props} icon={TrashIcon} variant="destructive">{t('Delete account')}</SettingsRow>
 			{/snippet}
 		</DeleteAccountDialog>
 	</div>

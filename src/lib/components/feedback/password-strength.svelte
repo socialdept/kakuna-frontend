@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '$lib/i18n.svelte'
 	import { PasswordStrength as Strength, getPasswordStrength } from '$lib/password'
 	import { cn } from '$lib/utils'
 
@@ -16,14 +17,14 @@
 	const filled = $derived(segmentColor[strength] ?? 'bg-muted')
 	const label = $derived(
 		strength === Strength.extra
-			? 'Extra'
+			? t('Extra')
 			: strength === Strength.strong
-				? 'Strong'
+				? t('Strong')
 				: strength === Strength.moderate
-					? 'Moderate'
+					? t('Moderate')
 					: password
-						? 'Weak'
-						: 'Missing',
+						? t('Weak')
+						: t('Missing'),
 	)
 </script>
 
@@ -31,7 +32,7 @@
 	<div
 		class="flex h-1 w-full space-x-2"
 		role="meter"
-		aria-label="Password strength indicator"
+		aria-label={t('Password strength indicator')}
 		aria-valuemin={0}
 		aria-valuemax={Strength.extra}
 		aria-valuenow={strength}
@@ -40,5 +41,5 @@
 			<div class={cn('h-1 w-1/4 rounded-sm', strength > i ? filled : 'bg-muted')}></div>
 		{/each}
 	</div>
-	<span class="text-muted-foreground min-w-max grow text-xs" aria-label="Password strength">{label}</span>
+	<span class="text-muted-foreground min-w-max grow text-xs" aria-label={t('Password strength')}>{label}</span>
 </div>

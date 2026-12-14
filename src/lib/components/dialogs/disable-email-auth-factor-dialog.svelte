@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte'
+	import { t } from '$lib/i18n.svelte'
+	import Trans from '$lib/components/i18n/trans.svelte'
 	import Notice from '$lib/components/feedback/notice.svelte'
 	import FormShell, { actionRow } from '$lib/components/forms/form-shell.svelte'
 	import RequestCodeButton from '$lib/components/forms/request-code-button.svelte'
@@ -44,34 +46,36 @@
 
 {#snippet description()}
 	{#if !entering}
-		To disable your email two-factor authentication, please verify your access to <strong>{email}</strong>
+		<Trans message="To disable your email two-factor authentication, please verify your access to <0>{email}</0>" values={{ email }} components={{ 0: strong }} />
 	{:else}
-		Enter the security code we sent to <strong>{email}</strong> to disable email two-factor authentication.
+		<Trans message="Enter the security code we sent to <0>{email}</0> to disable email two-factor authentication." values={{ email }} components={{ 0: strong }} />
 	{/if}
 {/snippet}
 
-<DialogShell bind:open {trigger} title="Disable two-factor authentication" {description} dismissable={!requesting && !submitting}>
+{#snippet strong(children: Snippet)}<strong>{@render children()}</strong>{/snippet}
+
+<DialogShell bind:open {trigger} title={t('Disable two-factor authentication')} {description} dismissable={!requesting && !submitting}>
 	{#if !entering}
 		<div class="flex flex-col gap-4">
-			<Notice role="warning" class="text-sm">Disabling two-factor authentication makes your account less secure.</Notice>
+			<Notice role="warning" class="text-sm">{t('Disabling two-factor authentication makes your account less secure.')}</Notice>
 			<div class={actionRow}>
 				<RequestCodeButton action={request} variant="default" size="default" class="w-full sm:w-auto">
-					Send email to verify
+					{t('Send email to verify')}
 				</RequestCodeButton>
-				<Button variant="ghost" onclick={() => (entering = true)} class="w-full sm:w-auto">Already have a code?</Button>
+				<Button variant="ghost" onclick={() => (entering = true)} class="w-full sm:w-auto">{t('Already have a code?')}</Button>
 			</div>
 		</div>
 	{:else}
 		<FormShell
 			submitVariant="destructive"
-			submitLabel="Disable 2FA"
+			submitLabel={t('Disable 2FA')}
 			onLoadingChange={(v) => (submitting = v)}
 			handler={async (values) => {
 				await onConfirm({ token: String(values.token) })
 				open = false
 			}}
 		>
-			<TokenField name="token" label="Verification code" enterkeyhint="done" required autofocus onResend={request} />
+			<TokenField name="token" label={t('Verification code')} enterkeyhint="done" required autofocus onResend={request} />
 		</FormShell>
 	{/if}
 </DialogShell>

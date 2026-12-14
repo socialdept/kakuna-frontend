@@ -1,4 +1,5 @@
-// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/api.ts), with English strings in place of Lingui messages.
+// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/api.ts), with t() in place of Lingui's msg descriptors, so an error's
+// msg is translated into the locale active when the error is created.
 import type {
   AccountSessionsInput,
   ApiEndpoints,
@@ -25,6 +26,7 @@ import type {
   UpdateHandleInput,
   VerifyHandleAvailabilityInput,
 } from '@atproto/oauth-provider-api'
+import { t } from './i18n.svelte'
 import {
   API_ENDPOINT_PREFIX,
   CSRF_COOKIE_NAME,
@@ -43,7 +45,8 @@ import {
 export type { Options } from './json-client'
 
 export type ApiOptions = JsonClientOptions<ApiEndpoints> & {
-  locale: string
+  // kakuna: a function, so requests carry the locale the page shows now.
+  locale: string | (() => string)
 }
 
 export type WithOptionalLocale<T> = T extends { locale?: unknown }
@@ -51,7 +54,11 @@ export type WithOptionalLocale<T> = T extends { locale?: unknown }
   : T
 
 export class Api extends JsonClient<ApiEndpoints> {
-  locale: string
+  #locale: string | (() => string)
+
+  get locale(): string {
+    return typeof this.#locale === 'function' ? this.#locale() : this.#locale
+  }
 
   constructor(options: ApiOptions) {
     const baseUrl = new URL(API_ENDPOINT_PREFIX, window.origin).toString()
@@ -64,7 +71,7 @@ export class Api extends JsonClient<ApiEndpoints> {
         return headers
       },
     })
-    this.locale = options.locale
+    this.#locale = options.locale
   }
 
   async signIn(
@@ -402,9 +409,9 @@ export class OAuthErrorResponse<
       // InvalidCredentialsError). The base OAuthErrorResponse message is a
       // generic fallback for any unrecognized error codes.
       case 'server_error':
-        return `The server encountered an unexpected error. Please try again.`
+        return t('The server encountered an unexpected error. Please try again.')
       default:
-        return `An unexpected error occurred.`
+        return t('An unexpected error occurred.')
     }
   }
 }
@@ -413,7 +420,7 @@ export type UnauthorizedPayload = OAuthErrorPayload<'unauthorized'>
 export class UnauthorizedError<
   P extends UnauthorizedPayload = UnauthorizedPayload,
 > extends OAuthErrorResponse<P> {
-  override msg = `This sign-in session has expired`
+  override msg = t('This sign-in session has expired')
 
   constructor(status: number, headers: Headers, payload: P) {
     super(status, headers, payload, payload.error_description || 'Unauthorized')
@@ -434,7 +441,7 @@ export type AccessDeniedPayload = OAuthErrorPayload<'access_denied'>
 export class AccessDeniedError<
   P extends AccessDeniedPayload = AccessDeniedPayload,
 > extends OAuthErrorResponse<P> {
-  override msg = `This authorization request has been denied. Please try again.`
+  override msg = t('This authorization request has been denied. Please try again.')
 
   constructor(
     status: number,
@@ -460,7 +467,7 @@ export type InvalidRequestPayload = OAuthErrorPayload<'invalid_request'>
 export class InvalidRequestError<
   P extends InvalidRequestPayload = InvalidRequestPayload,
 > extends OAuthErrorResponse<P> {
-  override msg = `The data you submitted is invalid. Please check the form and try again.`
+  override msg = t('The data you submitted is invalid. Please check the form and try again.')
 
   constructor(
     status: number,
@@ -504,21 +511,21 @@ export class HandleUnavailableError<
   ): string {
     switch (reason) {
       case 'syntax':
-        return `The username is invalid`
+        return t('The username is invalid')
       case 'domain':
-        return `The domain name is not allowed`
+        return t('The domain name is not allowed')
       case 'slur':
-        return `The username contains inappropriate language`
+        return t('The username contains inappropriate language')
       case 'reserved':
-        return `This username is reserved`
+        return t('This username is reserved')
       case 'taken':
-        return `The username is already in use`
+        return t('The username is already in use')
       case 'resolution':
-        return `The username could not be resolved`
+        return t('The username could not be resolved')
       case 'unsupported':
         // @NOTE Only happens during account creation: should never happen since
         // the UI doesn't allow entering custom handles during account creation.
-        return `Custom domains are not supported`
+        return t('Custom domains are not supported')
     }
   }
 
@@ -569,7 +576,7 @@ export class SecondAuthenticationFactorRequiredError<
       payload,
       message || `${type} auth factor required (hint: ${hint})`,
     )
-    this.msg = `A second authentication factor is required (${hint})`
+    this.msg = t('A second authentication factor is required ({hint})', { hint })
   }
 
   get type() {
@@ -606,7 +613,7 @@ export class CaptchaRequiredError<
 > extends OAuthErrorResponse<P> {
   override name = 'CaptchaRequiredError'
   // @NOTE Only displayed when the UI is unable to show a captcha challenge
-  override msg = `Unable to verify that you are human. Please try again later.`
+  override msg = t('Unable to verify that you are human. Please try again later.')
 
   constructor(
     status: number,
@@ -633,7 +640,7 @@ export class CaptchaRejectedError<
   P extends CaptchaRejectedPayload = CaptchaRejectedPayload,
 > extends OAuthErrorResponse<P> {
   override name = 'CaptchaRejectedError'
-  override msg = `Unable to verify that you are human. Please try again later.`
+  override msg = t('Unable to verify that you are human. Please try again later.')
 
   constructor(
     status: number,
@@ -663,7 +670,7 @@ export class RateLimitExceededError<
   P extends Json = Json,
 > extends JsonErrorResponse<P> {
   override name = 'RateLimitExceededError'
-  override msg = `Too many attempts.`
+  override msg = t('Too many attempts.')
 
   /** Number of seconds to wait before retrying, if known. */
   public readonly retryAfter?: number
@@ -711,8 +718,8 @@ export class UnknownAtprotoAccountError<
   P extends UnknownAtprotoAccountPayload = UnknownAtprotoAccountPayload,
 > extends OAuthErrorResponse<P> {
   override msg = this.issuer
-    ? `The account "${this.payload.identifier}" is hosted elsewhere.`
-    : `An email address is required.`
+    ? t('The account "{0}" is hosted elsewhere.', { 0: this.payload.identifier })
+    : t('An email address is required.')
 
   get issuer() {
     return this.payload.issuer
@@ -742,7 +749,7 @@ export type InvalidInviteCodePayload = InvalidRequestPayload & {
 export class InvalidInviteCodeError<
   P extends InvalidInviteCodePayload = InvalidInviteCodePayload,
 > extends InvalidRequestError<P> {
-  msg = `The invite code is not valid`
+  msg = t('The invite code is not valid')
 
   constructor(status: number, headers: Headers, payload: P) {
     super(status, headers, payload)
@@ -767,7 +774,7 @@ export type RequestExpiredPayload = AccessDeniedPayload & {
 export class RequestExpiredError<
   P extends RequestExpiredPayload = RequestExpiredPayload,
 > extends AccessDeniedError<P> {
-  override msg = `This sign-in session has expired`
+  override msg = t('This sign-in session has expired')
 
   static is(
     status: number,
@@ -787,7 +794,7 @@ export type InvalidCredentialsPayload = InvalidRequestPayload & {
 export class InvalidCredentialsError<
   P extends InvalidCredentialsPayload = InvalidCredentialsPayload,
 > extends InvalidRequestError<P> {
-  override msg = `Wrong identifier or password`
+  override msg = t('Wrong identifier or password')
 
   static is(
     status: number,
@@ -807,7 +814,7 @@ export type UnknownRequestPayload = InvalidRequestPayload & {
 export class UnknownRequestUriError<
   P extends UnknownRequestPayload = UnknownRequestPayload,
 > extends InvalidRequestError<P> {
-  override msg = `This sign-in session has expired`
+  override msg = t('This sign-in session has expired')
 
   static is(
     status: number,
@@ -826,7 +833,7 @@ export type EmailTakenPayload = InvalidRequestPayload & {
 export class EmailTakenError<
   P extends EmailTakenPayload = EmailTakenPayload,
 > extends InvalidRequestError<P> {
-  override msg = `This email is already used`
+  override msg = t('This email is already used')
 
   static is(
     status: number,

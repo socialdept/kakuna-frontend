@@ -9,6 +9,7 @@
 	import AccountShell from '$lib/components/layouts/account-shell.svelte'
 	import type { AccountShellLink } from '$lib/components/layouts/account-shell-links'
 	import { getAccountApp, setAuthenticatedSession } from '$lib/account-app.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import { accountPath } from '$lib/router.svelte'
 
 	// The reference's /account/u/:id frame: the session the URL names and the shell every sub-page renders into.
@@ -36,34 +37,34 @@
 
 	// links[0] is the account home.
 	const links = $derived<AccountShellLink[]>([
-		{ href: accountPath(session.account), Icon: HouseIcon, title: 'Home' },
+		{ href: accountPath(session.account), Icon: HouseIcon, title: t('Home') },
 		{
 			href: accountPath(session.account, 'manage'),
 			Icon: UserIcon,
-			title: 'Account',
-			description: 'Manage your account',
+			title: t('Account'),
+			description: t('Manage your account'),
 		},
 		{
 			href: accountPath(session.account, 'devices'),
 			Icon: MonitorSmartphoneIcon,
-			title: 'Devices',
-			description: 'Manage your active sessions',
+			title: t('Devices'),
+			description: t('Manage your active sessions'),
 		},
 		{
 			href: accountPath(session.account, 'apps'),
 			Icon: GlobeIcon,
-			title: 'Apps',
-			description: 'Manage applications that have access to your account',
+			title: t('Apps'),
+			description: t('Manage applications that have access to your account'),
 		},
 		{
 			href: accountPath(session.account, 'about'),
 			Icon: CircleQuestionMarkIcon,
-			title: 'About',
-			description: 'What is an Atmosphere Account?',
+			title: t('About'),
+			description: t('What is an Atmosphere Account?'),
 		},
 	])
 </script>
 
-<AccountShell title="My Atmosphere Account" base={links[0]} {links}>
+<AccountShell title={t('My Atmosphere Account')} base={links[0]} {links}>
 	{@render children()}
 </AccountShell>

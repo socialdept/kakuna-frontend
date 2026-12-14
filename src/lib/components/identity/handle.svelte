@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+	import { t } from '$lib/i18n.svelte'
 	import { cn } from '$lib/utils'
 
 	// The "@" or "⚠" prefix is a pseudo element, so selecting the handle copies the handle alone.
@@ -23,7 +24,7 @@
 {#if handle}
 	<span
 		class={cn(!invalid && 'whitespace-nowrap', invalid ? "before:content-['⚠']" : "before:content-['@']", className)}
-		aria-label={ariaLabel ?? 'Account username'}
-		title={invalid ? undefined : handle}>{invalid ? 'Invalid Handle' : handle}</span
+		aria-label={ariaLabel ?? t('Account username')}
+		title={invalid ? undefined : handle}>{invalid ? t('Invalid Handle') : handle}</span
 	>
 {/if}

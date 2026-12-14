@@ -9,6 +9,7 @@
 	import RedirectingView from '$lib/components/views/redirecting-view.svelte'
 	import type { AuthorizeData } from '$lib/authorize-data'
 	import { setCustomization } from '$lib/customization'
+	import { t } from '$lib/i18n.svelte'
 	import { Notifications, setNotifications } from '$lib/notifications.svelte'
 	import { SessionState } from '$lib/session.svelte'
 	import { sleep } from '$lib/util'
@@ -25,7 +26,7 @@
 	setCustomization(customization)
 	const notifications = setNotifications(new Notifications())
 	// svelte-ignore state_referenced_locally
-	const auth = new SessionState(sessions, authorizeData.selectedDid, authorizeData.uiLocales?.split(' ')[0] ?? 'en')
+	const auth = new SessionState(sessions, authorizeData.selectedDid)
 	// svelte-ignore state_referenced_locally
 	const loginHint = authorizeData.loginHint || undefined
 
@@ -66,7 +67,10 @@
 	async function reactivate(did: Session['account']['did']) {
 		try {
 			await auth.api.reactivateAccount({ did })
-			notifications.notify({ title: 'Account reactivated', description: 'Your account has been successfully reactivated.' })
+			notifications.notify({
+				title: t('Account reactivated'),
+				description: t('Your account has been successfully reactivated.'),
+			})
 		} catch (err) {
 			notifications.notifyError(err)
 		}
@@ -74,11 +78,11 @@
 </script>
 
 {#if auth.fatal}
-	<AuthShell title="An error occurred">
+	<AuthShell title={t('An error occurred')}>
 		<ErrorNotice error={auth.fatal} />
 	</AuthShell>
 {:else if redirectUrl}
-	<RedirectingView title={rejected ? 'Sign-in canceled' : 'Sign-in complete'} {redirectUrl} redirectMode="replace" />
+	<RedirectingView title={rejected ? t('Sign-in canceled') : t('Sign-in complete')} {redirectUrl} redirectMode="replace" />
 {:else}
 	<Authenticate
 		state={auth}

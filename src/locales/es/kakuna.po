@@ -1,0 +1,330 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=utf-8\n"
+"Language: es\n"
+
+#: src/routes/account/u/about.svelte
+msgid "<0>AT Protocol</0>: Technical documentation for developers"
+msgstr "<0>AT Protocol</0>: documentación técnica para desarrolladores"
+
+#: src/routes/account/u/about.svelte
+msgid "<0>Bluesky Social</0>: General information about the network"
+msgstr "<0>Bluesky Social</0>: información general sobre la red"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add"
+msgstr "Añadir"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add YubiKey"
+msgstr "Añadir YubiKey"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add a YubiKey"
+msgstr "Añadir una YubiKey"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add an authenticator app"
+msgstr "Añadir una app de autenticación"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Add authenticator app"
+msgstr "Añadir app de autenticación"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Added {added}"
+msgstr "Añadida el {added}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Added {added}, last used {lastUsed}"
+msgstr "Añadida el {added}, último uso el {lastUsed}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Authenticator app"
+msgstr "App de autenticación"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Authenticator app added"
+msgstr "App de autenticación añadida"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Authenticator apps"
+msgstr "Apps de autenticación"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Backup codes"
+msgstr "Códigos de respaldo"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Backup codes created"
+msgstr "Códigos de respaldo creados"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Check your inbox for the code."
+msgstr "Revisa tu bandeja de entrada para encontrar el código."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Code from the YubiKey"
+msgstr "Código de la YubiKey"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Code from the app"
+msgstr "Código de la app"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Code sent"
+msgstr "Código enviado"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Confirm the change."
+msgstr "Confirma el cambio."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Create new backup codes"
+msgstr "Crear nuevos códigos de respaldo"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Create new codes"
+msgstr "Crear nuevos códigos"
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Current code"
+msgstr "Código actual"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Done"
+msgstr "Listo"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Each code signs in once, in place of your 2FA code. They are shown only now."
+msgstr "Cada código sirve para iniciar sesión una vez, en lugar de tu código de doble factor. Solo se muestran ahora."
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Email code"
+msgstr "Código por correo electrónico"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Email codes"
+msgstr "Códigos por correo electrónico"
+
+#: src/lib/kakuna-two-factor.ts
+msgid "Enter a code from one of your current sign-in methods."
+msgstr "Ingresa un código de uno de tus métodos de inicio de sesión actuales."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Enter the code the app shows now."
+msgstr "Ingresa el código que muestra la app ahora."
+
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Enter your 2FA code or a backup code."
+msgstr "Ingresa tu código de doble factor o un código de respaldo."
+
+#: src/lib/components/views/sign-in-form.svelte
+msgid "Enter your 2FA code."
+msgstr "Ingresa tu código de doble factor."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Failed to send code"
+msgstr "Error al enviar el código"
+
+#: src/lib/components/locale-selector.svelte
+msgid "Interface language selector"
+msgstr "Selector de idioma de la interfaz"
+
+#: src/lib/components/feedback/error-details.svelte
+#: src/lib/components/feedback/error-notice.svelte
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Name"
+msgstr "Nombre"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Name the YubiKey and give the secret key of its slot when it has one."
+msgstr "Ponle un nombre a la YubiKey e ingresa la clave secreta de su ranura si tiene una."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Name the app and confirm the change."
+msgstr "Ponle un nombre a la app y confirma el cambio."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Needs an email address"
+msgstr "Requiere una dirección de correo electrónico"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "New backup codes replace the current ones, which stop working."
+msgstr "Los nuevos códigos de respaldo reemplazan a los actuales, que dejan de funcionar."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "None added"
+msgstr "Ninguna añadida"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Off"
+msgstr "Desactivado"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "On"
+msgstr "Activado"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "On, not asked while an app or key is added"
+msgstr "Activado, no se solicita mientras haya una app o una llave añadida"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Only for a slot programmed with its own secret key, 32 hexadecimal characters. Without it, the code is checked with Yubico."
+msgstr "Solo para una ranura programada con su propia clave secreta, de 32 caracteres hexadecimales. Sin ella, el código se verifica con Yubico."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "QR code for the authenticator app"
+msgstr "Código QR para la app de autenticación"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Remove"
+msgstr "Eliminar"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Remove {name}"
+msgstr "Eliminar {name}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Scan the QR code with your authenticator app, or enter the secret key in it."
+msgstr "Escanea el código QR con tu app de autenticación o ingresa en ella la clave secreta."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Secret key"
+msgstr "Clave secreta"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Secret key (optional)"
+msgstr "Clave secreta (opcional)"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Select the code field and touch your YubiKey. It types a code into the field."
+msgstr "Selecciona el campo del código y toca tu YubiKey. Escribirá un código en el campo."
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Send a code"
+msgstr "Enviar un código"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Sign-in method removed"
+msgstr "Método de inicio de sesión eliminado"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Signing in no longer accepts its codes. Removing your last app or key also removes the backup codes."
+msgstr "El inicio de sesión ya no acepta sus códigos. Al eliminar tu última app o llave, también se eliminan los códigos de respaldo."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Signing in now needs a code from it in place of an emailed code."
+msgstr "Ahora, para iniciar sesión se requiere un código suyo en lugar de un código por correo electrónico."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Step {page} of {pages}"
+msgstr "Paso {page} de {pages}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Store these codes somewhere safe. They cannot be shown again."
+msgstr "Guarda estos códigos en un lugar seguro. No se pueden volver a mostrar."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The code does not match. Check it and try again."
+msgstr "El código no coincide. Revísalo e inténtalo de nuevo."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The code has expired. Request a new one."
+msgstr "El código ha expirado. Solicita uno nuevo."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The code is incorrect."
+msgstr "El código es incorrecto."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "The password is incorrect."
+msgstr "La contraseña es incorrecta."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "The previous backup codes no longer work."
+msgstr "Los códigos de respaldo anteriores ya no funcionan."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "The slot's secret key, 32 hexadecimal characters. This server checks YubiKey codes with the slot's key."
+msgstr "La clave secreta de la ranura, de 32 caracteres hexadecimales. Este servidor verifica los códigos de la YubiKey con la clave de la ranura."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "This YubiKey is already added to your account."
+msgstr "Esta YubiKey ya está añadida a tu cuenta."
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "This account signs in with emailed codes. A code sent to its email address confirms the change."
+msgstr "Esta cuenta inicia sesión con códigos por correo electrónico. Un código enviado a su dirección de correo electrónico confirma el cambio."
+
+#: src/pages/placeholder.svelte
+msgid "This page is not built yet."
+msgstr "Esta página aún no está disponible."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "This server does not check factory YubiKeys. Enter the slot's secret key."
+msgstr "Este servidor no verifica YubiKeys con la configuración de fábrica. Ingresa la clave secreta de la ranura."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "This sign-in method no longer exists."
+msgstr "Este método de inicio de sesión ya no existe."
+
+#: src/lib/kakuna-two-factor.ts
+msgid "Too many incorrect codes. Codes are refused for 15 minutes."
+msgstr "Demasiados códigos incorrectos. Los códigos se rechazarán durante 15 minutos."
+
+#: src/routes/account/u/manage.svelte
+msgid "Turn off"
+msgstr "Desactivar"
+
+#: src/routes/account/u/manage.svelte
+msgid "Turn on"
+msgstr "Activar"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Verify email to turn on"
+msgstr "Verifica tu correo electrónico para activarlo"
+
+#: src/lib/components/manage/two-factor-confirm-fields.svelte
+msgid "Your 2FA code, or a backup code."
+msgstr "Tu código de doble factor o un código de respaldo."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "Your backup codes"
+msgstr "Tus códigos de respaldo"
+
+#: src/lib/components/dialogs/reactivate-account-dialog.svelte
+msgid "Your profile, posts, feeds, and lists will become visible again across the Atmosphere network. That includes the Bluesky app and any other Atmosphere app you use with this account."
+msgstr "Tu perfil, publicaciones, feeds y listas volverán a ser visibles en toda la red Atmosphere. Esto incluye la app Bluesky y cualquier otra app de Atmosphere que uses con esta cuenta."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "YubiKey added"
+msgstr "YubiKey añadida"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "YubiKeys"
+msgstr "YubiKeys"
+
+#: src/lib/kakuna-two-factor.ts
+msgid "Yubico could not check the YubiKey. Try again later, or use another code."
+msgstr "Yubico no pudo verificar la YubiKey. Inténtalo de nuevo más tarde o usa otro código."
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, =0 {None left} one {# code left} other {# codes left}}"
+msgstr "{count, plural, =0 {No queda ninguno} one {Queda # código} other {Quedan # códigos}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, one {# added} other {# added}}"
+msgstr "{count, plural, one {# añadida} other {# añadidas}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, one {Authenticator app} other {# authenticator apps}}"
+msgstr "{count, plural, one {App de autenticación} other {# apps de autenticación}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{count, plural, one {YubiKey} other {# YubiKeys}}"
+msgstr "{count, plural, one {YubiKey} other {# YubiKeys}}"
+
+#: src/lib/components/manage/two-factor-section.svelte
+msgid "{name} no longer signs in to this account."
+msgstr "{name} ya no sirve para iniciar sesión en esta cuenta."

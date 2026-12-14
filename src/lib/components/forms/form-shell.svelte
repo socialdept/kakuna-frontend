@@ -18,6 +18,7 @@
 	import type { HTMLFormAttributes } from 'svelte/elements'
 	import { AsyncAction } from '$lib/async-action.svelte'
 	import ErrorNotice from '$lib/components/feedback/error-notice.svelte'
+	import { t } from '$lib/i18n.svelte'
 	import { cn } from '$lib/utils'
 	import ActionButton from './action-button.svelte'
 
@@ -28,14 +29,14 @@
 		ref = $bindable(null),
 		handler,
 		onValues,
-		submitLabel = 'Submit',
+		submitLabel: submitLabelProp,
 		submitIcon,
 		submitVariant = 'default',
 		submittable = true,
 		onCancel,
-		cancelLabel = 'Cancel',
+		cancelLabel: cancelLabelProp,
 		onBack,
-		backLabel = 'Back',
+		backLabel: backLabelProp,
 		actions,
 		extra,
 		loading = false,
@@ -72,6 +73,11 @@
 		(signal, values) => handler(values, signal),
 		(v) => onLoadingChange?.(v),
 	)
+
+	// The default labels are read here so they follow the locale. Null or an empty label hides the button.
+	const submitLabel = $derived(submitLabelProp === undefined ? t('Submit') : submitLabelProp)
+	const cancelLabel = $derived(cancelLabelProp ?? t('Cancel'))
+	const backLabel = $derived(backLabelProp ?? t('Back'))
 
 	const busy = $derived(action.loading || loading)
 	const off = $derived(Boolean(disabled || busy))

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte'
+	import { t } from '$lib/i18n.svelte'
 	import Notice from '$lib/components/feedback/notice.svelte'
 	import FormShell from '$lib/components/forms/form-shell.svelte'
 	import DialogShell from './dialog-shell.svelte'
@@ -17,13 +18,13 @@
 <DialogShell
 	bind:open
 	{trigger}
-	title="Reactivate account"
-	description="Your profile, posts, feeds, and lists will become visible again across the Atmosphere network. That includes the Bluesky app and any other Atmosphere app you use with this account."
+	title={t('Reactivate account')}
+	description={t('Your profile, posts, feeds, and lists will become visible again across the Atmosphere network. That includes the Bluesky app and any other Atmosphere app you use with this account.')}
 	dismissable={!submitting}
 >
 	<FormShell
 		submitVariant="default"
-		submitLabel="Reactivate"
+		submitLabel={t('Reactivate')}
 		onCancel={() => (open = false)}
 		onLoadingChange={(v) => (submitting = v)}
 		handler={async () => {
@@ -31,6 +32,6 @@
 			open = false
 		}}
 	>
-		<Notice role="note" class="text-sm">You can deactivate your account again at any time from this page.</Notice>
+		<Notice role="note" class="text-sm">{t('You can deactivate your account again at any time from this page.')}</Notice>
 	</FormShell>
 </DialogShell>

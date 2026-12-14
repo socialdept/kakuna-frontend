@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte'
+	import { t } from '$lib/i18n.svelte'
+	import Trans from '$lib/components/i18n/trans.svelte'
 	import FormShell, { actionRow } from '$lib/components/forms/form-shell.svelte'
 	import RequestCodeButton from '$lib/components/forms/request-code-button.svelte'
 	import TokenField from '$lib/components/forms/fields/token-field.svelte'
@@ -29,11 +31,17 @@
 	})
 </script>
 
+{#snippet strong(children: Snippet)}<strong class="break-words">{@render children()}</strong>{/snippet}
+
 {#snippet description()}
-	To verify your email, you'll need to enter a security code sent to <strong class="break-words">{email}</strong>.
+	<Trans
+		message="To verify your email, you'll need to enter a security code sent to <0>{email}</0>."
+		values={{ email }}
+		components={{ 0: strong }}
+	/>
 {/snippet}
 
-<DialogShell bind:open {trigger} title="Verify your email" {description} dismissable={!requesting && !submitting}>
+<DialogShell bind:open {trigger} title={t('Verify your email')} {description} dismissable={!requesting && !submitting}>
 	{#if !confirming}
 		<div class={actionRow}>
 			<RequestCodeButton
@@ -50,7 +58,7 @@
 				size="default"
 				class="w-full sm:w-auto"
 			/>
-			<Button variant="ghost" onclick={() => (confirming = true)} class="w-full sm:w-auto">Already have a code?</Button>
+			<Button variant="ghost" onclick={() => (confirming = true)} class="w-full sm:w-auto">{t('Already have a code?')}</Button>
 		</div>
 	{:else}
 		<FormShell
@@ -60,7 +68,7 @@
 				open = false
 			}}
 		>
-			<TokenField name="token" label="Verification code" enterkeyhint="done" required autofocus onResend={onRequest} />
+			<TokenField name="token" label={t('Verification code')} enterkeyhint="done" required autofocus onResend={onRequest} />
 		</FormShell>
 	{/if}
 </DialogShell>

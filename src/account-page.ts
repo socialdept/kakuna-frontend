@@ -2,6 +2,7 @@ import './app.css'
 
 import { mount } from 'svelte'
 import { hydration } from '$lib/hydration'
+import { initLocale } from '$lib/i18n.svelte'
 import Account from './pages/account.svelte'
 
 // The reference's popup and webview embedding (marked experimental there): with login_hint the page is held to that
@@ -27,6 +28,9 @@ const leave = forcedIdentifier
 				}
 			: undefined
 	: undefined
+
+// The pages wait for the user's language to load, as the reference's LocaleProvider does, so English never flashes.
+await initLocale()
 
 mount(Account, {
 	target: document.getElementById('root')!,

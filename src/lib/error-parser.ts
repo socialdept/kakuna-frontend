@@ -1,4 +1,4 @@
-// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/error-parser.ts), with English strings in place of Lingui messages.
+// Ported from @atproto/oauth-provider-ui 0.11.3 (src/lib/error-parser.ts), with translated strings in place of Lingui message descriptors.
 import { toJsonSafe } from './util'
 
 export type ParsedError = {

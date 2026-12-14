@@ -12,6 +12,7 @@
 
 <script lang="ts">
 	import { Badge } from '$lib/components/ui/badge'
+	import { t } from '$lib/i18n.svelte'
 	import type { SpaceAccessRow } from '$lib/space-access'
 	import SpaceLabel from './space-label.svelte'
 
@@ -28,13 +29,13 @@
 	<span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
 		<span class="text-foreground"><SpaceLabel {row} {hideAuthority} /></span>
 		<span class="inline-flex flex-wrap gap-1">
-			{#if row.read}<Badge variant={props.variant} class={props.class}>Read</Badge
-				>{:else if row.readSelf}<Badge variant={props.variant} class={props.class}>Read own data</Badge>{/if}
-			{#if row.writes.size > 0}<Badge variant={props.variant} class={props.class}>Write</Badge>{/if}
-			{#if row.manage.size > 0}<Badge variant={props.variant} class={props.class}>Manage</Badge>{/if}
-			{#if !row.read && !row.readSelf && !row.writes.size && !row.manage.size}<Badge variant="outline">No access</Badge
+			{#if row.read}<Badge variant={props.variant} class={props.class}>{t('Read', undefined, 'SpaceAccess')}</Badge
+				>{:else if row.readSelf}<Badge variant={props.variant} class={props.class}>{t('Read own data', undefined, 'SpaceAccess')}</Badge>{/if}
+			{#if row.writes.size > 0}<Badge variant={props.variant} class={props.class}>{t('Write', undefined, 'SpaceAccess')}</Badge>{/if}
+			{#if row.manage.size > 0}<Badge variant={props.variant} class={props.class}>{t('Manage', undefined, 'SpaceAccess')}</Badge>{/if}
+			{#if !row.read && !row.readSelf && !row.writes.size && !row.manage.size}<Badge variant="outline">{t('No access', undefined, 'SpaceAccess')}</Badge
 				>{/if}
 		</span>
 	</span>
 {/each}
-{#if more > 0}<span class="mt-1 block">+{more} more</span>{/if}
+{#if more > 0}<span class="mt-1 block">{t('+{more} more', { more })}</span>{/if}
