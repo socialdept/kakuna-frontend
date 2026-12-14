@@ -21,7 +21,7 @@
 	<TextField
 		name="currentCode"
 		label="Current code"
-		description="A code from one of your authenticator apps or YubiKeys, or a backup code."
+		description="Your 2FA code, or a backup code."
 		type="text"
 		autocomplete="one-time-code"
 		autocapitalize="off"

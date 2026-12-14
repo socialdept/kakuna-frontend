@@ -283,10 +283,10 @@
 						? 'Confirm the change.'
 						: 'Select the code field and touch your YubiKey. It types a code into the field.'
 				: shown?.name === 'remove'
-					? 'Signing in no longer accepts its codes. Removing the last authenticator app or YubiKey also removes the backup codes.'
+					? 'Signing in no longer accepts its codes. Removing your last app or key also removes the backup codes.'
 					: shown?.name === 'backup-new'
 						? 'New backup codes replace the current ones, which stop working.'
-						: 'Each code signs in once, in place of a code from an authenticator app or YubiKey. They are shown only now.'}
+						: 'Each code signs in once, in place of your 2FA code. They are shown only now.'}
 	>
 		{#if shown?.name === 'totp' || shown?.name === 'yubikey'}
 			{@const totp = shown.name === 'totp'}

@@ -4,18 +4,9 @@
 
 	export type SignInData = WithOptionalLocale<SignInInput>
 
-	const factorPhrases: Record<Exclude<KakunaSignInFactor, 'emailOtp'>, string> = {
-		totp: 'the code from your authenticator app',
-		yubikey: 'a code from your YubiKey',
-		backupCode: 'one of your backup codes',
-	}
-
 	/** What to enter, for an account that signs in with an authenticator, a YubiKey or backup codes. */
 	export function strongFactorHelp(factors: KakunaSignInFactor[]): string {
-		const phrases = factors.filter((f) => f !== 'emailOtp').map((f) => factorPhrases[f as keyof typeof factorPhrases])
-		if (phrases.length === 0) return 'Enter your two-factor code.'
-		if (phrases.length === 1) return `Enter ${phrases[0]}.`
-		return `Enter ${phrases.slice(0, -1).join(', ')} or ${phrases.at(-1)}.`
+		return factors.includes('backupCode') ? 'Enter your 2FA code or a backup code.' : 'Enter your 2FA code.'
 	}
 </script>
 
