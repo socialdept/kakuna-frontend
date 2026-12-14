@@ -181,6 +181,11 @@ export class PageSession {
 		}
 	}
 
+	/** Deactivates the account. */
+	async deactivate() {
+		await this.call('deactivate-account', { did: this.account.did })
+	}
+
 	/** Adds a YubiKey programmed with a secret key and returns it. */
 	async addYubiKey(currentCode?: string) {
 		const key = new SoftYubiKey()

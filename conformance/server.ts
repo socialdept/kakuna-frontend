@@ -102,7 +102,7 @@ class DPoP {
  * Starts an authorization as a loopback client (http://localhost), which needs no metadata document, and returns the
  * authorize page's URL and how to redeem the code the app gets back.
  */
-export async function startAuthorization(options: { loginHint?: string } = {}) {
+export async function startAuthorization(options: { loginHint?: string; uiLocales?: string } = {}) {
 	const dpop = new DPoP()
 	const clientId = `http://localhost?redirect_uri=${encodeURIComponent(CALLBACK)}&scope=${encodeURIComponent(SCOPE)}`
 	const verifier = b64(crypto.getRandomValues(new Uint8Array(32)))
@@ -117,6 +117,7 @@ export async function startAuthorization(options: { loginHint?: string } = {}) {
 		code_challenge: challenge,
 		code_challenge_method: 'S256',
 		...(options.loginHint ? { login_hint: options.loginHint } : {}),
+		...(options.uiLocales ? { ui_locales: options.uiLocales } : {}),
 	})
 	if (par.status !== 201) throw new Error(`PAR: ${par.status} ${JSON.stringify(par.body)}`)
 	const url = `${baseURL}/oauth/authorize?client_id=${encodeURIComponent(clientId)}&request_uri=${encodeURIComponent(par.body.request_uri)}`

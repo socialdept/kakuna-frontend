@@ -26,11 +26,29 @@ async function openTwoFactor(page: Page, account: Account) {
 }
 
 /** Fills the password, and a code when one is asked, then moves on, in the steps of a 2FA dialog. */
-async function confirmChange(page: Page, account: Account, code?: string) {
+async function confirmChange(page: Page, account: Account, code?: string, emailCode?: () => Promise<string>) {
 	const dialog = page.getByRole('dialog')
 	await dialog.getByLabel('Password', { exact: true }).fill(account.password)
 	const current = dialog.getByLabel('Current code')
 	if (code && (await current.isVisible().catch(() => false))) await current.fill(code)
+	const emailed = dialog.getByLabel('Email code')
+	if (emailCode && (await emailed.isVisible().catch(() => false))) {
+		await dialog.getByRole('button', { name: 'Send a code' }).click()
+		await emailed.fill(await emailCode())
+	}
+}
+
+async function signUp(page: Page, { handle, email, password }: { handle: string; email: string; password: string }) {
+	const [name] = handle.split('.')
+	await page.getByRole('textbox', { name: /username/i }).fill(name)
+	await page.getByRole('button', { name: 'Next' }).click()
+	// A taken or invalid username keeps the first step open with an alert.
+	const emailField = page.locator('input[type=email]')
+	await emailField.or(page.getByRole('alert')).first().waitFor()
+	if (!(await emailField.isVisible())) return
+	await emailField.fill(email)
+	await page.locator('input[type=password]').first().fill(password)
+	await page.getByRole('button', { name: 'Sign up' }).click()
 }
 
 export default defineDriver({
@@ -49,6 +67,16 @@ export default defineDriver({
 
 	authorizeSignIn: (page, account) => signIn(page, account.handle, account.password),
 
+	async chooseAccount(page, account) {
+		await page.getByRole('button', { name: new RegExp(`Sign in as .*${account.handle.replace(/\./g, '\\.')}`) }).click()
+	},
+
+	async authorizeSignUp(page, details) {
+		const start = page.getByRole('button', { name: /create a new account|^sign up$/i }).first()
+		await start.click()
+		await signUp(page, details)
+	},
+
 	approve: (page) => page.getByRole('button', { name: 'Authorize' }).click(),
 
 	reject: (page) => page.getByRole('button', { name: 'Deny access' }).click(),
@@ -60,14 +88,7 @@ export default defineDriver({
 		await page.getByRole('button', { name: 'Confirm' }).click()
 	},
 
-	async signUp(page, { handle, email, password }) {
-		const [name] = handle.split('.')
-		await page.getByRole('textbox', { name: /username/i }).fill(name)
-		await page.getByRole('button', { name: 'Next' }).click()
-		await page.locator('input[type=email]').fill(email)
-		await page.locator('input[type=password]').first().fill(password)
-		await page.getByRole('button', { name: 'Sign up' }).click()
-	},
+	signUp: (page, details) => signUp(page, details),
 
 	async resetPassword(page, account, newPassword, code) {
 		await page.getByRole('textbox', { name: 'Username or Email' }).fill(account.email)
@@ -114,14 +135,14 @@ export default defineDriver({
 		if (await dialog.isVisible().catch(() => false)) await dialog.getByRole('button', { name: /turn on|enable|submit/i }).last().click()
 	},
 
-	async addAuthenticatorApp(page, account, totp) {
+	async addAuthenticatorApp(page, account, totp, emailCode) {
 		const lines = await openTwoFactor(page, account)
 		await lines.filter({ hasText: 'Authenticator apps' }).getByRole('button', { name: 'Add' }).click()
 		const dialog = page.getByRole('dialog')
 		const secret = (await dialog.locator('code').textContent())!.replace(/\s+/g, '')
 		await dialog.getByRole('button', { name: 'Next' }).click()
 		await dialog.getByLabel('Name').fill('conformance')
-		await confirmChange(page, account)
+		await confirmChange(page, account, undefined, emailCode)
 		await dialog.getByRole('button', { name: 'Next' }).click()
 		await dialog.getByLabel('Code from the app').fill(totp(secret))
 		await dialog.getByRole('button', { name: 'Add authenticator app' }).click()
@@ -147,6 +168,48 @@ export default defineDriver({
 		await lines.filter({ hasText: 'Authenticator apps' }).getByRole('button', { name: 'Remove' }).click()
 		await confirmChange(page, account, code)
 		await page.getByRole('dialog').getByRole('button', { name: 'Remove' }).click()
+	},
+
+	async removeYubiKey(page, account, code) {
+		const lines = await openTwoFactor(page, account)
+		await lines.filter({ hasText: 'YubiKeys' }).getByRole('button', { name: 'Remove' }).click()
+		await confirmChange(page, account, code)
+		await page.getByRole('dialog').getByRole('button', { name: 'Remove' }).click()
+	},
+
+	async createBackupCodes(page, account, code) {
+		const lines = await openTwoFactor(page, account)
+		await lines.filter({ hasText: 'Backup codes' }).getByRole('button', { name: 'Create new codes' }).click()
+		await confirmChange(page, account, code)
+		const dialog = page.getByRole('dialog')
+		await dialog.getByRole('button', { name: 'Create new codes' }).click()
+		await dialog.getByRole('button', { name: 'Done' }).click()
+	},
+
+	async disableEmailCodes(page, account, code) {
+		const lines = await openTwoFactor(page, account)
+		await lines.filter({ hasText: 'Email codes' }).getByRole('button').first().click()
+		const dialog = page.getByRole('dialog')
+		await dialog.getByRole('button', { name: 'Send email to verify' }).click()
+		await dialog.getByLabel('Verification code').fill(await code())
+		await dialog.getByRole('button', { name: 'Disable 2FA' }).click()
+	},
+
+	async changePassword(page, account, newPassword, code) {
+		await openManage(page, account)
+		await page.getByRole('button', { name: /^password/i }).first().click()
+		const dialog = page.getByRole('dialog')
+		await dialog.getByRole('button', { name: 'Send verification code' }).click()
+		await dialog.getByLabel('Reset code').fill(await code())
+		const field = dialog.getByLabel('New password')
+		await field.fill(newPassword)
+		await field.press('Enter')
+	},
+
+	async reactivateAccount(page, account) {
+		await openManage(page, account)
+		await page.getByRole('button', { name: 'Reactivate account' }).click()
+		await page.getByRole('dialog').getByRole('button', { name: 'Reactivate' }).click()
 	},
 
 	async signOutOtherDevice(page, account) {

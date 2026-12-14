@@ -1,7 +1,7 @@
 import { devices } from '@playwright/test'
 import { checkBuild } from './build'
 import { apiAnswer, expect, expectOk, needs, test } from './fixtures'
-import { CALLBACK, baseURL, frontendDist, startAuthorization } from './server'
+import { CALLBACK, baseURL, deleteAccount, freeHandle, frontendDist, startAuthorization } from './server'
 
 const back = (url: URL) => url.href.startsWith(CALLBACK)
 
@@ -114,5 +114,65 @@ test.describe('the authorization page', () => {
 		await driver.authorizeSignIn(page, { ...account, password: 'not-the-password' })
 		expect((await answer).status()).toBeGreaterThanOrEqual(400)
 		await driver.expectError(page)
+	})
+
+	test('continues as an account already signed in on the device', async ({ page, driver, account }) => {
+		needs(driver, 'chooseAccount', 'accountSignIn')
+		await page.goto('/account/sign-in')
+		const signedIn = apiAnswer(page, 'sign-in')
+		await driver.accountSignIn(page, account)
+		await expectOk(await signedIn)
+		const auth = await startAuthorization()
+		await page.goto(auth.url)
+		await driver.chooseAccount!(page, account)
+		await driver.approve(page)
+		await page.waitForURL(back)
+		const token = await auth.redeem(new URL(page.url()).searchParams.get('code') ?? '')
+		expect(token.body.sub).toBe(account.did)
+	})
+
+	test('goes straight back to an app allowed before', async ({ page, driver, account }) => {
+		const first = await startAuthorization({ loginHint: account.handle })
+		await page.goto(first.url)
+		await driver.authorizeSignIn(page, account)
+		await driver.approve(page)
+		await page.waitForURL(back)
+		await first.redeem(new URL(page.url()).searchParams.get('code') ?? '')
+
+		// The same app asks again for the same account and access. The account is signed in and has allowed it, so
+		// kakuna sends it straight back, and the page must not be in the way.
+		const again = await startAuthorization({ loginHint: account.handle })
+		await page.goto(again.url)
+		await page.waitForURL(back)
+		const token = await again.redeem(new URL(page.url()).searchParams.get('code') ?? '')
+		expect(token.body.sub).toBe(account.did)
+	})
+
+	test('creates an account and allows the app', async ({ page, driver }) => {
+		needs(driver, 'authorizeSignUp')
+		const handle = await freeHandle()
+		const id = handle.split('.')[0]
+		const details = { handle, email: `${id}@example.com`, password: `pw-${id}` }
+		const auth = await startAuthorization()
+		await page.goto(auth.url)
+		const answer = apiAnswer(page, 'sign-up')
+		await driver.authorizeSignUp!(page, details)
+		const response = await answer
+		await expectOk(response)
+		const did = (await response.json()).account.did as string
+		try {
+			await driver.approve(page)
+			await page.waitForURL(back)
+			const token = await auth.redeem(new URL(page.url()).searchParams.get('code') ?? '')
+			expect(token.body.sub).toBe(did)
+		} finally {
+			await deleteAccount({ ...details, did })
+		}
+	})
+
+	test("shows the app's language", async ({ page, account }) => {
+		const auth = await startAuthorization({ loginHint: account.handle, uiLocales: 'fr' })
+		await page.goto(auth.url)
+		await expect(page.locator('html')).toHaveAttribute('lang', /^fr/)
 	})
 })

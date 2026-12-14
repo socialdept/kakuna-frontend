@@ -21,6 +21,10 @@ export interface Driver {
 
 	/** On /oauth/authorize with no one signed in on the device: sign in. The login hint names the account. */
 	authorizeSignIn(page: Page, account: Account): Promise<void>
+	/** On /oauth/authorize with the account already signed in on the device: continue as that account. */
+	chooseAccount?(page: Page, account: Account): Promise<void>
+	/** On /oauth/authorize with no one signed in: create an account with these details instead of signing in. */
+	authorizeSignUp?(page: Page, details: { handle: string; email: string; password: string }): Promise<void>
 	/** On the consent view: allow the app. */
 	approve(page: Page): Promise<void>
 	/** On the consent view: refuse the app. */
@@ -47,8 +51,16 @@ export interface Driver {
 	updateHandle?(page: Page, account: Account, handle: string): Promise<void>
 	/** Turn on emailed sign-in codes. The email address is confirmed. */
 	enableEmailCodes?(page: Page, account: Account): Promise<void>
-	/** Add an authenticator app. totp(secret) gives the app's current code for the secret the page shows. */
-	addAuthenticatorApp?(page: Page, account: Account, totp: (secret: string) => string): Promise<void>
+	/**
+	 * Add an authenticator app. totp(secret) gives the app's current code for the secret the page shows. When the
+	 * account signs in with emailed codes, the change needs one: ask the page to email it, then emailCode() waits for it.
+	 */
+	addAuthenticatorApp?(
+		page: Page,
+		account: Account,
+		totp: (secret: string) => string,
+		emailCode?: () => Promise<string>,
+	): Promise<void>
 	/**
 	 * Add a YubiKey programmed with a secret key: aesKey is its 32 hexadecimal characters, and code() is the next code
 	 * the key types.
@@ -56,12 +68,22 @@ export interface Driver {
 	addYubiKey?(page: Page, account: Account, key: { aesKey: string; code: () => string }): Promise<void>
 	/** Remove the account's one authenticator app, with this current code from it. */
 	removeAuthenticatorApp?(page: Page, account: Account, code: string): Promise<void>
+	/** Remove the account's one YubiKey, with this current code from another method. */
+	removeYubiKey?(page: Page, account: Account, code: string): Promise<void>
+	/** Replace the backup codes, with this current code from the authenticator app. */
+	createBackupCodes?(page: Page, account: Account, code: string): Promise<void>
+	/** Turn off emailed sign-in codes. code() waits for the email that confirms it. */
+	disableEmailCodes?(page: Page, account: Account, code: () => Promise<string>): Promise<void>
+	/** Change the password to newPassword. code() waits for the emailed security code. */
+	changePassword?(page: Page, account: Account, newPassword: string, code: () => Promise<string>): Promise<void>
 	/** Sign the account out on its other device, from the list of devices. */
 	signOutOtherDevice?(page: Page, account: Account): Promise<void>
 	/** Disconnect the one app the account has allowed. */
 	revokeApp?(page: Page, account: Account): Promise<void>
 	/** Deactivate the account. */
 	deactivateAccount?(page: Page, account: Account): Promise<void>
+	/** Reactivate the account, starting on the page shown after signing in to it while it is deactivated. */
+	reactivateAccount?(page: Page, account: Account): Promise<void>
 	/** Delete the account. code() waits for the confirmation email. */
 	deleteAccount?(page: Page, account: Account, code: () => Promise<string>): Promise<void>
 

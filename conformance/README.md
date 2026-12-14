@@ -59,13 +59,16 @@ what the frontend does not cover yet.
 - **Every page draws**: the account, authorization, error and cookie error pages, with no errors.
 - **The account page**: signing in, a wrong password shown to the person, signing out.
 - **The authorization page**: signing in and allowing the app (the code is redeemed at the token endpoint), refusing
-  the app, a wrong password.
+  the app, a wrong password, continuing as an account already signed in on the device, going straight back to an app
+  allowed before, creating an account and allowing the app, and the app's `ui_locales` setting the page's language.
 - **Second factors**: signing in with an emailed code, an authenticator app, a YubiKey and a backup code, and a wrong
   code shown to the person.
-- **Accounts**: creating an account and resetting a password.
+- **Accounts**: creating an account, resetting a password and changing it.
+- **Errors**: a wrong reset code, a handle that is taken, a wrong password when changing a setting.
 - **Settings**: confirming and changing the email address, changing the handle, turning on emailed codes, adding an
-  authenticator app or a YubiKey, removing an authenticator app, signing out another device, disconnecting an app,
-  deactivating and deleting the account.
+  authenticator app (also to an account that signs in with emailed codes) or a YubiKey, removing either, replacing
+  the backup codes, turning off emailed codes, signing out another device, disconnecting an app, deactivating,
+  reactivating and deleting the account.
 
 Where a flow needs the account in a certain state first, such as a confirmed email or an app already added, the suite
 sets it up through the API without the frontend. YubiKeys are simulated as a slot programmed with a secret key, which
