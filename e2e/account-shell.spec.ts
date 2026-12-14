@@ -11,7 +11,10 @@ test('shows the account shell, home and about', async ({ watched: page, context,
 	await shot('account-about')
 
 	if (info.project.name.endsWith('phone')) {
-		await page.getByRole('button', { name: /toggle sidebar|open menu|menu/i }).first().click()
+		// On phones a subpage's header leads back to the account home, and only the home page opens the sidebar.
+		await page.getByRole('link', { name: 'Back' }).click()
+		await expect(page.getByText(/is hosted by/)).toBeVisible()
+		await page.getByRole('button', { name: 'Navigation' }).click()
 		await expect(page.getByRole('dialog')).toBeVisible()
 		await shot('account-sidebar-sheet')
 		await page.getByRole('dialog').getByRole('link', { name: 'Devices' }).click()
