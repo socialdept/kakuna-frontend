@@ -8,7 +8,10 @@
 		"check": "svelte-check --tsconfig ./tsconfig.app.json",
 		"e2e": "playwright test",
 		"i18n:check": "bun i18n-check.ts",
-		"i18n:extract": "bun i18n-check.ts --write"
+		"i18n:extract": "bun i18n-check.ts --write",
+		"conformance": "playwright test -c conformance/playwright.config.ts",
+		"conformance:build": "bun conformance/build.ts dist",
+		"conformance:types": "tsc -p conformance/tsconfig.json"
 	},
 	"devDependencies": {
 		"@atproto/oauth-provider-api": "0.12.2",

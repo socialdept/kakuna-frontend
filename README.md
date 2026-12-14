@@ -58,6 +58,9 @@ bun run e2e
 bun run i18n:check   # fails on any message without a translation
 ```
 
+`conformance/` is the suite any frontend can run to check it covers every flow kakuna's pages have, with a driver for
+its own fields and buttons. See [conformance/README.md](conformance/README.md).
+
 ## License
 
 MIT. The pages are ported from `@atproto/oauth-provider-ui`, whose license is in
