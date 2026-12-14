@@ -22,6 +22,7 @@ KAKUNA_CONFORMANCE_DIST=dist bun run conformance           # every flow, through
 | `KAKUNA_E2E_URL` | The kakuna to run against. Defaults to `https://kakuna.atmos.internal`. It must serve a built frontend (`KAKUNA_FRONTEND` other than `cocoon`), so the pages have a shell to swap into. |
 | `KAKUNA_CONFORMANCE_DIST` | The build to check. Without it the suite checks the frontend the server serves. |
 | `KAKUNA_CONFORMANCE_DRIVER` | The driver, a path relative to this folder. Defaults to `./drivers/starter-kit.ts`. |
+| `KAKUNA_CONFORMANCE_MAIL` | Where emailed codes are read. See [Emailed codes](#emailed-codes). |
 | `KAKUNA_CONFORMANCE_ADMIN_PASSWORD` | The server's admin password. With it, each test deletes the account it created. |
 | `KAKUNA_CONFORMANCE_INVITE` | An invite code with enough uses, when the server requires invites. Each test signs up a fresh account. |
 
@@ -54,11 +55,25 @@ what the frontend does not cover yet.
 
 ## Flows
 
-- The build: the manifest, the four page entries, and chunk paths kakuna can serve.
-- Every page draws: the account, authorization, error and cookie error pages, with no errors.
-- The account page: signing in, a wrong password shown to the person, signing out.
-- The authorization page: signing in and allowing the app (the code is redeemed at the token endpoint), refusing the
-  app, a wrong password.
+- **The build**: the manifest, the four page entries, and chunk paths kakuna can serve.
+- **Every page draws**: the account, authorization, error and cookie error pages, with no errors.
+- **The account page**: signing in, a wrong password shown to the person, signing out.
+- **The authorization page**: signing in and allowing the app (the code is redeemed at the token endpoint), refusing
+  the app, a wrong password.
+- **Second factors**: signing in with an emailed code, an authenticator app, a YubiKey and a backup code, and a wrong
+  code shown to the person.
+- **Accounts**: creating an account and resetting a password.
+- **Settings**: confirming and changing the email address, changing the handle, turning on emailed codes, adding an
+  authenticator app or a YubiKey, removing an authenticator app, signing out another device, disconnecting an app,
+  deactivating and deleting the account.
 
-Still to come: second factors (emailed codes, authenticator apps, YubiKeys, backup codes), sign-up, password reset,
-and the account pages (email, handle, devices, apps, deactivation and deletion).
+Where a flow needs the account in a certain state first, such as a confirmed email or an app already added, the suite
+sets it up through the API without the frontend. YubiKeys are simulated as a slot programmed with a secret key, which
+kakuna checks itself.
+
+## Emailed codes
+
+Flows that need a code from an email read it from `KAKUNA_CONFORMANCE_MAIL`, an endpoint that answers
+`GET ?to=<address>&since=<milliseconds>` with `{"codes": [{"code": "...", "date": <milliseconds>}]}`, newest first. It
+defaults to the atmos sandbox's mail service, `https://atmos.internal/mail/codes`. Any mail catcher can be put behind
+an endpoint in that shape.

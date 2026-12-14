@@ -52,7 +52,21 @@ export async function deleteAccount(account: Account) {
 		headers: { 'content-type': 'application/json', authorization: `Basic ${btoa(`admin:${password}`)}` },
 		body: JSON.stringify({ did: account.did }),
 	})
-	if (!r.ok) throw new Error(`deleting ${account.handle}: ${r.status} ${await r.text()}`)
+	// An account the test deleted itself is already gone.
+	if (!r.ok && !/not found|could not find/i.test(await r.clone().text())) {
+		throw new Error(`deleting ${account.handle}: ${r.status} ${await r.text()}`)
+	}
+}
+
+/** The account's current handle, as the server reports it. */
+export async function currentHandle(did: string): Promise<string> {
+	return (await xrpc<{ handle: string }>(`com.atproto.repo.describeRepo?repo=${encodeURIComponent(did)}`)).handle
+}
+
+/** A handle on the server's first domain, free to take. */
+export async function freeHandle(): Promise<string> {
+	const server = await xrpc<{ availableUserDomains: string[] }>('com.atproto.server.describeServer')
+	return `cf${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}${server.availableUserDomains[0]}`
 }
 
 /** A DPoP key and the proofs signed with it, as an OAuth client keeps them. */

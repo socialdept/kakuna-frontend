@@ -88,6 +88,8 @@ export class PageSession {
 		return session
 	}
 
+	private referer = ''
+
 	private async headers() {
 		const csrf = (await this.context.cookies(baseURL)).find((c) => c.name === 'csrf-token')?.value ?? ''
 		return {
@@ -96,7 +98,7 @@ export class PageSession {
 			'sec-fetch-site': 'same-origin',
 			'sec-fetch-dest': 'empty',
 			origin: baseURL,
-			referer: `${baseURL}/account/u/${this.account.did}`,
+			referer: this.referer || `${baseURL}/account/u/${this.account.did}`,
 			'x-csrf-token': csrf,
 		}
 	}
@@ -151,6 +153,32 @@ export class PageSession {
 			code: totp(secret),
 		})
 		return { secret: secret as string, backupCodes: (out.backupCodes ?? []) as string[], methodId: String(out.method?.methodId ?? '') }
+	}
+
+	/**
+	 * Allows an app on the authorization page and redeems its code, so the account has an app with a live session.
+	 * The app is a loopback client started with startAuthorization.
+	 */
+	async allowApp(auth: { url: string; redeem: (code: string) => Promise<{ status: number; body: Record<string, string> }> }) {
+		await this.context.request.get(auth.url, {
+			headers: { 'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'cross-site', 'sec-fetch-dest': 'document' },
+		})
+		this.referer = auth.url
+		try {
+			await this.call('sign-in', { identifier: this.account.handle, password: this.account.password, remember: true, locale: 'en' })
+			const { url } = await this.call('consent', { did: this.account.did })
+			const hop = await this.context.request.get(url, {
+				maxRedirects: 0,
+				headers: { 'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'same-origin', 'sec-fetch-dest': 'document', referer: auth.url },
+			})
+			const location = hop.headers()['location'] ?? ''
+			const code = new URL(location || 'http://x').searchParams.get('code')
+			if (!code) throw new Error(`setup: consent did not send the app back with a code: ${hop.status()} ${location}`)
+			const token = await auth.redeem(code)
+			if (token.status !== 200) throw new Error(`setup: redeeming the code: ${JSON.stringify(token.body)}`)
+		} finally {
+			this.referer = ''
+		}
 	}
 
 	/** Adds a YubiKey programmed with a secret key and returns it. */
