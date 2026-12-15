@@ -1,6 +1,7 @@
 # Translations
 
-Each language has up to three catalogs in the PO format the reference PDS UI uses.
+The catalogs are in `src/locales`, one folder per language. Each language has up to three catalogs in the PO format
+the reference PDS UI uses.
 
 - `messages.po` is a copy of the reference's catalog from `@atproto/oauth-provider-ui` 0.11.3
   (`packages/oauth/oauth-provider-ui/src/locales` in bluesky-social/atproto), MIT and Apache-2.0,
