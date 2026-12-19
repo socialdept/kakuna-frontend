@@ -5,9 +5,12 @@ import tailwindcss from '@tailwindcss/vite'
 import { type Plugin, defineConfig } from 'vite'
 import { poCatalogs } from './po-catalog'
 
+// The version of kakuna's frontend contract these pages are built for. The PDS refuses the build when it speaks another.
+const KAKUNA_CONTRACT = 1
+
 // The PDS serves these files the way it serves the reference UI, from a bundle-manifest.json in the same shape as
 // @atproto/oauth-provider-ui's: every file by name, with its type, mime type, sha256 and, for chunks, whether it is a
-// page's entry.
+// page's entry. kakuna-frontend.json beside it names the contract version.
 function bundleManifest(): Plugin {
 	return {
 		name: 'kakuna-bundle-manifest',
@@ -30,6 +33,7 @@ function bundleManifest(): Plugin {
 				}
 			}
 			this.emitFile({ type: 'asset', fileName: 'bundle-manifest.json', source: JSON.stringify(manifest, null, 2) })
+			this.emitFile({ type: 'asset', fileName: 'kakuna-frontend.json', source: JSON.stringify({ contract: KAKUNA_CONTRACT }) + '\n' })
 		},
 	}
 }
