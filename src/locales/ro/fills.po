@@ -74,6 +74,10 @@ msgid "Atmosphere handle"
 msgstr "Nume de utilizator pe Atmosferă"
 
 #: src/components/utils/scope-description.tsx
+msgid "Could permanently break or steal your account"
+msgstr "Ar putea să vă compromită definitiv sau să vă fure contul"
+
+#: src/components/utils/scope-description.tsx
 msgid "DID: <0>{authority}</0>"
 msgstr "DID: <0>{authority}</0>"
 
@@ -123,6 +127,10 @@ msgstr "Introduceți codul de securitate trimis la <0>{email}</0> pentru a dezac
 msgid "Enter your account's identifier and we'll send you a reset code."
 msgstr "Introduceți identificatorul contului dvs. și vă vom trimite un cod de resetare."
 
+#: src/components/utils/scope-description.tsx
+msgid "Every space and all of your personal data"
+msgstr "Toate spațiile și toate datele dvs. personale"
+
 #: src/data/email.ts
 msgid "Failed to disable email login verification"
 msgstr "Dezactivarea verificării conectării prin e-mail a eșuat"
@@ -139,9 +147,13 @@ msgstr "Încărcarea dispozitivelor dvs. a eșuat"
 msgid "Failed to send security code"
 msgstr "Trimiterea codului de securitate a eșuat"
 
-#: src/components/utils/scope-description.tsx
-msgid "I understand this app can access all of my private space data"
-msgstr "Înțeleg că această aplicație poate accesa toate datele mele din spațiile private"
+#: src/components/consent-form.tsx
+msgid "I agree to the {links}"
+msgstr "Sunt de acord cu {links}"
+
+#: src/components/consent-form.tsx
+msgid "I trust this app with sensitive access to my account"
+msgstr "Am încredere în această aplicație pentru acces sensibil la contul meu"
 
 #: src/components/utils/scope-description.tsx
 msgctxt "SpaceAccess"
@@ -160,10 +172,6 @@ msgstr "Fără acces."
 #: src/routes/__root.tsx
 msgid "Page not found"
 msgstr "Pagina nu a fost găsită"
-
-#: src/components/utils/scope-description.tsx
-msgid "Permissioned spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:"
-msgstr "Spațiile cu permisiuni (precum conversațiile de grup, forumurile sau albumele partajate) conțin date vizibile doar membrilor lor. Aplicația solicită următorul acces:"
 
 #: src/components/utils/scope-description.tsx
 msgctxt "SpaceAccess"
@@ -192,12 +200,20 @@ msgid "Send email to verify"
 msgstr "Trimitere e-mail de verificare"
 
 #: src/components/utils/scope-description.tsx
+msgid "Share email"
+msgstr "Partajați e-mailul"
+
+#: src/components/utils/scope-description.tsx
 msgid "Spaces"
 msgstr "Spații"
 
 #: src/components/utils/scope-description.tsx
-msgid "Spaces can hold private data"
-msgstr "Spațiile pot conține date private"
+msgid "Spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:"
+msgstr "Spațiile (precum conversațiile de grup, forumurile sau albumele partajate) conțin date vizibile doar membrilor lor. Aplicația solicită următorul acces:"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces can hold personal data"
+msgstr "Spațiile pot conține date personale"
 
 #: src/components/utils/scope-description.tsx
 msgid "Spaces on <0/>"
@@ -207,10 +223,6 @@ msgstr "Spații pe <0/>"
 #: src/lib/api.ts
 msgid "The account \"{0}\" is hosted elsewhere."
 msgstr "Contul „{0}” este găzduit în altă parte."
-
-#: src/components/utils/scope-description.tsx
-msgid "This app wants every private space you're in"
-msgstr "Această aplicație solicită acces la toate spațiile private din care faceți parte"
 
 #: src/components/disable-email-auth-factor-dialog.tsx
 msgid "To disable your email two-factor authentication, please verify your access to <0>{email}</0>"
@@ -228,10 +240,6 @@ msgstr "Autentificare cu doi factori (A2F)"
 msgid "Unable to verify that you are human. Please try again later."
 msgstr "Nu am putut verifica faptul că sunteți om. Vă rugăm să încercați din nou mai târziu."
 
-#: src/components/utils/scope-description.tsx
-msgid "Use caution when granting apps access."
-msgstr "Acordați cu prudență acces aplicațiilor."
-
 #: src/components/forms/fields/identifier-field.tsx
 msgid "Username or Email"
 msgstr "Nume de utilizator sau e-mail"
@@ -239,10 +247,6 @@ msgstr "Nume de utilizator sau e-mail"
 #: src/routes/account/u/$accountId/manage.tsx
 msgid "Verify email to enable"
 msgstr "Verificați e-mailul pentru a activa"
-
-#: src/components/utils/scope-description.tsx
-msgid "Very few apps need this. If you don't know why this one does, deny access."
-msgstr "Foarte puține aplicații au nevoie de acest acces. Dacă nu știți de ce îl solicită aceasta, refuzați accesul."
 
 #. placeholder {0}: error.issuer
 #: src/components/reset-password-request-form.tsx

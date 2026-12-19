@@ -6,7 +6,7 @@ account pages. kakuna serves any frontend built to its
 ships this kit's build. Fork the kit to change how the pages look or what they say, or use it as a reference for a
 frontend in another framework.
 
-- The pages look and read like the reference PDS's own (`@atproto/oauth-provider-ui` 0.11.3), in the same seven
+- The pages look and read like the reference PDS's own (`@atproto/oauth-provider-ui` 0.11.7), in the same seven
   languages.
 - The account page adds kakuna's settings for emailed codes, authenticator apps, YubiKeys and backup codes.
 - A Playwright suite checks the pages against a running kakuna in light and dark mode, at phone and desktop widths.
