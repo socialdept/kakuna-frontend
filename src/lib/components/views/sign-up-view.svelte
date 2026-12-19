@@ -15,6 +15,7 @@
 	import AuthShell from '$lib/components/layouts/auth-shell.svelte'
 	import { Progress } from '$lib/components/ui/progress'
 	import { getCustomization } from '$lib/customization'
+	import { readSignUpPrefill } from '$lib/handle'
 	import { t } from '$lib/i18n.svelte'
 	import SignUpDisclaimer from './sign-up-disclaimer.svelte'
 
@@ -36,8 +37,11 @@
 
 	const count = 2
 	let step = $state(1)
-	// Every step's values, kept so going Back and Next again restores what was typed.
-	let values = $state<{ handle?: string; email?: string; password?: string; inviteCode?: string }>({})
+	// Every step's values, kept so going Back and Next again restores what was typed. A link can fill in the handle,
+	// email and invite code with ?handle=, ?email= and ?inviteCode=.
+	let values = $state<{ handle?: string; email?: string; password?: string; inviteCode?: string }>(
+		readSignUpPrefill(window.location.search),
+	)
 	let handleDone = $state<string>()
 
 	type CredentialValues = { email: string; password: string; inviteCode?: string }

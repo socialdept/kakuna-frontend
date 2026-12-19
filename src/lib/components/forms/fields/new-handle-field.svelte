@@ -15,7 +15,7 @@
 	import { Input } from '$lib/components/ui/input'
 	import { RadioGroup, RadioGroupItem } from '$lib/components/ui/radio-group'
 	import { HANDLE_SEGMENT_PATTERN } from '$lib/form-patterns'
-	import { MAX_FULL_LENGTH, MAX_LENGTH, MIN_LENGTH, type ValidDomain, isValidDomain } from '$lib/handle'
+	import { MAX_FULL_LENGTH, MAX_LENGTH, MIN_LENGTH, type ValidDomain, isValidDomain, splitHandle } from '$lib/handle'
 	import { t } from '$lib/i18n.svelte'
 	import { cn } from '$lib/utils'
 	import { inputSize } from './text-field.svelte'
@@ -42,14 +42,11 @@
 
 	// svelte-ignore state_referenced_locally
 	const initialDomains = availableDomains.filter(isValidDomain)
+	// A default handle on none of the domains keeps its first label, on the first domain.
 	// svelte-ignore state_referenced_locally
-	let domain = $state<ValidDomain | null>(
-		(defaultHandle && initialDomains.find((d) => defaultHandle.endsWith(d))) || initialDomains[0] || null,
-	)
-	// svelte-ignore state_referenced_locally
-	let segment = $state(
-		defaultHandle && domain && defaultHandle.endsWith(domain) ? defaultHandle.slice(0, -domain.length) : '',
-	)
+	const initial = defaultHandle ? splitHandle(defaultHandle, initialDomains) : { segment: '', domain: initialDomains[0] ?? null }
+	let domain = $state<ValidDomain | null>(initial.domain)
+	let segment = $state(initial.segment)
 
 	const maxLength = $derived(domain ? Math.min(MAX_LENGTH, MAX_FULL_LENGTH - domain.length) : MAX_LENGTH)
 	const valid = $derived(
