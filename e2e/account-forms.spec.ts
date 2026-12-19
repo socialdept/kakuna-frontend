@@ -38,3 +38,58 @@ test('requests a reset code and shows the code step', async ({ watched: page, co
 	await expect(page.getByRole('textbox', { name: 'Reset code' })).toBeVisible()
 	await shot('reset-password-code')
 })
+
+// Replaces the server's handle domains, and asks for an invite code, before the page reads its customization.
+async function customize(page: import('@playwright/test').Page, domains?: string[]) {
+	await page.addInitScript((domains) => {
+		let value: Record<string, unknown> | undefined
+		Object.defineProperty(window, '__customizationData', {
+			configurable: true,
+			get: () => value,
+			set: (next: Record<string, unknown>) => {
+				value = { ...next, inviteCodeRequired: true, ...(domains ? { availableUserDomains: domains } : {}) }
+			},
+		})
+	}, domains)
+}
+
+test('fills in the handle from the link, on the longest domain it ends with', async ({ watched: page, context }) => {
+	await context.clearCookies()
+	await customize(page, ['.town', '.lvndr.town', '.example.com'])
+	await page.goto('/account/sign-up?handle=alice.lvndr.town')
+	await expect(page.getByRole('textbox', { name: /username/i })).toHaveValue('alice')
+	await expect(page.getByRole('radio', { name: '.lvndr.town' })).toBeChecked()
+	await expect(page.getByText('@alice.lvndr.town')).toBeVisible()
+})
+
+test('puts a linked handle on another domain onto the first one', async ({ watched: page, context }) => {
+	await context.clearCookies()
+	await customize(page, ['.lvndr.town', '.example.com'])
+	await page.goto('/account/sign-up?handle=alice.elsewhere.org')
+	await expect(page.getByRole('textbox', { name: /username/i })).toHaveValue('alice')
+	await expect(page.getByRole('radio', { name: '.lvndr.town' })).toBeChecked()
+})
+
+test('fills in the handle from the link with a single domain', async ({ watched: page, context }) => {
+	await context.clearCookies()
+	await customize(page, ['.lvndr.town'])
+	await page.goto('/account/sign-up?handle=bob.lvndr.town')
+	await expect(page.getByRole('textbox', { name: /username/i })).toHaveValue('bob')
+	await expect(page.getByRole('radio')).toHaveCount(0)
+	await expect(page.getByText('@bob.lvndr.town')).toBeVisible()
+})
+
+test('fills in the email and invite code from the link', async ({ watched: page, context }) => {
+	await context.clearCookies()
+	await customize(page)
+	const segment = `e2e-${Date.now().toString(36)}`
+	const domain = await page.goto('/account/sign-up').then(() =>
+		page.evaluate(() => (window as unknown as { __customizationData: { availableUserDomains: string[] } }).__customizationData.availableUserDomains[0]),
+	)
+	await page.goto(`/account/sign-up?${new URLSearchParams({ handle: segment + domain, email: 'new@example.com', inviteCode: 'kakuna-abcde-fghij' })}`)
+	await expect(page.getByRole('textbox', { name: /username/i })).toHaveValue(segment)
+	await page.getByRole('button', { name: 'Next' }).click()
+	await expect(page.getByText('Step 2 of 2')).toBeVisible()
+	await expect(page.getByRole('textbox', { name: 'Invite code' })).toHaveValue('kakuna-abcde-fghij')
+	await expect(page.locator('input[type=email]')).toHaveValue('new@example.com')
+})

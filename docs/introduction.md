@@ -9,6 +9,9 @@ frontend in another framework.
 - The pages look and read like the reference PDS's own (`@atproto/oauth-provider-ui` 0.11.7), in the same seven
   languages.
 - The account page adds kakuna's settings for emailed codes, authenticator apps, YubiKeys and backup codes.
+- A link to sign up can fill in the form: `/account/sign-up?handle=alice.example.com&email=alice@example.com&inviteCode=...`.
+  The handle goes on the longest of the PDS's handle domains it ends with, or on the first domain when it ends with
+  none of them.
 - A Playwright suite checks the pages against a running kakuna in light and dark mode, at phone and desktop widths.
 - A conformance suite checks that any frontend, in any framework, covers every flow kakuna's pages have.
 
