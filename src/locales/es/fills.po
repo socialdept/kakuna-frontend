@@ -298,6 +298,10 @@ msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
 
 #: src/components/utils/scope-description.tsx
+msgid "Could permanently break or steal your account"
+msgstr "Podría romper permanentemente o robar tu cuenta"
+
+#: src/components/utils/scope-description.tsx
 msgid "Create, update, and delete any public data linked to your account"
 msgstr "Crear, actualizar y eliminar cualquier dato público vinculado a tu cuenta"
 
@@ -444,6 +448,10 @@ msgstr "Ingresa el identificador de tu cuenta y te enviaremos un código de rest
 msgid "Every app currently connected to your account, as well as any \"app passwords\" you've created, will be revoked. You'll need to sign back in when you reactivate."
 msgstr "Se revocarán todas las aplicaciones conectadas a tu cuenta, así como las \"contraseñas de aplicación\" que hayas creado. Tendrás que volver a iniciar sesión cuando reactives tu cuenta."
 
+#: src/components/utils/scope-description.tsx
+msgid "Every space and all of your personal data"
+msgstr "Todos los espacios y todos tus datos personales"
+
 #: src/data/email.ts
 msgid "Failed to change email"
 msgstr "Error al cambiar el correo electrónico"
@@ -545,9 +553,13 @@ msgstr "Host"
 msgid "HTTP"
 msgstr "HTTP"
 
-#: src/components/utils/scope-description.tsx
-msgid "I understand this app can access all of my private space data"
-msgstr "Entiendo que esta aplicación puede acceder a todos los datos de mis espacios privados"
+#: src/components/consent-form.tsx
+msgid "I agree to the {links}"
+msgstr "Acepto {links}"
+
+#: src/components/consent-form.tsx
+msgid "I trust this app with sensitive access to my account"
+msgstr "Confío en esta aplicación para un acceso sensible a mi cuenta"
 
 #: src/components/forms/input-handle-custom-instructions.tsx
 msgid "If you have access to your domain's DNS configuration panel (e.g. via your domain registrar)"
@@ -671,10 +683,6 @@ msgctxt "Error"
 msgid "Payload"
 msgstr "Payload"
 
-#: src/components/utils/scope-description.tsx
-msgid "Permissioned spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:"
-msgstr "Los espacios con permisos (como chats grupales, foros o álbumes compartidos) contienen datos que solo pueden ver sus miembros. La aplicación solicita el siguiente acceso:"
-
 #: src/components/authenticate-welcome-view.tsx
 msgid "Please authenticate to continue"
 msgstr "Autentícate para continuar"
@@ -789,6 +797,10 @@ msgstr "Enviar correo de verificación"
 msgid "Send verification code"
 msgstr "Enviar código de verificación"
 
+#: src/components/utils/scope-description.tsx
+msgid "Share email"
+msgstr "Compartir correo electrónico"
+
 #: src/components/sign-in-picker.tsx
 msgid "Sign in to an account that is not listed"
 msgstr "Iniciar sesión en una cuenta que no aparece en la lista"
@@ -811,8 +823,12 @@ msgid "Spaces"
 msgstr "Espacios"
 
 #: src/components/utils/scope-description.tsx
-msgid "Spaces can hold private data"
-msgstr "Los espacios pueden contener datos privados"
+msgid "Spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:"
+msgstr "Los espacios (como chats grupales, foros o álbumes compartidos) contienen datos que solo pueden ver sus miembros. La aplicación solicita el siguiente acceso:"
+
+#: src/components/utils/scope-description.tsx
+msgid "Spaces can hold personal data"
+msgstr "Los espacios pueden contener datos personales"
 
 #: src/components/utils/scope-description.tsx
 msgid "Spaces on <0/>"
@@ -871,10 +887,6 @@ msgstr "Esta aplicación puede identificarte de forma única a través de tu cue
 #: src/components/oauth-session-details-dialog.tsx
 msgid "This app has access to your account with the following permissions:"
 msgstr "Esta aplicación tiene acceso a tu cuenta con los siguientes permisos:"
-
-#: src/components/utils/scope-description.tsx
-msgid "This app wants every private space you're in"
-msgstr "Esta aplicación quiere acceder a todos los espacios privados de los que formas parte"
 
 #: src/components/consent-form.tsx
 msgid "This application is requesting the following permissions (scopes) to access your account:"
@@ -974,10 +986,6 @@ msgstr "Usar un nombre de usuario predeterminado"
 msgid "Use a domain name I own"
 msgstr "Usar un nombre de dominio de mi propiedad"
 
-#: src/components/utils/scope-description.tsx
-msgid "Use caution when granting apps access."
-msgstr "Ten cuidado al conceder acceso a las aplicaciones."
-
 #: src/components/forms/fields/handle-field.tsx
 #: src/routes/account/u/$accountId/manage.tsx
 msgid "Username"
@@ -1029,10 +1037,6 @@ msgstr "Verificar ahora"
 #: src/components/verify-email-dialog.tsx
 msgid "Verify your email"
 msgstr "Verificar tu correo electrónico"
-
-#: src/components/utils/scope-description.tsx
-msgid "Very few apps need this. If you don't know why this one does, deny access."
-msgstr "Muy pocas aplicaciones necesitan esto. Si no sabes por qué esta lo necesita, deniega el acceso."
 
 #. placeholder {0}: error.issuer
 #: src/components/reset-password-request-form.tsx
