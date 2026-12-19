@@ -51,6 +51,9 @@
 	 * True when every repo and rpc permission targets Bluesky-specific collections or methods, which the Bluesky
 	 * cards describe, so the generic per-collection details are redundant.
 	 */
+	const switchClassName =
+		'bg-input checked:bg-primary relative m-2 h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full transition-colors before:absolute before:top-0.5 before:left-0.5 before:size-4 before:rounded-full before:bg-white before:shadow before:transition-transform checked:before:translate-x-4'
+
 	export function hasOnlyBskyAppSpecificPermissions(permissions: ScopePermissionsTransition): boolean {
 		if (permissions.allowsAccount({ attr: 'repo', action: 'manage' })) return false
 		let foundOne = false
@@ -87,17 +90,11 @@
 	import type { Snippet } from 'svelte'
 	import type { HTMLAttributes } from 'svelte/elements'
 	import Trans from '$lib/components/i18n/trans.svelte'
-	import Notice from '$lib/components/feedback/notice.svelte'
 	import type { PermissionSets, SpaceHandles, Spaces } from '$lib/authorize-data'
 	import { t } from '$lib/i18n.svelte'
 	import { langProp } from '$lib/lang'
-	import {
-		SPACE_ACCESS_LEVELS,
-		type SpaceAccessContext,
-		type SpaceAccessRow,
-		buildSpaceAccessRows,
-		highestSpaceAccessLevel,
-	} from '$lib/space-access'
+	import { permissionLevels } from '$lib/permission-level'
+	import { SPACE_ACCESS_LEVELS, type SpaceAccessContext, type SpaceAccessRow, buildSpaceAccessRows } from '$lib/space-access'
 	import ButterflyIcon from '../butterfly-icon.svelte'
 	import DescriptionCard from '../description-card.svelte'
 	import RepoTable from './repo-table.svelte'
@@ -107,7 +104,8 @@
 	import SpaceSummary from './space-summary.svelte'
 
 	// The reference's ScopeDescription: one card per kind of access the scope grants, from email and identity to
-	// permission sets and spaces, with the warnings that go with them.
+	// permission sets and spaces. A row whose access is sensitive is raised to `caution` or `danger`, with the reason
+	// on the row.
 	let {
 		scope,
 		permissionSets,
@@ -116,7 +114,6 @@
 		userDid,
 		clientTrusted = false,
 		clientFirstParty = false,
-		consent = false,
 		allowEmail,
 		onAllowEmail,
 		class: className = '',
@@ -130,8 +127,6 @@
 		spaceHandles?: SpaceHandles
 		/** The DID of the account the scope is, or would be, granted for. */
 		userDid?: string
-		/** On the consent screen, space access is warned about and access to every space must be acknowledged. */
-		consent?: boolean
 		allowEmail?: boolean
 		onAllowEmail?: (allowed: boolean) => void
 	} = $props()
@@ -150,6 +145,9 @@
 	const spaceContext: SpaceAccessContext = $derived({ spaces, spaceHandles, userDid })
 	// Only the spaces asked for directly. A permission set's spaces are described by its own card and never warn.
 	const spaceRows = $derived(buildSpaceAccessRows(listSpacePermissions(permissions.scopes), spaceContext))
+	// The same levels hasDangerousPermissions reads, so a row is never raised to `danger` without the consent form
+	// asking for acknowledgment.
+	const levels = $derived(permissionLevels(permissions, spaceRows, { clientTrusted, clientFirstParty }))
 
 	const emailAction = $derived(
 		(['manage', 'read'] as const).find((action) => permissions.allowsAccount({ attr: 'email', action })),
@@ -196,20 +194,19 @@
 		broad.sort((a, b) => SPACE_ACCESS_LEVELS.indexOf(b.level) - SPACE_ACCESS_LEVELS.indexOf(a.level))
 		return { authorities: Array.from(authorities), broad }
 	})
-	const spaceLevel = $derived(highestSpaceAccessLevel(spaceRows))
 </script>
 
-{#snippet icon(Icon: typeof UserIcon)}<Icon class="size-6" />{/snippet}
+{#snippet icon(Icon: typeof UserIcon)}<Icon />{/snippet}
 {#snippet bold(children: Snippet)}<b>{@render children()}</b>{/snippet}
 {#snippet code(children: Snippet)}<code>{@render children()}</code>{/snippet}
 {#snippet spacesIntro()}
 	{t(
-		"Permissioned spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:",
+		"Spaces (such as group chats, forums, or shared albums) hold data that's only visible to their members. The application requests the following access:",
 	)}
 {/snippet}
 
 {#if !(permissions.scopes.size === 0 || (permissions.scopes.size === 1 && permissions.scopes.has('atproto')))}
-	<div class="flex flex-col gap-2 {className}" {...attrs} role="list">
+	<div class="flex flex-col gap-3 {className}" {...attrs} role="list">
 		{#if emailAction}
 			<label class={onAllowEmail ? 'cursor-pointer' : undefined}>
 				<DescriptionCard
@@ -222,9 +219,13 @@
 					{#snippet image()}{@render icon(MailIcon)}{/snippet}
 					{#snippet append()}
 						{#if onAllowEmail}
+							<!-- A native checkbox drawn as a switch: the one control for an optional grant, so a checkbox on this
+								screen only ever agrees to something. -->
 							<input
 								type="checkbox"
-								class="border-input accent-primary m-2 size-4 shrink-0 rounded-[4px] border"
+								role="switch"
+								aria-label={t('Share email')}
+								class={switchClassName}
 								checked={allowEmail}
 								onchange={(e) => onAllowEmail(e.currentTarget.checked)}
 							/>
@@ -235,7 +236,13 @@
 		{/if}
 
 		{#if identityAttr}
-			<DescriptionCard role="listitem" title={t('Identity')}>
+			<DescriptionCard
+				role="listitem"
+				title={t('Identity')}
+				level={levels.identity}
+				warning={t('Could permanently break or steal your account')}
+				children={identityAttr === '*' ? identityDetails : undefined}
+			>
 				{#snippet image()}{@render icon(IdCardIcon)}{/snippet}
 				{#snippet description()}
 					{#if identityAttr === '*'}<Trans
@@ -272,7 +279,7 @@
 				extra={showBskyDetails ? bskyExtra : undefined}
 				children={showBskyDetails ? bskyChildren : undefined}
 			>
-				{#snippet image()}<ButterflyIcon class="size-6" />{/snippet}
+				{#snippet image()}<ButterflyIcon />{/snippet}
 			</DescriptionCard>
 		{/if}
 
@@ -297,7 +304,7 @@
 				description={langProp(permissionSet, 'detail', permissionSet?.title ? nsid : null)}
 			>
 				{#snippet image()}
-					{#if isBskyAppNsid(nsid)}<ButterflyIcon class="size-6" />{:else if isBskyChatNsid(nsid)}{@render icon(
+					{#if isBskyAppNsid(nsid)}<ButterflyIcon />{:else if isBskyChatNsid(nsid)}{@render icon(
 							MessageCircleMoreIcon,
 						)}{:else if nsid.startsWith('com.atproto.moderation.')}{@render icon(HandIcon)}{:else}{@render icon(
 							AtomIcon,
@@ -373,7 +380,14 @@
 		{/each}
 
 		{#if spaceGroups.broad.length > 0}
-			<DescriptionCard role="listitem" title={t('Spaces')}>
+			<DescriptionCard
+				role="listitem"
+				title={t('Spaces')}
+				level={levels.spaces}
+				warning={levels.spaces === 'danger'
+					? t('Every space and all of your personal data')
+					: t('Spaces can hold personal data')}
+			>
 				{#snippet image()}{@render icon(UsersIcon)}{/snippet}
 				{#snippet description()}<SpaceSummary rows={spaceGroups.broad} />{/snippet}
 				{#snippet extra()}<SpaceDetails class="mt-2" rows={spaceGroups.broad} />{/snippet}
@@ -381,36 +395,15 @@
 			</DescriptionCard>
 		{/if}
 
-		{#if consent && spaceLevel === 'broad'}
-			<!-- The title is brought down to the body's size, so the warning reads no louder than the permissions. -->
-			<Notice role="note" variant="warning" class="[&_h3]:text-sm" title={t('Spaces can hold private data')}>
-				{t('Use caution when granting apps access.')}
-			</Notice>
-		{/if}
-
-		{#if consent && spaceLevel === 'universal'}
-			<!-- The checkbox is required, so the browser refuses to submit the consent form until it is ticked. -->
-			<Notice role="note" variant="error" title={t('This app wants every private space you\'re in')}>
-				{t('Very few apps need this. If you don\'t know why this one does, deny access.')}
-				{#snippet append()}
-					<label class="text-foreground mt-3 flex cursor-pointer items-start gap-2 font-medium">
-						<input type="checkbox" required class="accent-destructive mt-0.5 size-4 shrink-0" />
-						<span>{t('I understand this app can access all of my private space data')}</span>
-					</label>
-				{/snippet}
-			</Notice>
-		{/if}
-
-		{#if (!clientFirstParty || !clientTrusted) && permissions.allowsIdentity({ attr: '*' })}
-			<Notice role="status">
-				<Trans
-					message="The application is asking for full control over your network identity, meaning that it could <0>permanently break</0>, or even <1>steal</1>, your account. Only grant this permission to applications you really trust."
-					components={{ 0: bold, 1: bold }}
-				/>
-			</Notice>
-		{/if}
 	</div>
 {/if}
+
+{#snippet identityDetails()}
+	<Trans
+		message="The application is asking for full control over your network identity, meaning that it could <0>permanently break</0>, or even <1>steal</1>, your account. Only grant this permission to applications you really trust."
+		components={{ 0: bold, 1: bold }}
+	/>
+{/snippet}
 
 {#snippet bskyExtra()}
 	<RpcMethodsTable class="mt-2" {permissions} />

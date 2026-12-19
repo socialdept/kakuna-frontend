@@ -1,5 +1,7 @@
 <script lang="ts" module>
-	import { AccountPermission, listSpacePermissions } from '@atproto/oauth-scopes'
+	import { AccountPermission } from '@atproto/oauth-scopes'
+
+	const acknowledgeFieldName = 'acknowledge'
 
 	const isTransitionScope = (scope: string) => scope.startsWith('transition:')
 
@@ -21,6 +23,7 @@
 	import type { Snippet } from 'svelte'
 	import { AsyncAction } from '$lib/async-action.svelte'
 	import ActionButton from '$lib/components/forms/action-button.svelte'
+	import CheckboxField from '$lib/components/forms/fields/checkbox-field.svelte'
 	import FormShell from '$lib/components/forms/form-shell.svelte'
 	import Trans from '$lib/components/i18n/trans.svelte'
 	import ClientAvatar from '$lib/components/identity/client-avatar.svelte'
@@ -29,7 +32,7 @@
 	import ScopeDescription from '$lib/components/utils/scope/scope-description.svelte'
 	import type { PermissionSets, SpaceHandles, Spaces } from '$lib/authorize-data'
 	import { t } from '$lib/i18n.svelte'
-	import { buildSpaceAccessRows, highestSpaceAccessLevel } from '$lib/space-access'
+	import { hasDangerousPermissions } from '$lib/permission-level'
 
 	// The reference's ConsentForm: who is asking, what for, and Authorize or Deny access. When the scope is granular
 	// the user can leave out access to their email address.
@@ -67,18 +70,24 @@
 	const canUnsetEmail = $derived(!scope?.split(' ').some(isTransitionScope))
 	let allowEmail = $state(true)
 
-	// Access to every space on the network turns the submit button destructive, on top of the warning.
-	const universalSpaceAccess = $derived(
-		scope ? highestSpaceAccessLevel(buildSpaceAccessRows(listSpacePermissions(scope))) === 'universal' : false,
+	// Any access ScopeDescription marks as dangerous, whatever makes it so, is acknowledged once, with a box that
+	// keeps Authorize disabled until it is ticked. Both rate the same inputs through permissionLevels.
+	const needsAcknowledgment = $derived(
+		scope ? hasDangerousPermissions(scope, { clientTrusted, clientFirstParty }, { spaces, spaceHandles, userDid }) : false,
 	)
+	let acknowledged = $state(false)
 </script>
 
 <FormShell
 	{onBack}
-	onValues={() => action.reset()}
+	onValues={(values) => {
+		// Clear a previous rejection error as soon as the user changes anything.
+		action.reset()
+		acknowledged = values[acknowledgeFieldName] != null
+	}}
 	loading={action.loading}
+	submittable={!needsAcknowledgment || acknowledged}
 	submitLabel={t('Authorize', undefined, 'OAuthConsent')}
-	submitVariant={universalSpaceAccess ? 'destructive' : 'default'}
 	handler={() => onConsent({ scope: canUnsetEmail && !allowEmail ? stripAccountEmailScope(scope) : scope })}
 >
 	{#snippet actions()}
@@ -113,7 +122,6 @@
 	</DescriptionCard>
 
 	<ScopeDescription
-		consent
 		{scope}
 		{permissionSets}
 		{spaces}
@@ -124,6 +132,10 @@
 		allowEmail={canUnsetEmail ? allowEmail : true}
 		onAllowEmail={canUnsetEmail ? (next: boolean) => (allowEmail = next) : undefined}
 	/>
+
+	{#if needsAcknowledgment}
+		<CheckboxField name={acknowledgeFieldName} label={t('I trust this app with sensitive access to my account')} />
+	{/if}
 
 	<!-- One short line that carries the two links. Each is styled only when the client published a URL for it. -->
 	<p class="text-muted-foreground text-sm leading-snug">

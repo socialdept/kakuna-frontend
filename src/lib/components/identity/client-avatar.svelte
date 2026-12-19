@@ -1,5 +1,5 @@
 <script lang="ts">
-	import InfoIcon from '@lucide/svelte/icons/info'
+	import AppWindowIcon from '@lucide/svelte/icons/app-window'
 	import type { OAuthClientMetadata } from '$lib/oauth-client'
 	import { cn } from '$lib/utils'
 
@@ -30,18 +30,20 @@
 	aria-hidden="true"
 	class={cn(
 		'group/avatar after:border-border relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:mix-blend-darken dark:after:mix-blend-lighten',
-		'-ml-1 size-8 rounded-none',
+		'size-9 rounded-full',
 		className,
 	)}
 >
 	{#if src && loaded}
 		<img data-slot="avatar-image" {src} {alt} class="aspect-square size-full rounded-full object-contain" />
 	{:else}
+		<!-- Neutral, like the disc of every permission row it heads: on the consent screen color means severity, and a
+			filled info disc read as a notice. -->
 		<span
 			data-slot="avatar-fallback"
-			class="bg-primary text-primary-foreground flex size-full items-center justify-center rounded-full text-sm"
+			class="text-foreground flex size-full items-center justify-center rounded-full bg-transparent text-sm"
 		>
-			<InfoIcon class="size-4" />
+			<AppWindowIcon />
 		</span>
 	{/if}
 </span>
