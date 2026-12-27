@@ -131,7 +131,7 @@ test.describe('the authorization page', () => {
 		expect(token.body.sub).toBe(account.did)
 	})
 
-	test('goes straight back to an app allowed before', async ({ page, driver, account }) => {
+	test('asks a public app again after it was allowed', async ({ page, driver, account }) => {
 		const first = await startAuthorization({ loginHint: account.handle })
 		await page.goto(first.url)
 		await driver.authorizeSignIn(page, account)
@@ -139,10 +139,12 @@ test.describe('the authorization page', () => {
 		await page.waitForURL(back)
 		await first.redeem(new URL(page.url()).searchParams.get('code') ?? '')
 
-		// The same app asks again for the same account and access. The account is signed in and has allowed it, so
-		// kakuna sends it straight back, and the page must not be in the way.
+		// The same app asks again for the same account and access. It is a public client, which kakuna asks for consent
+		// on every request, as the reference PDS does, so the page opens signed in and the app is allowed again.
 		const again = await startAuthorization({ loginHint: account.handle })
 		await page.goto(again.url)
+		expect(back(new URL(page.url())), 'the page opens').toBe(false)
+		await driver.approve(page)
 		await page.waitForURL(back)
 		const token = await again.redeem(new URL(page.url()).searchParams.get('code') ?? '')
 		expect(token.body.sub).toBe(account.did)

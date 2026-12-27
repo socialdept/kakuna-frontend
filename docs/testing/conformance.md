@@ -60,8 +60,8 @@ what the frontend does not cover yet.
 - **Every page draws**: the account, authorization, error and cookie error pages, with no errors.
 - **The account page**: signing in, a wrong password shown to the person, signing out.
 - **The authorization page**: signing in and allowing the app (the code is redeemed at the token endpoint), refusing
-  the app, a wrong password, continuing as an account already signed in on the device, going straight back to an app
-  allowed before, creating an account and allowing the app, and the app's `ui_locales` setting the page's language.
+  the app, a wrong password, continuing as an account already signed in on the device, asking a public app again
+  after it was allowed, creating an account and allowing the app, and the app's `ui_locales` setting the page's language.
 - **Second factors**: signing in with an emailed code, an authenticator app, a YubiKey and a backup code, and a wrong
   code shown to the person.
 - **Accounts**: creating an account, resetting a password and changing it.
